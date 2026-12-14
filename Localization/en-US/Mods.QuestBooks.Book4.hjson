@@ -156,6 +156,12 @@ Chapter0: {
 		Contents: Place down the Ancient Manipulator, the Cultists' enchanted apparatus capable of crafting celestial items.
 		Tooltip: Obtain an Ancient Manipulator
 	}
+
+	FurnitureInfo: {
+		Title: Furniture Sets
+		Contents: PLACEHOLDER
+		Tooltip: Info: Furniture Sets
+	}
 }
 
 Chapter1: {
@@ -643,7 +649,7 @@ Chapter1: {
 	CombatTownNPCs: {
 		Title: Training Day
 		Contents: Get your villagers fully combat ready.
-		Tooltip: ---
+		Tooltip: Use both Advanced Combat Techniques books
 	}
 
 	HouseSurlySlime: {
@@ -736,6 +742,62 @@ Chapter1: {
 			The Elder Slime can be found stuck in a locked chest somewhere in the Caverns, be sure to always have a Golden Key in hand!
 			'''
 		Tooltip: House the Elder Slime
+	}
+
+	UseCombatBook: {
+		Title: Bloody Training
+		Contents: Rarely fished up during a Blood Moon, the Advanced Combat Techniques book will strengthen all of your tenants permanently!
+		Tooltip: Use Advanced Combat Techniques
+	}
+
+	UseCombatBookVolumeTwo: {
+		Title: Shimmering Training
+		Contents: Shimmer a Spell Tome into Advanced Combat Techniques: Volume Two, and strengthen all of your tenants even further!
+		Tooltip: Use Advanced Combat Techniques: Volume Two
+	}
+
+	EnterSurfaceMushroom: {
+		Title: Funkytown
+		Contents: Build or encounter a glowing mushroom field above the surface.
+		Tooltip: Enter a surface Glowing Mushroom biome
+	}
+
+	TownPetsInfo: {
+		Title: Town Pets
+		Contents: PLACEHOLDER
+		Tooltip: Info: Town Pets
+	}
+
+	HappinessInfo: {
+		Title: Happiness
+		Contents:
+			'''
+			Townsfolk have preferences for where they live and who they live with; chat with them to check their current happiness.
+
+			Unhappy townsfolk will raise their prices, while happy ones will lower them and will even sell the Pylon of the biome they reside in!
+
+			Tip: Check the Bestiary to see which tenants prefer which biomes!
+			'''
+		Tooltip: Info: Happiness
+	}
+
+	PylonsInfo: {
+		Title: Pylons
+		Contents:
+			'''
+			Pylons are a special town apparatus, allowing you to blink between constructed towns with ease.
+
+			For a Pylon to function, you must place it in the correct biome with 2 satisfied residents nearby.
+
+			Once properly set up, you will be able to teleport between Pylons through the Map!
+			'''
+		Tooltip: Info: Pylons
+	}
+
+	TownSlimesInfo: {
+		Title: Town Slimes
+		Contents: PLACEHOLDER
+		Tooltip: Info: Town Slimes
 	}
 }
 

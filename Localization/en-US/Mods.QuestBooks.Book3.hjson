@@ -463,9 +463,14 @@ Chapter2: {
 	Name: Major Equipment Trees
 
 	ComplexRecipesInfo: {
-		Title: ---
-		Contents: ""
-		Tooltip: ---
+		Title: Major Equipment
+		Contents:
+			'''
+			Terraria is filled with recipes and accessories, but some items take true dedication to craft.
+
+			Here are some truly important items any Terrarian should strive to get on their journey.
+			'''
+		Tooltip: Info: Major Equipment
 	}
 
 	// ------------------
@@ -481,7 +486,7 @@ Chapter2: {
 			Depth Meters are occasionally dropped by Bats.
 			Compasses are dropped by a variety of cavern enemies, most commonly from Flinxes or Vikings in the Tundra or Piranhas in the Jungle.
 			'''
-		Tooltip: ---
+		Tooltip: Craft a GPS
 	}
 
 	CraftGoblinTech: {
@@ -493,7 +498,7 @@ Chapter2: {
 			Stopwatches and DPS Meters are occasionally sold by the Traveling Merchant.
 			Metal Detectors are dropped by a rare Cavern monster.
 			'''
-		Tooltip: ---
+		Tooltip: Craft a Goblin Tech
 	}
 
 	CraftFishFinder: {
@@ -504,7 +509,7 @@ Chapter2: {
 
 			All three of these items can be acquired from the Angler by completing their quests.
 			'''
-		Tooltip: ---
+		Tooltip: Craft a Fish Finder
 	}
 
 	CraftREK: {
@@ -517,13 +522,13 @@ Chapter2: {
 			Radars are commonly found in Surface Chests or Wooden Crates.
 			Lifeform Analyzers are occasionally sold by the Traveling Merchant.
 			'''
-		Tooltip: ---
+		Tooltip: Craft a R.E.K. 3000
 	}
 
 	CraftCellphone: {
 		Title: Black Mirror
 		Contents: Craft the Cell Phone using your PDA and a Magic Mirror. You'll never leave home without it again.
-		Tooltip: ---
+		Tooltip: Craft a Cell Phone
 	}
 
 	GetShellphone: {
@@ -681,6 +686,12 @@ Chapter2: {
 		Title: Ankhumulation Complete
 		Contents: Obtain the Ankh Shield, the finest protection from unpleasant maladies and ailments.
 		Tooltip: Craft an Ankh Shield
+	}
+
+	CraftPDA: {
+		Title: Information Overload
+		Contents: Combine all 4 informational devices into 1 super PDA, displaying all the information at once!
+		Tooltip: Craft a PDA
 	}
 }
 

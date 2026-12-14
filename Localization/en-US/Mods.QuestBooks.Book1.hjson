@@ -415,6 +415,12 @@ Chapter0: {
 		Contents: Fish up a Blood Moon monster and defeat it for special loot.
 		Tooltip: Get a rare drop from a Wandering Eye Fish or Zombie Merman
 	}
+
+	PlantAcorns: {
+		Title: Conservationist
+		Contents: Support sustainable logging by planting 100 acorns.
+		Tooltip: Plant 100 acorns
+	}
 }
 
 Chapter1: {
@@ -466,7 +472,7 @@ Chapter1: {
 	VehicularManslaughter: {
 		Title: Vehicular Manslaughter
 		Contents: Defeat an enemy by running it over with a minecart.
-		Tooltip: ---
+		Tooltip: Defeat an enemy by running it over with a minecart
 	}
 
 	FindAFairy: {
@@ -627,6 +633,7 @@ Chapter1: {
 	EnterUnderworld: {
 		Title: It's Getting Hot in Here
 		Contents: Spelunk deep enough to reach the molten underworld.
+		Tooltip: Enter the Underworld
 	}
 
 	GetAshwood: {
@@ -648,7 +655,7 @@ Chapter1: {
 	LootShadowGear: {
 		Title: Hellish Arsenal
 		Contents: Open a Locked Shadow Chest with a Shadow Key and take a peek at its contents.
-		Tooltip: ---
+		Tooltip: Obtain a weapon from a Shadow Chest
 	}
 
 	ReachRockBottom: {

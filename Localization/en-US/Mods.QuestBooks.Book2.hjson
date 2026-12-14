@@ -16,9 +16,9 @@ Chapter0: {
 	}
 
 	HardmodeInfo: {
-		Title: ---
-		Contents: ""
-		Tooltip: ---
+		Title: What Happened?
+		Contents: PLACEHOLDER
+		Tooltip: Info: Hardmode
 	}
 
 	// --------------------
@@ -216,6 +216,12 @@ Chapter0: {
 			'''
 		Tooltip: Defeat a Chaos Elemental
 	}
+
+	DefeatAllMechs: {
+		Title: Buckets of Bolts
+		Contents: Defeat the three nocturnal mechanical menaces: the Twins, the Destroyer, and Skeletron Prime.
+		Tooltip: Defeat all three Mechanical Bosses
+	}
 }
 
 Chapter1: {
@@ -348,6 +354,26 @@ Chapter1: {
 		Contents: PLACEHOLDER
 		Tooltip: PLACEHOLDER
 	}
+
+	CraftNaughtyPresent: {
+		Title: The Nightmare During Christmas
+		Contents:
+			'''
+			Craft a Naughty Present, a devious item capable of calling upon the Frost Moon that will blanket the night in the army of Christmas.
+			And they don't seem so friendly...
+			'''
+		Tooltip: Craft a Naughty Present
+	}
+
+	CraftPumpkinMoonMedallion: {
+		Title: On Today's Harvest... Sweet Blood
+		Contents:
+			'''
+			Craft a Pumpkin Moon Medallion, a wicked pendant capable of calling upon the Pumpkin Moon that will infest the night with the army of Halloween.
+			And they don't seem so friendly...
+			'''
+		Tooltip: Craft a Pumpkin Moon Medallion
+	}
 }
 
 Chapter2: {
@@ -475,20 +501,20 @@ Chapter3: {
 	// <-> Epilogue Info <->
 	
 	Book3Info: {
-		Title: ---
-		Contents: -
-		Tooltip: ---
+		Title: More to Explore
+		Contents: If you have not finished it, continue to do the side content mentioned in Book 3!
+		Tooltip: Info: Side Content
 	}
 
-	100%GameInfo: {
-		Title: ---
-		Contents: -
-		Tooltip: ---
+	AchievementsInfo: {
+		Title: 100% Achievement Completion
+		Contents: PLACEHOLDER
+		Tooltip: Info: Achievements
 	}
 
 	NextTimeInfo: {
-		Title: ---
-		Contents: -
-		Tooltip: ---
+		Title: Until Next Time
+		Contents: PLACEHOLDER
+		Tooltip: Info: Until Next Time
 	}
 }
