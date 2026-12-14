@@ -7,13 +7,15 @@ blueprint: {
 Name: Journey's Hardship
 
 Chapter0: {
+	Name: Journey's Trials
+
 	StartHardmode: {
 		Title: It's Hard!
 		Contents: Unleash the ancient spirits of light and darkness across your world, enabling much stronger foes and showering the world with dazzling treasures (and rainbows!).
 		Tooltip: Enter "Hardmode"
 	}
 
-	InfoHardmode: {
+	HardmodeInfo: {
 		Title: ---
 		Contents: ""
 		Tooltip: ---
@@ -24,25 +26,25 @@ Chapter0: {
 	SmashEvilAltar: {
 		Title: Begone, Evil!
 		Contents: Smash a demon or crimson altar with a powerful, holy hammer.
-		Tooltip: ---
+		Tooltip: Smash a Demon or Crimson Altar
 	}
 
 	MineHardmodeOre: {
 		Title: Extra Shiny!
 		Contents: Mine a powerful ore that has been newly blessed upon your world.
-		Tooltip: ---
+		Tooltip: Mine any Hardmode ore
 	}
 
 	GetMechBossSummon: {
 		Title: Mechanical Lures
-		Contents: Craft or Find a Mechanical Summon, each capabale of summoning a different Mechanical Menace.
-		Tooltip: ---
+		Contents: Craft or find a Mechanical Summon, each capable of summoning a different Mechanical Menace.
+		Tooltip: Obtain a Mechanical Eye, Worm or Skull
 	}
 
 	DefeatAnyMech: {
-		Title: One Down, Two To Go
+		Title: One Down, Two to Go
 		Contents: Defeat one of the Mechanical Menaces, opening new materials and events to fight in.
-		Tooltip: ---
+		Tooltip: Defeat any Mechanical Boss
 	}
 
 	CraftHallowedGear: {
@@ -52,30 +54,20 @@ Chapter0: {
 			Acquire some Hallowed Bars by defeating any Mechanical Menace.
 			Hallowed Bars are a potent metal, capable of crafting great legendary items and an armor set for any class.
 			'''
-		Tooltip: ---
+		Tooltip: Craft anything using Hallowed Bars
 	}
 
 	// -------------------
 	// <-> New Threats <->
 	
-	InfoNewThreats: {
-		Title: some better name is due
-		Contents:
-			'''
-			With the release of the spirits of Light and Dark, greater enemies and monsters have arrived in the world of Terraria in both new and old places.
-			These are some of the major new encounters, but youre encouraged to visit old biomes as theyve almost certainly got new things within!
-			'''
-		Tooltip: ---
-	}
-
 	DefeatGoblinSummoner: {
 		Title: Hexes and Flames
 		Contents:
 			'''
-			Defeat the Goblin Warlock, a powerful conjurer gifted with darkest of magic.
+			Defeat the Goblin Warlock, a powerful conjurer gifted with the darkest of magic.
 			Beware her summoned army of shadowflame ghasts!
 			'''
-		Tooltip: ---
+		Tooltip: Defeat the Goblin Warlock
 	}
 
 	GetSpiderFangs: {
@@ -83,108 +75,108 @@ Chapter0: {
 		Contents:
 			'''
 			Within a Spider's Nest, defeat Black Recluses and collect their Spider Fangs.
-			Spider Fangs are a special material useful for many summoner based gear.
+			Spider Fangs are a special material useful for many pieces of summoner-based gear.
 			'''
-		Tooltip: ---
+		Tooltip: Obtain a Spider Fang
 	}
 
 	DefeatWeatherMiniboss: {
 		Title: Weather the Storms
 		Contents: Defeat a great weather entity residing in either the harshest Sandstorms or the coldest Snowstorms.
-		Tooltip: ---
+		Tooltip: Defeat a Sand Elemental or an Ice Golem
 	}
 
 	DefeatWyvern: {
-		Title: Soaring with Sky Serpants
+		Title: Soaring With Sky Serpents
 		Contents:
 			'''
 			Defeat a Wyvern, a giant sky dragon soaring high in the stratosphere.
 			Wyverns drop Souls of Flight, an essential material for most craftable wings.
 			'''
-		Tooltip: ---
+		Tooltip: Defeat a Wyvern
 	}
 
 	DefeatFlyingDutchman: {
 		Title: Liddle-liddle-lee
 		Contents: Defeat the Flying Dutchman, a soaring pirate ship fit with plenty of cannons to knock any who rival it.
-		Tooltip: ---
+		Tooltip: Defeat the Flying Dutchman
 	}
 
 	KillHardmodeBloodMoonReel: {
-		Title: It Came From The Blood Lake
-		Contents: Fish up a Hardmode Bloodmoon monster and defeat it for special loot.
-		Tooltip: ---
+		Title: It Came From the Blood Lake
+		Contents: Fish up a Hardmode Blood Moon monster and defeat it for special loot.
+		Tooltip: Get a rare drop from a Blood Eel or Hemogoblin Shark
 	}
 
 	GetHardmodeWingMaterial: {
-		Title: Foes of a feather flock together
-		Contents: Many foes will occasionally drop a large Feather item or some special ingredient that will be able to craft a Pair of Wings, Collect any one of these!
-		Tooltip: ---
+		Title: Foes of a Feather Flock Together
+		Contents: Many foes will occasionally drop a large feather or some special ingredient that can be used to craft a pair of wings. Collect any one of these!
+		Tooltip: Obtain a Giant Harpy, Bone, Fire or Ice Feather
 	}
 
 	DefeatMothron: {
 		Title: Kaiju Beatdown
 		Contents: Defeat the buzzing Mothron, a massive moth-like monstrosity roaming the advanced Solar Eclipse.
-		Tooltip: ---
+		Tooltip: Defeat a Mothron
 	}
 
 	// ------------------
 	// <-> Biome Content <->
 	
-	BiomeHardmodeEvil: {
+	EnterHardmodeEvil: {
 		Title: Evil Up
-		Contents: -
-		Tooltip: ---
+		Contents: PLACEHOLDER
+		Tooltip: Enter the Corruption or Crimson in Hardmode
 	}
 
 	GetEvilEssence: {
 		Title: Essence of Evil
-		Contents: Fight new monsters lurking in the newly erected underground {Corruption / Crimson} and collect {Cursed Flames / Ichor}, the essence of the infection.
-		Tooltip: ---
+		Contents: Fight new monsters lurking in the newly erected underground Corruption or Crimson and collect Cursed Flames or Ichor, the essence of the infection.
+		Tooltip: Obtain Cursed Flames or Ichor
 	}
 
 	GetInfectionSouls: {
 		Title: Light and Dark
-		Contents: Collect the souls of the dark night and the glimmering light from the enemies of the underground {Corruption / Crimson} and Hallow biomes
-		Tooltip: ---
+		Contents: Collect the souls of the dark night and the glimmering light from the enemies of the underground Corruption, Crimson and Hallow biomes.
+		Tooltip: Obtain a Soul of Light or Soul of Night
 	}
 
 	GetDesertShard: {
-		Title: Ill Deserts And Glistening Dunes
-		Contents: Deserts struck by the infection of either light or dark will house special infected variants of various enemies, some of which can drop special materials..
-		Tooltip: ---
+		Title: Ill Deserts and Glistening Dunes
+		Contents: Deserts struck by the infection of either light or dark will house special infected variants of various enemies, some of which can drop special materials...
+		Tooltip: PLACEHOLDER
 	}
 
 	GetKeyOfNight: {
 		Title: Key of Night
-		Contents: Deserts struck by the infection of either light or dark will house special infected variants of various enemies, some of which can drop special materials..
-		Tooltip: ---
+		Contents: Craft a Key of Night, capable of awakening a chest into a monstrous Corrupt or Crimson form...
+		Tooltip: Obtain a Key of Night
 	}
 
 	GetKeyOfLight: {
 		Title: Key of Light
-		Contents: Craft a Key of Light, capable of awakening a chest into a monstrous Hallow form..
-		Tooltip: ---
+		Contents: Craft a Key of Light, capable of awakening a chest into a monstrous Hallow form...
+		Tooltip: Obtain a Key of Light
 	}
 
 	DefeatBiomeMimic: {
 		Title: I'm Not Loot.
-		Contents: Defeat a powerful Biome Mimic, a great impostor of the underground Hallowed or {Corruption / Crimson}.
-		Tooltip: ---
+		Contents: Defeat a powerful Biome Mimic, a great impostor of the underground Hallow, Corruption or Crimson.
+		Tooltip: Defeat a Biome Mimic
 	}
 
 	// <-> The Hallow <->
 	
-	BiomeHallow: {
+	EnterHallow: {
 		Title: The Hallow
-		Contents: A land of fairy-tales and magic turned vicious, The Hallow is the antithesis to the evil biome and will spread just like it unless stopped.
-		Tooltip: ---
+		Contents: A land of fairy tales and magic turned vicious, the Hallow is the antithesis to the evil biome and will spread just like it unless stopped.
+		Tooltip: Enter the Hallow
 	}
 
 	GetPearlwood: {
 		Title: Pearlescent Timber
-		Contents: Chop down some Pearlwood Trees, they may be of little use by now; but theyre great wood!
-		Tooltip: ---
+		Contents: Chop down some Pearlwood trees. They may be of little use by now, but they're great wood!
+		Tooltip: Obtain Pearlwood
 	}
 
 	GetAFairyCritter: {
@@ -194,25 +186,25 @@ Chapter0: {
 			Shake up a Pearlwood tree and net any Fairy that flies out.
 			You can then send them out in the caves and they will find new loot for you!
 			'''
-		Tooltip: ---
+		Tooltip: Catch a Fairy
 	}
 
 	GetGelaticCrystal: {
-		Title: A Gelatin in The Rough
+		Title: A Gelatin in the Rough
 		Contents: Find a Gelatin Crystal deep within the underground Hallow, glistening brightly among the rest.
-		Tooltip: ---
+		Tooltip: Obtain a Gelatin Crystal
 	}
 
 	GetCrystalAssasinSet: {
 		Title: Shining Shinobi
 		Contents: Loot a full set of Crystal Assassin armor and dash around with style!
-		Tooltip: ---
+		Tooltip: Obtain a full Crystal Assassin armor set
 	}
 
 	DefeatRainbowSlime: {
-		Title: Across The Rainbow
+		Title: Across the Rainbow
 		Contents: Defeat a Rainbow Slime, rarely seen hopping in the iridescent rainfalls of the Hallow.
-		Tooltip: ---
+		Tooltip: Defeat a Rainbow Slime
 	}
 
 	DefeatChaosElemental: {
@@ -220,52 +212,64 @@ Chapter0: {
 		Contents:
 			'''
 			Defeat a Chaos Elemental, an uncommon yet extremely evasive enemy found in the Underground Hallow.
-			Rumors say these erratic beings use a special rod to blink about..
+			Rumors say these erratic beings use a special rod to blink about...
 			'''
-		Tooltip: ---
+		Tooltip: Defeat a Chaos Elemental
 	}
 }
 
 Chapter1: {
+	Name: PLACEHOLDER
+
+	NewThreatsInfo: {
+		Title: New Threats, Same Plan
+		Contents:
+			'''
+			With the release of the spirits of Light and Dark, greater enemies and monsters have arrived in the world of Terraria in both new and old places.
+			These are some of the major new encounters, but you're encouraged to visit old biomes as they've almost certainly got new things within!
+			'''
+		Tooltip: Info: New Threats
+	}
+
 	// --------------------
 	// <-> Main Pathway <->
 	
 	CraftHallowedPickaxe: {
 		Title: Drax Attax
-		Contents: Craft a drax or pickaxe axe using hallowed bars, and the souls of the three mechanical bosses.
-		Tooltip: ---
+		Contents: Craft a Drax or Pickaxe Axe using Hallowed Bars and the souls of the three mechanical bosses.
+		Tooltip: Craft a mining tool using Hallowed Bars
 	}
 
 	CraftChlorophyteBars: {
 		Title: Photosynthesis
 		Contents:
 			'''
-			Mine chlorophyte, an organic ore found deep among the thickest of flora.
-			Chlorophyte is an extremely versatile ore, used in a lot of advanced crafts and alloying, be sure to get a bunch!
+			Mine Chlorophyte, an organic ore found deep among the thickest of flora.
+			Chlorophyte is an extremely versatile ore, used in a lot of advanced crafts and alloying; be sure to get a bunch!
 			'''
-		Tooltip: ---
+		Tooltip: Craft a Chlorophyte Bar
 	}
 
 	GetTurtleShells: {
 		Title: Shell Armor
-		Contents: Collect Turtle Shells from Giant Turtles in the Jungle and use them alongside Chlorophyte to create the Turtle Armor, a melee armorset that can be upgraded into the penultimate melee set.
-		Tooltip: ---
+		Contents: Collect Turtle Shells from Giant Turtles in the Jungle and use them alongside Chlorophyte to create the Turtle Armor, a melee armor set that can be upgraded into the penultimate melee set.
+		Tooltip: Obtain a Turtle Shell
 	}
 
 	GetTheAxe: {
 		Title: Shreddin' Fiber Cords
 		Contents: Obtain The Axe, a rare drop from Plantera capable of easily chopping trees with its hardcore vibes.
-		Tooltip: ---
+		Tooltip: Obtain The Axe
 	}
 
 	CraftShroomite: {
 		Title: Mycelially Reinforced
-		Contents: Alloy together Chlorophyte and Glowing Mushrooms at an Autohammer to create Shroomite Bars, a military grade metal capable of crafting a penultimate Ranged armor-set.
-		Tooltip: ---
+		Contents: Alloy together Chlorophyte and Glowing Mushrooms at an Autohammer to create Shroomite Bars, a military grade metal capable of crafting a penultimate Ranged armor set.
+		Tooltip: Craft a Shroomite Bar
 	}
 
 	GetDungeonDrop: {
-		Title: Robbing The Grave
+		Title: Robbing the Grave
 		Contents: Obtain a rare treasure from a difficult monster in the dungeon.
 		Tooltip: ---
 	}
@@ -273,13 +277,13 @@ Chapter1: {
 	LootBiomeChest: {
 		Title: Big Booty
 		Contents: Unlock one of the dungeon's large, mysterious chests with a special key.
-		Tooltip: ---
+		Tooltip: Unlock and loot a Dungeon Biome Chest
 	}
 
 	CraftSpectreBars: {
-		Title: Half-living Bar
-		Contents: Alloy together Chlorophyte and Ectoplasm to create Spectre Bars, a magically charged metal capable of crafting a penultimate Mage armor-set.
-		Tooltip: ---
+		Title: Half-Living Bar
+		Contents: Alloy together Chlorophyte and Ectoplasm to create Spectre Bars, a magically charged metal capable of crafting a penultimate Mage armor set.
+		Tooltip: Craft a Spectre Bar
 	}
 
 	GetSpookyWood: {
@@ -289,23 +293,23 @@ Chapter1: {
 			Kill the enemies of the Harvest Moon and collect a bunch of Spooky Wood.
 			Spooky Wood can be used to craft a powerful penultimate Summoner armor set.
 			'''
-		Tooltip: ---
+		Tooltip: Obtain Spooky Wood
 	}
 
-	SubbiomeTemple: {
+	EnterTemple: {
 		Title: Temple Raider
 		Contents: Breach the impenetrable walls of the jungle temple.
-		Tooltip: ---
+		Tooltip: Enter the Jungle Temple
 	}
 
 	LootTempleChest: {
 		Title: I Ahm Loohte!
 		Contents:
 			'''
-			Discover an Lihzahrd Chest within the Temple and take the special Power Cell within.
+			Discover a Lihzahrd Chest within the Temple and take the special Power Cell within.
 			You may also find Solar Tablets, and fight stronger enemies within the Solar Eclipse.
 			'''
-		Tooltip: ---
+		Tooltip: Loot a Lihzahrd Chest
 	}
 
 	// --------------
@@ -316,41 +320,49 @@ Chapter1: {
 		Contents:
 			'''
 			Get observed by a Martian Probe, found more frequently the higher up in the world you are.
-			Getting spotted may alert an armada of inter-planetary madness..
+			Getting spotted may alert an armada of interplanetary madness...
 			'''
-		Tooltip: ---
+		Tooltip: Get spotted by a Martian Probe
 	}
 
 	CatchTruffleWorm: {
 		Title: Trufflesome Critter
-		Contents: ""
-		Tooltip: ---
+		Contents: An extremely rare, difficult to catch glowworm. A specific, powerful sea creature is insatiably attracted to these.
+		Tooltip: Catch a Truffle Worm
 	}
 
 	CatchPrismaticLacewing: {
 		Title: Glorious Flutter
-		Contents: ""
-		Tooltip: ---
+		Contents: Should one of these luminescent beings perish in the chaos of night, a sleeping tyrant is rumored to violently awaken.
+		Tooltip: Catch a Prismatic Lacewing
 	}
 
 	GetPenultimateWings: {
-		Title: ---
+		Title: Soaring Through Light and Waves
 		Contents: Obtain powerful rare wings from either the Empress of Light, Duke Fishron or Betsy.
-		Tooltip: ---
+		Tooltip: Obtain Empress, Fishron or Betsy's Wings
+	}
+
+	GetSpectre: {
+		Title: PLACEHOLDER
+		Contents: PLACEHOLDER
+		Tooltip: PLACEHOLDER
 	}
 }
 
 Chapter2: {
+	Name: Journey's End
+
 	EncounterCultists: {
 		Title: Invoking the Cultists
 		Contents: After the defeat of the Golem deep within the Temple, you will find the dungeon's Cult enacting a terrible ritual, intending to bring the end of Terraria.
-		Tooltip: ---
+		Tooltip: Approach the Lunatic Cultists
 	}
 
 	// -------------------
 	// <-> Lunar Event <->
 	
-	InfoLunarPillars: {
+	LunarPillarsInfo: {
 		Title: The Lunar Event & Its Pillars
 		Contents:
 			'''
@@ -359,75 +371,77 @@ Chapter2: {
 			After the defeat of a Lunar Pillar, you will get its Lunar Fragments.
 			Each one is associated with a certain class, making powerful gear for it.
 			'''
-		Tooltip: ---
+		Tooltip: Info: Lunar Pillars
 	}
 
 	KillSolarPillar: {
 		Title: Solar Seal
 		Contents: Destroy the Solar Pillar, one of the seals of an ancient terrible tyrant.
-		Tooltip: ---
+		Tooltip: Destroy the Solar Pillar
 	}
 
 	UseSolarFragments: {
 		Title: Solar Powered
 		Contents: Conjure yourself celestial Melee gear out of Solar Fragments using the Ancient Manipulator.
-		Tooltip: ---
+		Tooltip: Craft anything using Solar Fragments
 	}
 
 	KillVortexPillar: {
 		Title: Vortex Seal
 		Contents: Destroy the Vortex Pillar, one of the seals of an ancient terrible tyrant.
-		Tooltip: ---
+		Tooltip: Destroy the Vortex Pillar
 	}
 
 	UseVortexFragments: {
-		Title: Stuck in The Vortex
+		Title: Stuck in the Vortex
 		Contents: Conjure yourself celestial Ranger gear out of Vortex Fragments using the Ancient Manipulator.
-		Tooltip: ---
+		Tooltip: Craft anything using Vortex Fragments
 	}
 
 	KillNebulaPillar: {
 		Title: Nebula Seal
 		Contents: Destroy the Nebula Pillar, one of the seals of an ancient terrible tyrant.
-		Tooltip: ---
+		Tooltip: Destroy the Nebula Pillar
 	}
 
 	UseNebulaFragments: {
-		Title: Nebulous aiosjoasi
+		Title: PLACEHOLDER
 		Contents: Conjure yourself celestial Mage gear out of Nebula Fragments using the Ancient Manipulator.
-		Tooltip: ---
+		Tooltip: Craft anything using Nebula Fragments
 	}
 
 	KillStardustPillar: {
 		Title: Stardust Seal
 		Contents: Destroy the Stardust Pillar, one of the seals of an ancient terrible tyrant.
-		Tooltip: ---
+		Tooltip: Destroy the Stardust Pillar
 	}
 
 	UseStardustFragments: {
 		Title: Foes to Ashes, Stars to Dust
 		Contents: Conjure yourself celestial Summoner gear out of Stardust Fragments using the Ancient Manipulator.
-		Tooltip: ---
+		Tooltip: Craft anything using Stardust Fragments
 	}
 
 	CraftLunarHook: {
-		Title: Next, We are going to steal.. THE MOON!
+		Title: Next, We Are Going to Steal... THE MOON!
 		Contents: Using all 4 of the powerful Lunar Fragments, conjure a most powerful Grappling Hook in the form of the Lunar Hook.
-		Tooltip: ---
+		Tooltip: Craft a Lunar Hook
 	}
 
 	CraftCelestialSigil: {
 		Title: Retry
-		Contents: Using all 4 of the powerful Lunar Fragments, Conjure a Celestial Sigil to bring forth the terrible tyrant directly, cutting the need to destroy the Lunar Pillars each time.
-		Tooltip: ---
+		Contents: Using all 4 of the powerful Lunar Fragments, conjure a Celestial Sigil to bring forth the terrible tyrant directly, cutting the need to destroy the Lunar Pillars each time.
+		Tooltip: Craft a Celestial Sigil
 	}
 }
 
 Chapter3: {
+	Name: After the Journey
+
 	GetLuminiteBars: {
-		Title: ---
-		Contents: Using the ore dropped by the Moon Lord; Forge yourself some Luminite Bars, a celestial metal with immense lunar amplification potential.
-		Tooltip: ---
+		Title: Moon Metal
+		Contents: Using the ore dropped by the Moon Lord, forge yourself some Luminite Bars, a celestial metal with immense lunar amplification potential.
+		Tooltip: Obtain Luminite Bars
 	}
 
 	// ----------------
@@ -436,43 +450,43 @@ Chapter3: {
 	GetSolarSet: {
 		Title: Force of a Solar Eruption
 		Contents: Using Luminite Bars and Solar Fragments, conjure an ultimate Warrior armor set fueled by the cosmos.
-		Tooltip: ---
+		Tooltip: Obtain a full Solar Flare armor set
 	}
 
 	GetVortexSet: {
 		Title: Pull of a Black Hole's Vortex
 		Contents: Using Luminite Bars and Vortex Fragments, conjure an ultimate Ranger armor set fueled by the cosmos.
-		Tooltip: ---
+		Tooltip: Obtain a full Vortex armor set
 	}
 
 	GetNebulaSet: {
 		Title: Energy of a Luminescent Nebula
 		Contents: Using Luminite Bars and Nebula Fragments, conjure an ultimate Mage armor set fueled by the cosmos.
-		Tooltip: ---
+		Tooltip: Obtain a full Nebula armor set
 	}
 
 	GetStardustSet: {
-		Title: () from a Planet's Stardust
+		Title: Birthing From a Planet's Stardust
 		Contents: Using Luminite Bars and Stardust Fragments, conjure an ultimate Summoner armor set fueled by the cosmos.
-		Tooltip: ---
+		Tooltip: Obtain a full Stardust armor set
 	}
 
 	// ---------------------
 	// <-> Epilogue Info <->
 	
-	InfoBook3: {
+	Book3Info: {
 		Title: ---
 		Contents: -
 		Tooltip: ---
 	}
 
-	Info100%Game: {
+	100%GameInfo: {
 		Title: ---
 		Contents: -
 		Tooltip: ---
 	}
 
-	InfoNextTime: {
+	NextTimeInfo: {
 		Title: ---
 		Contents: -
 		Tooltip: ---

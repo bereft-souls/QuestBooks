@@ -8,7 +8,7 @@ public class DefeatOgre : VanillaQuest
     // Not affected by other mods, does not need to be a set
     public static readonly int[] OgreTypes = [
         NPCID.DD2OgreT2,
-        NPCID.DD2OgreT2
+        NPCID.DD2OgreT3
     ];
 
     public override bool CheckCompletion() => false;

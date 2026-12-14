@@ -8,5 +8,5 @@ public class KillPinky : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    //public class KillPinkyCheck() : KillNPCHook<KillPinky>(NPCID.Pinky);
+    public class KillPinkyCheck() : KillNPCHook<KillPinky>(NPCID.Pinky);
 }

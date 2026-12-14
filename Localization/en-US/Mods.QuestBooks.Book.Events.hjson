@@ -1,7 +1,7 @@
 // ------------------------
 // <-> "Weather" Events <->
 
-BloodMoonDefeated: {
+DefeatBloodMoon: {
 	Title: Bloodbath
 	Contents:
 		'''
@@ -9,30 +9,25 @@ BloodMoonDefeated: {
 
 		Blood moons can now occur randomly each night, or be forcefully conjured using a Bloody Tear [i:BloodMoonStarter].
 
-		(Tip: Bloody Tears [i:BloodMoonStarter] are rarely dropped by Grooms and Brides, that rarely spawn in Graveyards!)
+		(Tip: Bloody Tears [i:BloodMoonStarter] are rarely dropped by Grooms and Brides, which rarely spawn in Graveyards!)
 		'''
 	Tooltip: Survive a Blood Moon
 }
 
-DreadnautilusDefeated: {
+DefeatDreadnautilus: {
 	Title: Dreadnautilus
 	Contents:
 		'''
-		Defeat the Dreadnautilus, murderous mollusk lurking beneath the surface of the
-		sanguine seas.
+		Defeat the Dreadnautilus, murderous mollusk lurking beneath the surface of the sanguine seas.
 
-		The Dreadnautilus is a rare and viscious mollusk that surfaces during the toughest blood moons and is rarely reeled up when fishing during it.
+		The Dreadnautilus is a rare and vicious mollusk that surfaces during the toughest blood moons and is rarely reeled up when fishing during it.
 		'''
 	Tooltip: Defeat a Dreadnautilus
 }
 
-SolarEclipseDefeated: {
+DefeatSolarEclipse: {
 	Title: Kill the Sun
-	Contents:
-		'''
-		Survive a solar eclipse, a day darker than night filled with creatures of horror that can occur after the defeat of any Mechanical Boss. [i:MechanicalEye][i:MechanicalWorm][i:MechanicalSkull]
-
-		'''
+	Contents: Survive a solar eclipse, a day darker than night filled with creatures of horror that can occur after the defeat of any Mechanical Boss. [i:MechanicalEye][i:MechanicalWorm][i:MechanicalSkull]
 	Tooltip: Survive a Solar Eclipse
 }
 
@@ -41,7 +36,7 @@ SolarEclipseDefeated: {
 
 // <!> None of these explain "how to", thats in a base quest before them <!>
 
-OOAT1Defeated: {
+DefeatOOAT1: {
 	Title: Old One's Army
 	Contents:
 		'''
@@ -52,19 +47,18 @@ OOAT1Defeated: {
 	Tooltip: Defeat the Old One's Army - 1
 }
 
-OOAT2Defeated: {
+DefeatOOAT2: {
 	Title: Old One's Army (Rematch)
 	Contents:
 		'''
-		Repel the second invasion of the Old One's
-		Army by defeating the Ogre, a nasty brute with a fondness for clubbing.
+		Repel the second invasion of the Old One's Army by defeating the Ogre, a nasty brute with a fondness for clubbing.
 
-		The Ogre will only start march with the army after the defeat of a Mechanical Boss. [i:MechanicalEye][i:MechanicalWorm][i:MechanicalSkull]
+		The Ogre will only start marching with the army after the defeat of a Mechanical Boss. [i:MechanicalEye][i:MechanicalWorm][i:MechanicalSkull]
 		'''
 	Tooltip: Defeat the Old One's Army - 2
 }
 
-OOAT3Defeated: {
+DefeatOOAT3: {
 	Title: Old One's Army (Final Stand)
 	Contents:
 		'''
@@ -78,24 +72,22 @@ OOAT3Defeated: {
 // ------------------------
 // <-> Invasion Events <->
 
-GoblinArmyDefeated: {
+DefeatGoblinArmy: {
 	Title: Goblin Punter
 	Contents:
 		'''
 		Triumph over a goblin invasion, a ragtag regiment of crude, barbaric, pointy-eared warriors and their shadowflame sorcerers.
 
-		The goblin army may come to wreck havoc and dismay at any point, but will immediately approach if invoked using a Goblin Battle Standard [i:GoblinBattleStandard].
+		The goblin army may come to wreak havoc and dismay at any point, but will immediately approach if invoked using a Goblin Battle Standard [i:GoblinBattleStandard].
 		'''
 	Tooltip: Defeat the Goblin Army
 }
 
-PiratesDefeated: {
+DefeatPirates: {
 	Title: Walk the Plank
 	Contents:
 		'''
-		Triumph over a pirate invasion, a group of
-		pillagers from the sea out for your booty...
-		and your life!
+		Triumph over a pirate invasion, a group of pillagers from the sea out for your booty... and your life!
 
 		The pirates may heave-ho and anchor down come any dawn, but will set their sails immediately if you find a special Pirate Map [i:PirateMap] from Ocean mobs.
 		'''
@@ -104,7 +96,7 @@ PiratesDefeated: {
 
 // <!> below doesnt need "how to", thats in a base quest before it <!>
 
-MartianInvasionDefeated: {
+DefeatMartianInvasion: {
 	Title: Tin-Foil Hatter
 	Contents: Triumph over a martian invasion, when beings from out of this world come to scramble your brains and probe you in uncomfortable places.
 	Tooltip: Defeat the Martian Invasion
@@ -113,37 +105,33 @@ MartianInvasionDefeated: {
 // <-> Lunar Invasion <->
 // <!> None of these explain "how to", thats in a base quest before them <!>
 
-AllPillarsDefeated: {
+DefeatAllPillars: {
 	Title: Star Destroyer
-	Contents: Defeat the four celestial towers of the moon, and prepare for its wrath..
+	Contents: Defeat the four celestial towers of the moon, and prepare for its wrath...
 	Tooltip: Defeat the Celestial Invasion
 }
 
-SolarPillarDefeated: {
+DefeatSolarPillar: {
 	Title: Solar Pillar
 	Contents: Destroy the Solar Pillar, one of the seals of an ancient terrible tyrant.
 	Tooltip: Defeat the Solar Pillar
 }
 
-VortexPillarDefeated: {
+DefeatVortexPillar: {
 	Title: Vortex Pillar
 	Contents: Destroy the Vortex Pillar, one of the seals of an ancient terrible tyrant.
 	Tooltip: Defeat the Vortex Pillar
 }
 
-NebulaPillarDefeated: {
+DefeatNebulaPillar: {
 	Title: Nebula Pillar
 	Contents: Defeat the Nebula Pillar, one of the seals of an ancient terrible tyrant.
 	Tooltip: Defeat the Nebula Pillar
 }
 
-StardustPillarDefeated: {
+DefeatStardustPillar: {
 	Title: Stardust Pillar
-	Contents:
-		'''
-		Defeat the Stardust Pillar, one of the seals
-		of an ancient terrible tyrant.
-		'''
+	Contents: Defeat the Stardust Pillar, one of the seals of an ancient terrible tyrant.
 	Tooltip: Defeat the Stardust Pillar
 }
 
@@ -151,18 +139,18 @@ StardustPillarDefeated: {
 // <-> Seasonal Moons <->
 // <!> None of these explain "how to", thats in a base quest before them <!>
 
-MourningWoodDefeated: {
+DefeatMourningWood: {
 	Title: Charred for Life
 	Contents:
 		'''
-		Defeat a Mourning Wood, terrifying charred tree trunks that roam the Pumpkin Moon.
+		Defeat a Mourning Wood, a terrifying charred tree trunk that roams the Pumpkin Moon.
 
 		Mourning Woods will begin to appear in wave 6 of the Pumpkin Moon [i:PumpkinMoonMedallion].
 		'''
 	Tooltip: Defeat a Mourning Wood
 }
 
-PumpkingDefeated: {
+DefeatPumpking: {
 	Title: Ruler of the Harvest
 	Contents:
 		'''
@@ -173,53 +161,46 @@ PumpkingDefeated: {
 	Tooltip: Defeat the Pumpking
 }
 
-PumpkinMoonDefeated: {
+DefeatPumpkinMoon: {
 	Title: Baleful Harvest
-	Contents:
-		'''
-		Reach the 15th wave of a Pumpkin
-		Moon [i:PumpkinMoonMedallion], where evil lurks among the autumn harvest.
-		'''
+	Contents: Reach the 15th wave of a Pumpkin Moon [i:PumpkinMoonMedallion], where evil lurks among the autumn harvest.
 	Tooltip: Defeat the Pumpkin Moon
 }
 
-EverscreamDefeated: {
-	Title: In The Pines
+DefeatEverscream: {
+	Title: In the Pines
 	Contents:
 		'''
-		Defeat an Everscream, a horrifying mutilation of a christmas tree set filled with wrath.
+		Defeat an Everscream, a horrifying mutilation of a Christmas tree filled with wrath.
 
 		Everscreams will begin to appear in wave 4 of the Frost Moon [i:NaughtyPresent].
 		'''
 	Tooltip: Defeat an Everscream
 }
 
-SantaNK1Defeated: {
-	Title: Ho- Ho- Horror
+DefeatSantaNK1: {
+	Title: Ho-Ho-Horror
 	Contents:
 		'''
-		Defeat a Santa-NK1, a menacing and brutal war-machine mimicing the jolly and
-		caring appearance of Santa.
+		Defeat a Santa-NK1, a menacing and brutal war-machine mimicking the jolly and caring appearance of Santa.
 
-		Santa-NK1s will begin to appear in wave 7
-		of the Frost Moon [i:NaughtyPresent].
+		Santa-NK1s will begin to appear in wave 7 of the Frost Moon [i:NaughtyPresent].
 		'''
 	Tooltip: Defeat a Santa-NK1
 }
 
-IceQueenDefeated: {
+DefeatIceQueen: {
 	Title: Frigid Ruler
 	Contents:
 		'''
-		Defeat the Ice Queen, the cold and elegant
-		ruler of the Frost Moon.
+		Defeat the Ice Queen, the cold and elegant ruler of the Frost Moon.
 
 		Ice Queens will begin to appear in wave 11 of the Frost Moon [i:NaughtyPresent].
 		'''
 	Tooltip: Defeat the Ice Queen
 }
 
-FrostMoonDefeated: {
+DefeatFrostMoon: {
 	Title: Ice Scream
 	Contents: Reach the 15th wave of a Frost Moon [i:NaughtyPresent], where the festive season quickly degrades into madness.
 	Tooltip: Defeat the Frost Moon

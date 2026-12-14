@@ -1,5 +1,5 @@
 Placeholder: {
-	Name: Placeholder Quest
+	Title: Placeholder Quest
 	Contents:
 		'''
 		This is a placeholder quest.
@@ -143,20 +143,25 @@ Designer: {
 	ChangeQuestBookName: Change QuestBook localization key
 	ChangeChapterName: Change BookChapter localization key
 	NoInfoPage: Element does not contain an info page!
+	SelectQuestLog:
+		'''
+		[c/CCC018:Select Quest Log]
+		Choose which quest log to view.
+		'''
 }
 
 Elements: {
 	KeyWordsLocalization:
 		'''
 		A localization entry that contains a set of "keywords" that can be used to filter elements on the canvas.
-		Each keyword should be separated by a comma , with no whitespace in between keywords/commas (keywords themselves can contain whitespace).
+		Each keyword should be separated by a comma, with no whitespace in between keywords/commas (keywords themselves can contain whitespace).
 		You can leave this empty to avoid filtering.
 		'''
 	Connector:
 		'''
 		Connects two "connectable" elements on the canvas. Acts as a visual and functional bridge,
 		allowing you to check for connection criteria to modify an element's behavior.
-		(Ex. only appearing after a pre-requisite is complete.)
+		(Ex. only appearing after a prerequisite is complete.)
 		'''
 	ConnectorThickness: The thickness of this connector, in pixels.
 	ConnectorPoint:
@@ -172,7 +177,7 @@ Elements: {
 	DisplayTexture: The path of the texture to display.
 	DisplayScale: The scale to display the texture at.
 	DisplayRotation: The rotation of the texture, in degrees.
-	QuestDisplay: Displays a quest on the canvas. Contains configuration for things like unlock pre-requisites, and texture overrides.
+	QuestDisplay: Displays a quest on the canvas. Contains configuration for things like unlock prerequisites, and texture overrides.
 	HiddenQuest:
 		'''
 		Allows you to implement connection logic for certain quests without having to display an extra element on the canvas.
@@ -201,8 +206,8 @@ Elements: {
 		The path of the texture to display when the quest has not yet been completed.
 		Leave empty to use the default behavior, which draws the completed texture in grayscale.
 		'''
-	DisplayPrerequisites: The number of "active feeds" required to this element in order for it to display on the canvas.
-	UnlockPrerequisites: The number of "active feeds" required to this element in order for it to be unlocked on the canvas.
+	DisplayPrerequisites: The number of "active feeds" required by this element in order for it to display on the canvas.
+	UnlockPrerequisites: The number of "active feeds" required by this element in order for it to be unlocked on the canvas.
 	QuestJump: Clicking this element will automatically jump the player to a different position in the quest log.
 	QuestJumpTexture: The path of the texture to display when this quest jump is clickable.
 	JumpBook: The 0-based index of the book you want to jump to in the active list of quest books.
@@ -211,6 +216,8 @@ Elements: {
 	TooltipLocalization: The localization key for this element's hover tooltip.
 	LockedTooltipLocalization: The localization key for this element's hover tooltip while locked.
 	QuestJumpHover: Quest Jump
+	DrawLayer: The draw layer of this element. Elements with a higher layer draw on top of elements with a lower layer. Connections draw at 0.25, and most elements default to 0.5.
+	ShowConnections: Whether connections leading to and from this element should be visible and active.
 }
 
 Library: {

@@ -1,163 +1,149 @@
-KingSlimeDefeated: {
+DefeatKingSlime: {
 	Title: Slippery Shinobi
 	Contents:
 		'''
-		Defeat King Slime, the lord of all things slimy. 
+		Defeat King Slime, the lord of all things slimy.
 
-		King Slime can be found after surviving through the Slime Rain, or summoned using a gel-based item called the
-		Slime Crown [i:SlimeCrown].
+		King Slime can be found after surviving through the Slime Rain, or summoned using a gel-based item called the Slime Crown [i:SlimeCrown].
 		'''
-	Tooltip: Defeat the King Slime
+	Tooltip: Defeat King Slime
 }
 
-EyeOfCthulhuDefeated: {
+DefeatEyeOfCthulhu: {
 	Title: Eye on You
 	Contents:
 		'''
 		Defeat the Eye of Cthulhu, an ocular menace who only appears at night.
 
-		The Eye of Cthulhu can occasionally arrive
-		during the night, or can be summoned with a lens-based idol known as the Suspicious Looking Eye [i:SuspiciousLookingEye] at night.
+		The Eye of Cthulhu can occasionally arrive during the night, or can be summoned with a lens-based idol known as the Suspicious Looking Eye [i:SuspiciousLookingEye] at night.
 		'''
 	Tooltip: Defeat the Eye of Cthulhu
 }
 
-EaterOfWorldsDefeated: {
+DefeatEaterOfWorlds: {
 	Title: Worm Fodder
 	Contents:
 		'''
-		Defeat the Eater of Worlds, a massive worm who dwells in the corruption.
+		Defeat the Eater of Worlds, a massive worm who dwells in the Corruption.
 
 		The Eater of Worlds will appear after the shattering of 3 Shadow Orbs [i:ShadowOrb], or lured in using rotten Worm Food [i:WormFood].
 		'''
 	Tooltip: Defeat the Eater of Worlds
 }
 
-BrainOfCthulhuDefeated: {
+DefeatBrainOfCthulhu: {
 	Title: Mastermind
 	Contents:
 		'''
-		Defeat the Brain of Cthulhu, an enormous
-		demon brain which haunts the creeping crimson.
+		Defeat the Brain of Cthulhu, an enormous demon brain which haunts the creeping Crimson.
 
-		The Brain of Cthulhu will manifest after the destruction of 3 Crimson Hearts [i:CrimsonHeart], or
-		summoned using a Bloody Spine [i:BloodySpine].
+		The Brain of Cthulhu will manifest after the destruction of 3 Crimson Hearts [i:CrimsonHeart], or summoned using a Bloody Spine [i:BloodySpine].
 		'''
 	Tooltip: Defeat the Brain of Cthulhu
 }
 
-QueenBeeDefeated: {
+DefeatQueenBee: {
 	Title: Sting Operation
 	Contents:
 		'''
 		Defeat the Queen Bee, the matriarch of the jungle hives.
 
-		The Queen Bee will defend her hive if you
-		hurt one of her larvae, or can be called upon using an Abeemination [i:Abeemination].
+		The Queen Bee will defend her hive if you hurt one of her larvae, or can be called upon using an Abeemination [i:Abeemination].
 		'''
 	Tooltip: Defeat the Queen Bee
 }
 
-DeerclopsDefeated: {
-	Title: An Eye For An Eye
+DefeatDeerclops: {
+	Title: An Eye for an Eye
 	Contents:
 		'''
 		Defeat Deerclops, the chilly one-eyed monstrosity from a foreign land.
 
-		The Deerclops will rummage through the cold blizzards of the tundra at night, or can be summoned using a Deer Thing [i:DeerThing].
+		Deerclops will rummage through the cold blizzards of the tundra at night, or can be summoned using a Deer Thing [i:DeerThing].
 		'''
-	Tooltip: Defeat the Deerclops
+	Tooltip: Defeat Deerclops
 }
 
-SkeletronDefeated: {
+DefeatSkeletron: {
 	Title: Boned
 	Contents:
 		'''
 		Defeat Skeletron, the cursed guardian of the dungeon.
 
-		Skeletron will manifest when taking a part of the Old Man's Curse at the dungeon, or
-		by killing the Clothier using a Clothier Voodoo Doll [i:ClothierVoodooDoll].
+		Skeletron will manifest when you take on the Old Man's Curse at the Dungeon, or by killing the Clothier using a Clothier Voodoo Doll [i:ClothierVoodooDoll].
 		'''
 	Tooltip: Defeat Skeletron
 }
 
-WallOfFleshDefeated: {
+DefeatWallOfFlesh: {
 	Title: Still Hungry
 	Contents:
 		'''
-		Defeat the Wall of Flesh, the master and core of the world who arises after a great,
-		burning sacrifice.
+		Defeat the Wall of Flesh, the master and core of the world who arises after a great, burning sacrifice.
 
-		The Wall of Flesh will emerge after the sacrifice of a tennant in the deep lava pools of the underworld.
+		The Wall of Flesh will emerge after the sacrifice of a tenant in the deep lava pools of the underworld.
 
 		Perhaps a Voodoo Doll [i:GuideVoodooDoll] would suffice?
 		'''
 	Tooltip: Defeat the Wall of Flesh
 }
 
-QueenSlimeDefeated: {
+DefeatQueenSlime: {
 	Title: Just Desserts
 	Contents:
 		'''
-		Defeat Queen Slime, giving the coup-de-grace to the sovereign of all that
-		jiggles.
+		Defeat Queen Slime, giving the coup-de-grace to the sovereign of all that jiggles.
 
 		Queen Slime can be summoned using an iridescent Gelatin Crystal [i:QueenSlimeCrystal] from deep within the Hallow.
 		'''
 	Tooltip: Defeat Queen Slime
 }
 
-TheDestroyerDefeated: {
+DefeatTheDestroyer: {
 	Title: Earthmover
 	Contents:
 		'''
-		Defeat the Destroyer, a collossal burrowing
-		machine capable of wrecking entire biomes.
+		Defeat the Destroyer, a colossal burrowing machine capable of wrecking entire biomes.
 
 		The Destroyer will tunnel through the world of Terraria during Hardmode and may arrive naturally, or be called using a Mechanical Worm [i:MechanicalWorm].
 		'''
-	Tooltip: Defeat The Destroyer
+	Tooltip: Defeat the Destroyer
 }
 
-TheTwinsDefeated: {
+DefeatTheTwins: {
 	Title: Eyes on All
 	Contents:
 		'''
-		Defeat The Twins, mechanical observers of
-		the night that blaze and laser all they see.
+		Defeat the Twins, mechanical observers of the night that blaze and laser all they see.
 
-		The Twins will patrol around the world of Terraria during Hardmode and may arrive
-		naturally, or be called using a Mechanical Eye [i:MechanicalEye].
+		The Twins will patrol around the world of Terraria during Hardmode and may arrive naturally, or be called using a Mechanical Eye [i:MechanicalEye].
 		'''
-	Tooltip: Defeat The Twins
+	Tooltip: Defeat the Twins
 }
 
-SkeletronPrimeDefeated: {
+DefeatSkeletronPrime: {
 	Title: Steel Boned
 	Contents:
 		'''
-		Defeat Skeletron Prime, a malicious machine instilling fear on all who are unfortunate to come across it in the cold nights.
+		Defeat Skeletron Prime, a malicious machine instilling fear in all who are unfortunate enough to come across it in the cold nights.
 
-		Skeletron Prime will terrorize the world of Terraria during Hardmode and may arrive
-		naturally, or be called using a Mechanical Skull [i:MechanicalSkull].
+		Skeletron Prime will terrorize the world of Terraria during Hardmode and may arrive naturally, or be called using a Mechanical Skull [i:MechanicalSkull].
 		'''
 	Tooltip: Defeat Skeletron Prime
 }
 
-PlanteraDefeated: {
+DefeatPlantera: {
 	Title: The Great Southern Plantkill
 	Contents:
 		'''
-		Defeat Plantera, the overgrown monstrosity
-		of the jungle's depths
+		Defeat Plantera, the overgrown monstrosity of the jungle's depths.
 
-		Plantera will arrive once it feels a disturbance in its budding flowers; find and destroy the Plantera's Bulb, a luminous pink bud within the underground
-		jungle, to invoke it.
+		Plantera will arrive once it feels a disturbance in its budding flowers; find and destroy the Plantera's Bulb, a luminous pink bud within the underground jungle, to invoke it.
 		'''
 	Tooltip: Defeat Plantera
 }
 
-GolemDefeated: {
+DefeatGolem: {
 	Title: Lihzahrdian Idol
 	Contents:
 		'''
@@ -168,7 +154,7 @@ GolemDefeated: {
 	Tooltip: Defeat Golem
 }
 
-DukeFishronDefeated: {
+DefeatDukeFishron: {
 	Title: Fish Out of Water
 	Contents:
 		'''
@@ -179,31 +165,29 @@ DukeFishronDefeated: {
 	Tooltip: Defeat Duke Fishron
 }
 
-EmpressOfLightDefeated: {
+DefeatEmpressOfLight: {
 	Title: Fae Flayer
 	Contents:
 		'''
 		Defeat the Empress of Light, responsible for all those flashy lights and glitter.
 
-		The Empress of Light is extremly protective of her hallowed ecosystem. Bringing harm to the vibrant and elusive Prismatic Lacewing [i:EmpressButterfly] will invoke her
-		wrath immediately.
+		The Empress of Light is extremely protective of her hallowed ecosystem. Bringing harm to the vibrant and elusive Prismatic Lacewing [i:EmpressButterfly] will invoke her wrath immediately.
 		'''
 	Tooltip: Defeat the Empress of Light
 }
 
-LunaticCultistDefeated: {
+DefeatLunaticCultist: {
 	Title: Obsessive Devotion
 	Contents:
 		'''
-		Defeat the ancient Lunatic Cultist, fanatical
-		leader of the dungeon coven.
+		Defeat the ancient Lunatic Cultist, fanatical leader of the dungeon coven.
 
 		The Lunatic Cultist will come to fight if you choose to interfere with the coven's ritual at the entrance of the Dungeon.
 		'''
 	Tooltip: Defeat the Lunatic Cultist
 }
 
-MoonLordDefeated: {
+DefeatMoonLord: {
 	Title: Champion of Terraria
 	Contents:
 		'''

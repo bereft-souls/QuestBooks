@@ -4,5 +4,5 @@ public class GetDesertShard : VanillaQuest
 {
     public override QuestType QuestType => QuestType.Player;
 
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.AncientBattleArmorMaterial);
+    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.LightShard) || Main.LocalPlayer.HasItem(ItemID.DarkShard);
 }

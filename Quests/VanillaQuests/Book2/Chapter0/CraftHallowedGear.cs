@@ -1,5 +1,4 @@
 ﻿using QuestBooks.Quests.QuestSystems;
-using QuestBooks.Systems;
 using Terraria.DataStructures;
 
 namespace QuestBooks.Quests.VanillaQuests.Book2.Chapter0;
@@ -14,10 +13,8 @@ public class CraftHallowedGear : VanillaQuest
     {
         private static void Complete(Item item, RecipeItemCreationContext context)
         {
-            if (context.Recipe.HasIngredient(ItemID.HallowedBar))
-            {
+            if (!context.Recipe.HasIngredient(ItemID.HallowedBar))
                 return;
-            }
 
             QuestBooksMod.CompleteQuest<CraftHallowedGear>();
         }

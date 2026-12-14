@@ -13,12 +13,12 @@ Chapter0: {
 		Title: The World & Your Map
 		Contents:
 			'''
-			As you embark the world of terraria, you will find treasures, landmarks and structures to pillage and explore!
+			As you set out into the world of Terraria, you will find treasures, landmarks and structures to pillage and explore!
 
 			Some tips:
-			If you want to pinpoint a location to a friend, you can double click on the map to set a temporary ping!
-			Quickly toggle the map-mode via {Tab}
-			Alter the map's opacity with {Pgdwn / PgUp}
+			If you want to pinpoint a location to a friend, you can double-click on the map to set a temporary ping!
+			Quickly toggle the map mode with Tab.
+			Alter the map's opacity with Page Up / Page Down.
 			'''
 		Tooltip: Info: Map
 	}
@@ -32,14 +32,14 @@ Chapter0: {
 		Title: Towers of Nature
 		Contents:
 			'''
-			..Their canopies touching the heavens..
+			...Their canopies touching the heavens...
 
 			Venture deep into a Living Tree's trunk and explore the chambers within its roots.
 			'''
 		Tooltip: Explore a Living Tree
 	}
 
-	GardenGnome: {
+	PetrifyGnome: {
 		Title: Heliophobia
 		Contents:
 			'''
@@ -58,27 +58,27 @@ Chapter0: {
 			Might just blow in the wind!
 
 			Acquire and fly a kite on a windy day.
-			Basic kites are occasionally dropped by Balloon Slimes who spawn on windy days in the forest, while other kites may be harder to find..
+			Basic kites are occasionally dropped by Balloon Slimes who spawn on windy days in the forest, while other kites may be harder to find...
 			'''
 		Tooltip: Acquire and fly a kite on a windy day
 	}
 
 	KillPinky: {
-		Title: Pretty In Pink
+		Title: Pretty in Pink
 		Contents: Kill Pinky, a small yet deadly slime rarely found hopping through the Forest.
-		Tooltip: ---
+		Tooltip: Defeat Pinky
 	}
 
 	CraftPeaceCandle: {
 		Title: Tender Love and Candle
-		Contents: Craft a Peace Candle, it's calming flames lowering the spawnrate of all enemies around it.
-		Tooltip: ---
+		Contents: Craft a Peace Candle, its calming flames lowering the spawn rate of all enemies around it.
+		Tooltip: Craft a Peace Candle
 	}
 
 	LootSurfaceChest: {
 		Title: A Little Extra
-		Contents: Discover a surface chest and take a peek at its content.
-		Tooltip: ---
+		Contents: Discover a surface chest and take a peek at its contents.
+		Tooltip: Loot a surface chest
 	}
 
 	SurviveSlimeRain: {
@@ -86,7 +86,7 @@ Chapter0: {
 		Contents:
 			'''
 			Survive the slime rain, where gelatinous organisms fall from the sky in droves.
-			There may be consequences if you defeat too many..
+			There may be consequences if you defeat too many...
 			'''
 		Tooltip: Survive the slime rain
 	}
@@ -94,27 +94,27 @@ Chapter0: {
 	GetEoCSummon: {
 		Title: Eye on Me
 		Contents: Acquire a Suspicious Looking Eye, capable of luring the Eye of Cthulhu forcefully.
-		Tooltip: ---
+		Tooltip: Obtain a Suspicious Looking Eye
 	}
 
 	GetNinjaSet: {
 		Title: Stealth Mode
-		Contents: Loot a full set of Ninja Gear from King Slime and fire shuriken like a true ninja!.
-		Tooltip: ---
+		Contents: Loot a full set of Ninja Gear from King Slime and fire shuriken like a true ninja!
+		Tooltip: Throw a Shuriken while wearing a full Ninja armor set
 	}
 
 	UseBinoculars: {
-		Title: I Spy With my Binocular Eyes
-		Contents: Get the Binoculars, a rare drop from the Eye of Cthulhu and use them to see further than normal.
-		Tooltip: ---
+		Title: I Spy With My Binocular Eyes
+		Contents: Get the Binoculars, a rare drop from the Eye of Cthulhu, and use them to see further than normal.
+		Tooltip: Hold the Binoculars
 	}
 
 	CraftEvilBars: {
 		Title: Vile and Rancid
 		Contents:
 			'''
-			While caving throughout Terraria, you may have come across bright glowing ore you couldnt mine.. this is it!
-			Also dropped by the Eye of Cthulhu, {Demonite / Crimtane} Ore is a special type of ore linked to the infection of your world.
+			While caving throughout Terraria, you may have come across bright glowing ore you couldn't mine... this is it!
+			Also dropped by the Eye of Cthulhu, Demonite or Crimtane Ore is a special type of ore linked to the infection of your world.
 
 			This ore can be used to craft new powerful gear now and later down the line, so smelt it up and make yourself some wicked new gear!
 			'''
@@ -124,30 +124,30 @@ Chapter0: {
 	// --------------------
 	// <-> The Desert <->
 	
-	BiomeDesert: {
+	EnterDesert: {
 		Title: The Desert
-		Contents: A Barren and arid expanse home to a giant antlion nest within.
+		Contents: A barren and arid expanse, home to a giant antlion nest within.
 		Tooltip: Enter the Desert
 	}
 
 	CraftCactusGear: {
-		Title: Its The Quenchiest!
+		Title: It's the Quenchiest!
 		Contents: Chop down some Cactus and make yourself some prickly new gear!
-		Tooltip: ---
+		Tooltip: Craft anything using Cactus
 	}
 
 	LootDesertChest: {
 		Title: I Am Sandy Loot!
-		Contents: Discover a Sandstone Chest and take a peek at its content.
-		Tooltip: ---
+		Contents: Discover a Sandstone Chest and take a peek at its contents.
+		Tooltip: Loot a Sandstone Chest
 	}
 
 	GetSturdyFossils: {
-		Title: Archeologist In The Making
+		Title: Archeologist in the Making
 		Contents:
 			'''
 			Find an Extractinator in any underground cabin and excavate Desert Fossils to extract, giving you Sturdy Fossils.
-			Sturdy Fossils can be used for various gear, craft yourself something nice!
+			Sturdy Fossils can be used for various gear; craft yourself something nice!
 			'''
 		Tooltip: Obtain an Extractinator & 15 Sturdy Fossils
 	}
@@ -155,23 +155,23 @@ Chapter0: {
 	GetPinkPearl: {
 		Title: Pearls Before Oysters
 		Contents: Fish up Oysters in the desert to find a Pink Pearl, the rarest kind!
-		Tooltip: ---
+		Tooltip: Find a Pink Pearl inside an Oyster
 	}
 
 	// ------------------
 	// <-> The Tundra <->
 	
-	BiomeTundra: {
+	EnterTundra: {
 		Title: The Tundra
 		Contents: A frigid wonderland home to mysterious beasts below the snowy surface.
 		Tooltip: Enter the Tundra
 	}
 
 	GetSnowArmor: {
-		Title: The Cold Doesn't Bother Me Anyway..
+		Title: The Cold Doesn't Bother Me Anyway...
 		Contents:
 			'''
-			..but the hypothermia might.
+			...but the hypothermia might.
 
 			Occasionally dropped from Snow Zombies, the Snow set provides immunity to chilled and freezing debuffs while also looking extremely fashionable!
 			'''
@@ -179,15 +179,15 @@ Chapter0: {
 	}
 
 	KillFlinx: {
-		Title: Keep your nose to yourself
-		Contents: Kill some Snow Flinxes found deep in the undrground Tundra and use their fur.
-		Tooltip: ---
+		Title: Keep Your Nose to Yourself
+		Contents: Kill some Snow Flinxes found deep in the underground Tundra and use their fur.
+		Tooltip: Defeat a Snow Flinx
 	}
 
 	LootTundraChest: {
 		Title: I Am Icy Loot!
-		Contents: Discover a Frozen Chest and take a peek at its content.
-		Tooltip: ---
+		Contents: Discover a Frozen Chest and take a peek at its contents.
+		Tooltip: Loot a Frozen Chest
 	}
 
 	EquipEyeBone: {
@@ -195,7 +195,7 @@ Chapter0: {
 		Contents:
 			'''
 			Acquire the Eye Bone, an uncommon drop from Deerclops capable of summoning a pet Otto von Chesterfield, Esq.
-			..Or Chester, for short.
+			...Or Chester, for short.
 
 			Chester will mimic a piggy bank, allowing you constant access to it!
 			'''
@@ -205,15 +205,15 @@ Chapter0: {
 	// ------------------
 	// <-> Evil Biome <->
 	
-	BiomeEvilCorruption: {
+	EnterCorruption: {
 		Title: God's Blind Spot
-		Contents: -
+		Contents: Venture into the sickening Corruption biome, a continuously spreading illness on the world filled with rancid monsters.
 		Tooltip: Enter the Corruption
 	}
 
-	BiomeEvilCrimson: {
+	EnterCrimson: {
 		Title: God's Blind Spot
-		Contents: +
+		Contents: Venture into the sickening Crimson biome, a continuously spreading illness on the world filled with rancid monsters.
 		Tooltip: Enter the Crimson
 	}
 
@@ -224,44 +224,44 @@ Chapter0: {
 	}
 
 	CraftAtEvilAltar: {
-		Title: O' Cursed Altar..
+		Title: O' Cursed Altar...
 		Contents:
 			'''
-			..I Bring An Offering.
+			...I bring an offering.
 
-			Scattered throughout the infections caverns and dotted throughout Terraria are the Evil Altars, unique crafting stations allowing the conjuring of rare summoning items and other wicked trinkets.
-			Find one of these {Demon / Crimtane} altars in your world and manifest any item.
+			Scattered throughout the infected caverns and dotted throughout Terraria are the Evil Altars, unique crafting stations allowing the conjuring of rare summoning items and other wicked trinkets.
+			Find one of these Demon or Crimson Altars in your world and manifest any item.
 			'''
 		Tooltip: Craft at an Evil Altar
 	}
 
 	CraftEvilBarArmor: {
 		Title: Coated in Evil
-		Contents: Using the {Shadow Scaled / Tissue Samples}, craft yourself a {Shadow / Crimtane} armorset to prepare for the challenges ahead.
+		Contents: Using Shadow Scales or Tissue Samples, craft yourself a Shadow or Crimson armor set to prepare for the challenges ahead.
 		Tooltip: Craft any Evil Bar armor set
 	}
 
-	SubbiomeMeteor: {
+	EnterMeteor: {
 		Title: Wish Upon a Flaming Rock
 		Contents: Stumble upon a Meteor crash-site!
-		Tooltip: ---
+		Tooltip: Enter a Meteorite crash site
 	}
 
 	CraftMeteorGear: {
 		Title: Meet-e-your New Ore
 		Contents: Carve out some of the crashed Meteorite and smith yourself new gear!
-		Tooltip: ---
+		Tooltip: Craft anything using Meteorite Bars
 	}
 
 	// ------------------
 	// <-> The Jungle <->
 	
-	BiomeJungle: {
+	EnterJungle: {
 		Title: The Jungle
 		Contents:
 			'''
-			A Massive spread of tropic land covered in vegetation, infested with large Beehives.
-			Some say an ancient civilization used to reside deep within its caves..
+			A massive spread of tropical land covered in vegetation, infested with large Beehives.
+			Some say an ancient civilization used to reside deep within its caves...
 			'''
 		Tooltip: Enter the Jungle
 	}
@@ -269,58 +269,58 @@ Chapter0: {
 	KillDoctorBones: {
 		Title: Archeologist
 		Contents: Kill Doctor Bones, an adventurous undead exploring the deadly Jungle.
-		Tooltip: ---
+		Tooltip: Defeat Doctor Bones
 	}
 
 	LootJungleChest: {
 		Title: I Am Itchy Loot!
-		Contents: Discover an Ivy Chest and take a peek at its content.
-		Tooltip: ---
+		Contents: Discover an Ivy Chest and take a peek at its contents.
+		Tooltip: Loot an Ivy Chest
 	}
 
 	GetJungleSpores: {
 		Title: Ready Your Allergenics
 		Contents: Acquire some Jungle Spores deep within the Underground Jungle, useful for crafting some overgrown gear.
-		Tooltip: ---
+		Tooltip: Obtain Jungle Spores
 	}
 
-	SubbiomeHive: {
+	EnterHive: {
 		Title: Where's My Honey?
-		Contents: Discover a large bee's hive deep in the jungle.
-		Tooltip: ---
+		Contents: Discover a large Bee Hive deep in the jungle.
+		Tooltip: Enter a Bee Hive
 	}
 
 	FishInHoney: {
 		Title: Sweet Reels!
 		Contents: Drop a lure in a pool of honey for a pre-sweetened catch!
-		Tooltip: ---
+		Tooltip: Cast your fishing line into honey
 	}
 
 	GetBeeSet: {
-		Title: Not The Bees!
+		Title: Not the Bees!
 		Contents: Fire a Bee Gun while wearing a full set of Bee Armor.
-		Tooltip: ---
+		Tooltip: Fire the Bee Gun while wearing a full Bee armor set
 	}
 
 	// -------------------
 	// <-> The Dungeon <->
 	
-	BiomeDungeon: {
+	EnterDungeon: {
 		Title: The Dungeon
-		Contents: Once protected by the Old Man's Curse, the Dungeon is a sprawling catacomb of the necrotic and undead with great treasures stashed within..
+		Contents: Once protected by the Old Man's Curse, the Dungeon is a sprawling catacomb of the necrotic and undead with great treasures stashed within...
 		Tooltip: Venture into the Dungeon
 	}
 
 	CrumbleDungeonBricks: {
 		Title: Falling Apart
-		Contents: Open up new pathways (or traps..) by breaking away Crumbling Brick paths.
-		Tooltip: ---
+		Contents: Open up new pathways (or traps...) by breaking away Crumbling Brick paths.
+		Tooltip: Break some Cracked Dungeon Bricks
 	}
 
 	GetGoldenKey: {
 		Title: Dungeon Heist
 		Contents: Steal a key from the dungeon's undead denizens, and unlock one of their precious golden chests.
-		Tooltip: ---
+		Tooltip: Obtain a Golden Key
 	}
 
 	GetShadowKey: {
@@ -334,59 +334,59 @@ Chapter0: {
 	}
 
 	GetWaterCandle: {
-		Title: Call of The Flame
+		Title: Call of the Flame
 		Contents:
 			'''
 			Pick up a Water Candle from the Dungeon.
-			Its mystical fire raises the spawnrate of enemies.
+			Its mystical fire raises the spawn rate of enemies.
 			'''
-		Tooltip: ---
+		Tooltip: Destroy a Water Candle
 	}
 
 	LootDungeonChest: {
 		Title: Prisoner's Arsenal
-		Contents: Open a Locked Gold Chest with a Golden Key and take a peek at its content.
-		Tooltip: ---
+		Contents: Open a Locked Gold Chest with a Golden Key and take a peek at its contents.
+		Tooltip: Unlock and loot a locked Gold Chest
 	}
 
 	// -----------------
 	// <-> The Ocean <->
 	
-	BiomeOcean: {
+	EnterOcean: {
 		Title: The Ocean
 		Contents: A cozy beach before the large ocean surrounding the Terraria island.
 		Tooltip: Enter the Ocean
 	}
 
 	GetDivingHelmet: {
-		Title: Swimmin' With The Fishes
+		Title: Swimmin' With the Fishes
 		Contents:
 			'''
 			Obtain a Diving Helmet, occasionally dropped by Sharks.
-			The Diving Helmet can be upgrades with various other swimming gear using a Tinker's Station, ask the guide!
+			The Diving Helmet can be upgraded with various other swimming gear using a Tinkerer's Workshop; ask the Guide!
 			'''
-		Tooltip: ---
+		Tooltip: Obtain a Diving Helmet
 	}
 
 	LootOceanChest: {
 		Title: I Am Soggy Loot!
-		Contents: Discover a Water Chest and take a peek at its content.
-		Tooltip: ---
+		Contents: Discover a Water Chest and take a peek at its contents.
+		Tooltip: Loot a Water Chest
 	}
 
 	// ---------------
 	// <-> The Sky <->
 	
-	BiomeSky: {
+	EnterSky: {
 		Title: On Cloud Nine-Hundred
-		Contents: Reach to the skies where the air grows stale and gravity starts to falter.
+		Contents: Reach for the skies where the air grows stale and gravity starts to falter.
 		Tooltip: Enter the Sky
 	}
 
 	LootSkywareChest: {
 		Title: Heavenly Arsenal
-		Contents: Discover a Skyware Chest and take a peek at its content.
-		Tooltip: ---
+		Contents: Discover a Skyware Chest and take a peek at its contents.
+		Tooltip: Loot a Skyware Chest
 	}
 
 	ReachSpace: {
@@ -399,21 +399,21 @@ Chapter0: {
 	// <-> Blood Moon <->
 	
 	GetMoneyTrough: {
-		Title: When Piggybanks Float
-		Contents: Obtain the rare Money Trough, an item that can summon a portable Piggybank for extra space and convenience!
-		Tooltip: ---
+		Title: When Piggy Banks Float
+		Contents: Obtain the rare Money Trough, an item that can summon a portable Piggy Bank for extra space and convenience!
+		Tooltip: Obtain a Money Trough
 	}
 
 	KillMarriage: {
 		Title: Till Death...
 		Contents: Kill the Groom and Bride, an unfortunate couple's honeymoon gone horribly wrong.
-		Tooltip: ---
+		Tooltip: Defeat both the Groom and the Bride
 	}
 
 	KillBloodMoonReel: {
 		Title: Bloody Fish!
-		Contents: Fish up a Bloodmoon monster and defeat it for special loot.
-		Tooltip: ---
+		Contents: Fish up a Blood Moon monster and defeat it for special loot.
+		Tooltip: Get a rare drop from a Wandering Eye Fish or Zombie Merman
 	}
 }
 
@@ -424,8 +424,8 @@ Chapter1: {
 	// <-> Underground <->
 	
 	EnterUnderground: {
-		Title: Subterrenean
-		Contents: Beneath the surface of Terraria lay massive cave systems filled with ores, loot, special biomes and new enemies to encounter!
+		Title: Subterranean
+		Contents: Beneath the surface of Terraria lie massive cave systems filled with ores, loot, special biomes and new enemies to encounter!
 		Tooltip: Enter the Underground
 	}
 
@@ -436,34 +436,35 @@ Chapter1: {
 			Venture into a nearby cave and mine your first ore!
 			Ores can be smelted into metal bars at a Furnace, and can be used for stronger gear, chests, and various other things!
 			'''
+		Tooltip: Mine any ore
 	}
 
 	GetGems: {
 		Title: Gem in the Rough
 		Contents: Find some Gems, a unique set of materials useful for staves and hooks among other colorful curios!
-		Tooltip: ---
+		Tooltip: Obtain any gem
 	}
 
 	PlantGemcorn: {
 		Title: Crystalline Trees
-		Contents: Obtain or craft a Gemcorn and plant them in the Caverns to grow your very own gemtree!
-		Tooltip: ---
+		Contents: Obtain or craft a Gemcorn and plant it in the Caverns to grow your very own Gem Tree!
+		Tooltip: Plant a Gemcorn
 	}
 
 	LootGoldenChest: {
 		Title: I Am Loot!
 		Contents: Discover a Golden Chest and take a peek at its contents.
-		Tooltip: ---
+		Tooltip: Loot an underground Gold Chest
 	}
 
-	SubbiomeAbandonedTrack: {
+	EnterAbandonedTrack: {
 		Title: Ready the Canary
 		Contents: Find an Abandoned Minecart Track and follow its path!
-		Tooltip: ---
+		Tooltip: Find an Abandoned Minecart Track
 	}
 
 	VehicularManslaughter: {
-		Title: Vehicular Manslaugher
+		Title: Vehicular Manslaughter
 		Contents: Defeat an enemy by running it over with a minecart.
 		Tooltip: ---
 	}
@@ -471,28 +472,28 @@ Chapter1: {
 	FindAFairy: {
 		Title: Hey! Listen!
 		Contents: Encounter a Fairy.
-		Tooltip: ---
+		Tooltip: Find a Fairy
 	}
 
 	GetWhoopieCushion: {
-		Title: One who dealt it..
+		Title: One Who Dealt It...
 		Contents:
 			'''
-			Obtain a Whoopie Cushion... from underground worms? 
+			Obtain a Whoopie Cushion... from underground worms?
 
-			..did I read that right?
+			...did I read that right?
 			'''
-		Tooltip: ---
+		Tooltip: Obtain a Whoopie Cushion
 	}
 
-	TorchGod: {
+	SurviveTorchGod: {
 		Title: Torch God
 		Contents:
 			'''
 			Invoke the wrath of the God of Torches, and survive long enough to earn its blessing.
-			To Invoke The Torch God, show your worth by placing over 100 torches in one place while Underground)
+			To invoke the Torch God, show your worth by placing over 100 torches in one place while underground.
 			'''
-		Tooltip: Recieve the Torch God's Blessing
+		Tooltip: Receive the Torch God's Blessing
 	}
 
 	// ---------------
@@ -500,124 +501,124 @@ Chapter1: {
 	
 	EnterCaverns: {
 		Title: Deep Down Under
-		Contents: Reach the Cavern Layer, where the bulk of Terrarias cave systems reside with plenty of loot to find and foes to encounter.
+		Contents: Reach the Cavern Layer, where the bulk of Terraria's cave systems reside with plenty of loot to find and foes to encounter.
 		Tooltip: Enter the Cavern
 	}
 
 	InteractSkeletonMerchant: {
 		Title: Skeleton Merchant
 		Contents: Happen across the Skeleton Merchant, a wandering salesman with some interesting wares!
-		Tooltip: ---
+		Tooltip: Talk to the Skeleton Merchant
 	}
 
-	SubbiomeUGGlowingMushroom: {
-		Title: Much Room For Some Mushrooms
-		Contents: Discover an underground Gllowing Mushroom Biome, a flat cavern blanketed with glistening blue mycelium.
-		Tooltip: ---
+	EnterUGGlowingMushroom: {
+		Title: Much Room for Some Mushrooms
+		Contents: Discover an underground Glowing Mushroom Biome, a flat cavern blanketed with glistening blue mycelium.
+		Tooltip: Enter an underground Glowing Mushroom biome
 	}
 
-	SubbiomeMarble: {
+	EnterMarble: {
 		Title: A Marble to Behold
 		Contents: Discover a Marble Cave, the ruins of an old mythological civilization.
-		Tooltip: ---
+		Tooltip: Enter a Marble Cave
 	}
 
 	GetSparta: {
 		Title: This. Is. Sparta!!
-		Contents: Obtain and use the Gladius while wearing a full Gladiators Set.
-		Tooltip: ---
+		Contents: Obtain and use the Gladius while wearing a full Gladiator armor set.
+		Tooltip: Swing a Gladius while wearing a full Gladiator armor set
 	}
 
-	SubbiomeGranite: {
+	EnterGranite: {
 		Title: Taken for Granite
-		Contents: Discover a Granite Cave, (inser filler text).
-		Tooltip: ---
+		Contents: Discover a Granite Cave. (insert filler text)
+		Tooltip: Enter a Granite Cave
 	}
 
 	SmashGeodes: {
 		Title: Nature's Lootbox
 		Contents: Smash open 10 Geodes and collect the precious gems within.
-		Tooltip: ---
+		Tooltip: Smash 10 Geodes
 	}
 
 	KillNymph: {
-		Title: Deciever of Fools
+		Title: Deceiver of Fools
 		Contents: Kill a Nymph, often masquerading as a young lady lost within the caves.
-		Tooltip: ---
+		Tooltip: Defeat a Nymph
 	}
 
 	GetObsidian: {
-		Title: ---
+		Title: PLACEHOLDER
 		Contents:
 			'''
-			This one wont take hours, promise!
+			This one won't take hours, promise!
 
 			Combine water and lava together and get a decent amount of Obsidian, a tough glass-like material.
-			Also seems to have great alloying potential..
+			Also seems to have great alloying potential...
 			'''
 		Tooltip: Mine 50 Obsidian
 	}
 
-	SubbiomeAether: {
+	EnterAether: {
 		Title: No Glowstone Involved
 		Contents:
 			'''
-			Discover the Aether, a secret shimmer lake capable of dissasembling almost anything.
-			Ancient fables tell tales of critters turning into faes, worms to gummy and even turning coins into pure luck..
+			Discover the Aether, a secret shimmer lake capable of disassembling almost anything.
+			Ancient fables tell tales of critters turning into faeries, worms into gummies and even coins into pure luck...
 			'''
 		Tooltip: Find the Aether
 	}
 
 	ShimmerTransmute: {
-		Title: A Shimmer In The Dark
+		Title: A Shimmer in the Dark
 		Contents:
 			'''
-			Shimmer an item into another item. 
+			Shimmer an item into another item.
 			What other transmutations can you find?
 			'''
-		Tooltip: ---
+		Tooltip: Transmute an item in Shimmer
 	}
 
 	ShimmerNPCAlt: {
 		Title: New Digs
 		Contents: Give any villager a new look.
-		Tooltip: ---
+		Tooltip: Transform a Town NPC with Shimmer
 	}
 
 	ShimmerPhase: {
 		Title: Glass Camera Conspiracy
-		Contents: Phase through 200~ of blocks at once using shimmerphasing.
-		Tooltip: ---
+		Contents: Phase through ~200 blocks at once using shimmerphasing.
+		Tooltip: Phase 200 tiles while shimmering
 	}
 
 	ShimmerCoinluck: {
 		Title: I'm Feeling Lucky
-		Contents: Throw 249,000 Copper Coin's worth of Coins to drastically improve your luck!
-		Tooltip: ---
+		Contents: Throw 249,000 Copper Coins' worth of coins into Shimmer to drastically improve your luck!
+		Tooltip: Max out your Coin Luck
 	}
 
-	SubbiomeSpiders: {
+	EnterSpiders: {
 		Title: Jeepers Creepers
-		Contents: Stubmle into a spider cavern in the underground.
-		Tooltip: ---
+		Contents: Stumble into a spider cavern in the underground.
+		Tooltip: Enter a Spider Nest
 	}
 
 	LootWebChest: {
 		Title: Weaver's Hook
 		Contents: Find a Web Covered Chest inside a spider cavern and obtain the Web Slinger, a unique hook with 8 individual clings!
-		Tooltip: ---
+		Tooltip: Loot a Web Covered Chest
 	}
 
 	KillUndeadMiner: {
-		Title: ---
+		Title: PLACEHOLDER
 		Contents: Kill an Undead Miner and take their mining gear!
-		Tooltip: ---
+		Tooltip: Defeat an Undead Miner
 	}
 
 	KillTim: {
-		Title: There are Some Who Call Him...
+		Title: There Are Some Who Call Him...
 		Contents: Kill Tim, a rogue enchanter found rarely zipping about the Underground.
-		Tooltip: ---
+		Tooltip: Defeat Tim
 	}
 
 	// -------------------------
@@ -633,27 +634,27 @@ Chapter1: {
 		Contents:
 			'''
 			Find the Ashwood Forest in the outer regions of the Underworld and chop down some Ashwood Trees.
-			Ashwood is special due to its ability to withstand lava without breaking, perfect for using to bridge across large lava lakes!
+			Ashwood is special due to its ability to withstand lava without breaking, perfect for bridging across large lava lakes!
 			'''
 		Tooltip: Obtain Ashwood
 	}
 
 	CraftHellstoneGear: {
 		Title: Hell's Alloy
-		Contents: Using Hellstone ore and Obsidian at a Hellforge, alloy yourself a scorching bar of Hellstone and craft yourself some blazing new gear!
-		Tooltip: ---
+		Contents: Using Hellstone Ore and Obsidian at a Hellforge, alloy yourself a scorching bar of Hellstone and craft yourself some blazing new gear!
+		Tooltip: Craft anything using Hellstone Bars
 	}
 
 	LootShadowGear: {
 		Title: Hellish Arsenal
-		Contents: Open a Locked Shadow Chest with a Shadow Key and take a peek at its content.
+		Contents: Open a Locked Shadow Chest with a Shadow Key and take a peek at its contents.
 		Tooltip: ---
 	}
 
 	ReachRockBottom: {
 		Title: Rock Bottom
 		Contents: The only way is up!
-		Tooltip: Touch the Bottom of the World
+		Tooltip: Touch the bottom of the world
 	}
 
 	GetGuideVoodooDoll: {
@@ -662,7 +663,7 @@ Chapter1: {
 			'''
 			Fight a Voodoo Doll Demon and secure the Guide Voodoo Doll before any harm is done to it.
 
-			Feels like you should get rid of it, though..
+			Feels like you should get rid of it, though...
 			'''
 		Tooltip: Obtain a Guide Voodoo Doll
 	}

@@ -6,5 +6,5 @@ public class CraftAnvil : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class CraftAnvilCheck() : CraftItemHook<CraftAnvil>(ItemID.IronAnvil);
+    public class CraftAnvilCheck() : CraftItemHook<CraftAnvil>(ItemID.IronAnvil, ItemID.LeadAnvil);
 }

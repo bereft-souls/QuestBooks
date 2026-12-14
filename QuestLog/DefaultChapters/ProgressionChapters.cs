@@ -11,11 +11,11 @@ namespace QuestBooks.QuestLog.DefaultChapters
 
     public class HardmodeChapter : ScrollChapter
     {
-        public override bool IsUnlocked() => QuestManager.GetQuest<WallOfFleshDefeated>().Completed;
+        public override bool IsUnlocked() => QuestManager.GetQuest<DefeatWallOfFlesh>().Completed;
     }
 
     public class EndgameChapter : ScrollChapter
     {
-        public override bool IsUnlocked() => QuestManager.GetQuest<LunaticCultistDefeated>().Completed;
+        public override bool IsUnlocked() => QuestManager.GetQuest<DefeatLunaticCultist>().Completed;
     }
 }

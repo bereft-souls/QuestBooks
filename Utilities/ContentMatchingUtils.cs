@@ -23,7 +23,7 @@ public static partial class Utils
 
     #region NPC
 
-    public static bool Match(NPC npc, int match) => npc.type == match;
+    public static bool Match(NPC npc, int match) => npc.type == match || (match < 0 && npc.netID == match);
 
     public static bool Match(NPC npc, bool[] set) => set[npc.type];
 

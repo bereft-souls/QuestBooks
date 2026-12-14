@@ -13,10 +13,10 @@ Commands: {
 	}
 
 	MarkIncomplete: {
-		Usage: Use /markincomplete <QuestKey> (without the <>) to mark a quest as incompleted.
+		Usage: Use /markincomplete <QuestKey> (without the <>) to mark a quest as incomplete.
 		NoMatch: No quest was found matching the key "{0}".
-		NotComplete: The given quest "{0}" has not yet completed.
-		Success: Quest "{0}" marked as incompleted!
+		NotComplete: The given quest "{0}" has not been completed yet.
+		Success: Quest "{0}" marked as incomplete!
 	}
 
 	CompleteQuest: {

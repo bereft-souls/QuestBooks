@@ -95,7 +95,6 @@ public abstract class KillNPCHook<TQuest> : KillNPCHook
     /// </exception>
     public KillNPCHook(int type) : base(Complete)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(type);
         Predicate = npc => Match(npc, type);
     }
 

@@ -10,8 +10,8 @@ public class TrunkCompleteCheck : Quest
         QuestManager.GetQuest<CraftHammer>().Completed &&
         QuestManager.GetQuest<CraftWorkbench>().Completed &&
         QuestManager.GetQuest<ChopTree>().Completed &&
-        QuestManager.GetQuest<GuideInteract>().Completed &&
-        QuestManager.GetQuest<ForestBiome>().Completed &&
+        QuestManager.GetQuest<TalkToGuide>().Completed &&
+        QuestManager.GetQuest<EnterForest>().Completed &&
         QuestManager.GetQuest<StartQBInfo>().Completed &&
         QuestManager.GetQuest<StartFirstSteps>().Completed;
 }

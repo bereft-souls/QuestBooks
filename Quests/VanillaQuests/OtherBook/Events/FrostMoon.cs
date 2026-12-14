@@ -2,28 +2,28 @@
 
 namespace QuestBooks.Quests.VanillaQuests.OtherBook.Events;
 
-public class FrostMoonDefeated : VanillaQuest
+public class DefeatFrostMoon : VanillaQuest
 {
     public override bool CheckCompletion() => Main.snowMoon && NPC.waveNumber >= 15;
 }
 
-public class IceQueenDefeated : VanillaQuest
+public class DefeatIceQueen : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class IceQueenCheck() : KillNPCHook<IceQueenDefeated>(NPCID.IceQueen);
+    public class IceQueenCheck() : KillNPCHook<DefeatIceQueen>(NPCID.IceQueen);
 }
 
-public class SantaNK1Defeated : VanillaQuest
+public class DefeatSantaNK1 : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class SantaNK1Check() : KillNPCHook<SantaNK1Defeated>(NPCID.SantaNK1);
+    public class SantaNK1Check() : KillNPCHook<DefeatSantaNK1>(NPCID.SantaNK1);
 }
 
-public class EverscreamDefeated : VanillaQuest
+public class DefeatEverscream : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class EverscreamCheck() : KillNPCHook<EverscreamDefeated>(NPCID.Everscream);
+    public class EverscreamCheck() : KillNPCHook<DefeatEverscream>(NPCID.Everscream);
 }
