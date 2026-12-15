@@ -277,7 +277,7 @@ Chapter1: {
 	GetDungeonDrop: {
 		Title: Robbing the Grave
 		Contents: Obtain a rare treasure from a difficult monster in the dungeon.
-		Tooltip: ---
+		Tooltip: Obtain a rare drop from a post-Plantera dungeon enemy
 	}
 
 	LootBiomeChest: {

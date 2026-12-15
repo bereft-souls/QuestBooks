@@ -27,12 +27,12 @@ public static class ChestFrames
     public const int LockedGold = 2;
 
     /// <summary>
-    ///     The frame number of an obsidian chest tile.
+    ///     The frame number of a locked shadow chest tile.
     /// </summary>
     /// <remarks>
     ///    Belongs to the <see cref="TileID.Containers"/> tile type.
     /// </remarks>
-    public const int Obsidian = 3;
+    public const int LockedShadow = 4;
 
     /// <summary>
     ///     The frame number of a barrel chest tile.

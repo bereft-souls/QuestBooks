@@ -3,7 +3,7 @@ using Terraria.GameContent.Achievements;
 
 namespace QuestBooks.Quests.VanillaQuests.Book1.Chapter1;
 
-public class VehicularManslaughter : VanillaQuest
+public class KillWithMinecart : VanillaQuest
 {
     public override QuestType QuestType => QuestType.Player;
 
@@ -14,7 +14,7 @@ public class VehicularManslaughter : VanillaQuest
     private static void Check(On_AchievementsHelper.orig_HandleSpecialEvent orig, Player player, int eventId)
     {
         if (eventId == AchievementHelperID.Special.Roadkill)
-            QuestBooksMod.MarkComplete<VehicularManslaughter>();
+            QuestBooksMod.MarkComplete<KillWithMinecart>();
 
         orig(player, eventId);
     }

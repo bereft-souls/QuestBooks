@@ -469,7 +469,7 @@ Chapter1: {
 		Tooltip: Find an Abandoned Minecart Track
 	}
 
-	VehicularManslaughter: {
+	KillWithMinecart: {
 		Title: Vehicular Manslaughter
 		Contents: Defeat an enemy by running it over with a minecart.
 		Tooltip: Defeat an enemy by running it over with a minecart
@@ -652,10 +652,10 @@ Chapter1: {
 		Tooltip: Craft anything using Hellstone Bars
 	}
 
-	LootShadowGear: {
+	UnlockShadowChest: {
 		Title: Hellish Arsenal
 		Contents: Open a Locked Shadow Chest with a Shadow Key and take a peek at its contents.
-		Tooltip: Obtain a weapon from a Shadow Chest
+		Tooltip: Unlock a Shadow Chest
 	}
 
 	ReachRockBottom: {

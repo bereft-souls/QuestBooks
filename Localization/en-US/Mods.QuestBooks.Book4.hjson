@@ -175,7 +175,7 @@ Chapter1: {
 
 			Towns drastically reduce the spawn rate of enemies around them, and the townsfolk will influence each other's happiness.
 			'''
-		Tooltip: ---
+		Tooltip: Have 3 housed townsfolk living near each other
 	}
 
 	HouseGuide: {

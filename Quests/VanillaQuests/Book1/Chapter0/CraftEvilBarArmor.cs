@@ -4,8 +4,30 @@ using Terraria.ModLoader.IO;
 
 namespace QuestBooks.Quests.VanillaQuests.Book1.Chapter0;
 
+[ReinitializeDuringResizeArrays]
 public class CraftEvilBarArmor : VanillaQuest
 {
+    static CraftEvilBarArmor()
+    {
+        EvilHelmets = ItemID.Sets.Factory.CreateNamedSet("EvilBarHelmets")
+            .Description("Any helmet piece of an armor set made from an evil bar")
+            .RegisterBoolSet(ItemID.CrimsonHelmet, ItemID.ShadowHelmet);
+
+        EvilChestplates = ItemID.Sets.Factory.CreateNamedSet("EvilBarChestplates")
+            .Description("Any chestplate piece of an armor set made from an evil bar")
+            .RegisterBoolSet(ItemID.CrimsonScalemail, ItemID.ShadowScalemail);
+
+        EvilLeggings = ItemID.Sets.Factory.CreateNamedSet("EvilBarLeggings")
+            .Description("Any legging piece of an armor set made from an evil bar")
+            .RegisterBoolSet(ItemID.CrimsonGreaves, ItemID.ShadowGreaves);
+    }
+
+    public static readonly bool[] EvilHelmets;
+
+    public static readonly bool[] EvilChestplates;
+
+    public static readonly bool[] EvilLeggings;
+
     private const string HeadTag = "CraftedEvilArmorHead";
 
     private const string BodyTag = "CraftedEvilArmorBody";
@@ -61,17 +83,17 @@ public class CraftEvilBarArmor : VanillaQuest
 
             if (!quest.Head)
             {
-                quest.Head |= item.type == ItemID.CrimsonHelmet || item.type == ItemID.ShadowHelmet;
+                quest.Head |= EvilHelmets[item.type];
             }
 
             if (!quest.Body)
             {
-                quest.Body |= item.type == ItemID.CrimsonScalemail || item.type == ItemID.ShadowScalemail;
+                quest.Body |= EvilChestplates[item.type];
             }
 
             if (!quest.Legs)
             {
-                quest.Legs |= item.type == ItemID.CrimsonGreaves || item.type == ItemID.ShadowGreaves;
+                quest.Legs |= EvilLeggings[item.type];
             }
         }
     }
