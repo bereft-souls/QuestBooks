@@ -125,7 +125,7 @@ Chapter0: {
 	
 	CraftHardmodeAnvil: {
 		Title: Fantasy Metal
-		Contents: Construct a Mythril or Orichalcum Anvil. (flavour text)
+		Contents: Construct a Mythril or Orichalcum Anvil. (PLACEHOLDER: flavour text)
 		Tooltip: Craft a Mythril or Orichalcum Anvil
 	}
 
@@ -245,7 +245,7 @@ Chapter1: {
 	}
 
 	HouseDyeTrader: {
-		Title: PLACEHOLDER
+		Title: How Colorful!
 		Contents:
 			'''
 			Have the Dye Trader move into one of your towns!
@@ -602,13 +602,13 @@ Chapter1: {
 	PlaceAetherPylon: {
 		Title: Aether Pylon
 		Contents: Transmute any Pylon to get the Aether Pylon, and construct it within a town in the Aether.
-		Tooltip: ---
+		Tooltip: 145TBD
 	}
 
 	PlaceUnderworldPylon: {
 		Title: Underworld Pylon
 		Contents: Establish a town in the Underworld and construct a functioning Pylon in it.
-		Tooltip: ---
+		Tooltip: 145TBD
 	}
 
 	PlaceUniversalPylon: {
@@ -631,7 +631,7 @@ Chapter1: {
 	GetRavenFeather: {
 		Title: That's So Raven
 		Contents: Obtain a Raven's Feather from Crows in a Graveyard.
-		Tooltip: ---
+		Tooltip: 145TBD
 	}
 
 	InteractTownPet: {

@@ -144,7 +144,12 @@ Chapter0: {
 	GetDesertShard: {
 		Title: Ill Deserts and Glistening Dunes
 		Contents: Deserts struck by the infection of either light or dark will house special infected variants of various enemies, some of which can drop special materials...
-		Tooltip: PLACEHOLDER
+		Tooltip:
+			'''
+			Obtain a Light or Dark Shard from an empowered mummy.
+
+			Mummies will spawn in deserts that have been afflicted by evil or the hallow.
+			'''
 	}
 
 	GetKeyOfNight: {
@@ -225,7 +230,7 @@ Chapter0: {
 }
 
 Chapter1: {
-	Name: PLACEHOLDER
+	Name: Journey's Trials Vol. 2
 
 	NewThreatsInfo: {
 		Title: New Threats, Same Plan
@@ -349,12 +354,6 @@ Chapter1: {
 		Tooltip: Obtain Empress, Fishron or Betsy's Wings
 	}
 
-	GetSpectre: {
-		Title: PLACEHOLDER
-		Contents: PLACEHOLDER
-		Tooltip: PLACEHOLDER
-	}
-
 	CraftNaughtyPresent: {
 		Title: The Nightmare During Christmas
 		Contents:
@@ -392,7 +391,7 @@ Chapter2: {
 		Title: The Lunar Event & Its Pillars
 		Contents:
 			'''
-			(explanation of what this event is)
+			(PLACEHOLDER: explanation of what this event is)
 
 			After the defeat of a Lunar Pillar, you will get its Lunar Fragments.
 			Each one is associated with a certain class, making powerful gear for it.
@@ -431,7 +430,7 @@ Chapter2: {
 	}
 
 	UseNebulaFragments: {
-		Title: PLACEHOLDER
+		Title: Spiraling Out
 		Contents: Conjure yourself celestial Mage gear out of Nebula Fragments using the Ancient Manipulator.
 		Tooltip: Craft anything using Nebula Fragments
 	}

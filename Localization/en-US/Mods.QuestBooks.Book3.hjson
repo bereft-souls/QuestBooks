@@ -50,7 +50,7 @@ Chapter0: {
 		Contents:
 			'''
 			Equip 3 pieces of armor to fully protect yourself!
-			(explain armor and set bonuses)
+			(PLACEHOLDER: explain armor and set bonuses)
 			'''
 		Tooltip: Equip a full armor set
 	}
@@ -60,7 +60,7 @@ Chapter0: {
 		Contents:
 			'''
 			Equip your first grappling hook.
-			(explain hooks)
+			(PLACEHOLDER: explain hooks)
 			'''
 		Tooltip: Equip a grappling hook
 	}
@@ -70,7 +70,7 @@ Chapter0: {
 		Contents:
 			'''
 			Equip a Mount.
-			(explain mounts)
+			(PLACEHOLDER: explain mounts)
 			'''
 		Tooltip: Equip a mount
 	}
@@ -90,7 +90,7 @@ Chapter0: {
 		Contents:
 			'''
 			Equip a pair of Wings.
-			(explain wing accessories)
+			(PLACEHOLDER: explain wing accessories)
 			'''
 		Tooltip: Equip a pair of wings
 	}
@@ -115,7 +115,7 @@ Chapter0: {
 	
 	OtherUpgradesInfo: {
 		Title: Consumable Upgrades
-		Contents: (explain what these are)
+		Contents: (PLACEHOLDER: explain what these are)
 		Tooltip: Info: Permanent Upgrades
 	}
 
@@ -207,7 +207,7 @@ Chapter0: {
 	
 	ToolsInfo: {
 		Title: Tool Power
-		Contents: (explain tool power and what it means, how it differs from speed)
+		Contents: (PLACEHOLDER: explain tool power and what it means, how it differs from speed)
 		Tooltip: Info: Tools
 	}
 
@@ -310,7 +310,7 @@ Chapter1: {
 		Contents:
 			'''
 			Acquire the Eternia Crystal Stand and Eternia Crystal from the Tavernkeep and prepare a flat stretch of land for the Old One's Army invasion.
-			(explain length requirement)
+			(PLACEHOLDER: explain length requirement)
 
 			During and after the defeat of the event, you will be granted Defender's Medals, which you can use at the Tavernkeep's shop.
 			'''
@@ -319,7 +319,7 @@ Chapter1: {
 
 	GetAnyOldOnesArmySet: {
 		Title: Dressing Like a Defender
-		Contents: (flavour description)
+		Contents: (PLACEHOLDER: flavour description)
 		Tooltip: Obtain a full Old One's Army armor set
 	}
 
@@ -331,7 +331,7 @@ Chapter1: {
 
 	DefeatDarkMage: {
 		Title: Etherian Soldier
-		Contents: Stop the Old One's Army's first invasion by defeating the Dark Mage, (flavour).
+		Contents: Stop the Old One's Army's first invasion by defeating the Dark Mage, (PLACEHOLDER: flavour).
 		Tooltip: Defeat the Dark Mage
 	}
 
@@ -358,19 +358,19 @@ Chapter1: {
 
 	FishingPowerInfo: {
 		Title: Fishing Power
-		Contents: (explain it)
+		Contents: (PLACEHOLDER: explain it)
 		Tooltip: Info: Fishing Power
 	}
 
 	CratesInfo: {
 		Title: Crates
-		Contents: (explain crates and their rewards / purposes)
+		Contents: (PLACEHOLDER: explain crates and their rewards / purposes)
 		Tooltip: Info: Crates
 	}
 
 	SpecialFishInfo: {
 		Title: Special Reels
-		Contents: (mention special reels like accessories weapons and etc)
+		Contents: (PLACEHOLDER: mention special reels like accessories weapons and etc)
 		Tooltip: Info: Special Catches
 	}
 
@@ -452,7 +452,7 @@ Chapter1: {
 	// -----------------------
 	// <-> Potions & Buffs <->
 	
-	TBD: {
+	PotionsTBD: {
 		Title: ---
 		Contents: ""
 		Tooltip: ---
@@ -661,7 +661,7 @@ Chapter2: {
 		Contents:
 			'''
 			Craft the Countercurse Mantra, made from a Nazar and a Megaphone.
-			(explain how to get both)
+			(PLACEHOLDER: explain how to get both)
 			'''
 		Tooltip: Craft a Countercurse Mantra
 	}
@@ -671,7 +671,7 @@ Chapter2: {
 		Contents:
 			'''
 			Craft The Plan, made from a Trifold Map and an Alarm Clock.
-			(explain how to get both)
+			(PLACEHOLDER: explain how to get both)
 			'''
 		Tooltip: Craft The Plan
 	}
@@ -734,7 +734,7 @@ Chapter3: {
 		Contents:
 			'''
 			Defeat every type of slime there is!
-			(Optionally, can include a list of all slimes and ~cross through~ the ones already defeated)
+			(PLACEHOLDER: Optionally, can include a list of all slimes and ~cross through~ the ones already defeated)
 			'''
 		Tooltip: Defeat every type of slime
 	}

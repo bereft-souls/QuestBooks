@@ -24,7 +24,7 @@ Chapter0: {
 	}
 
 	// ------------------
-	// <-> The Forst <->
+	// <-> The Forest <->
 	
 	// EnterForest quest key is in book 0
 	
@@ -537,7 +537,7 @@ Chapter1: {
 
 	EnterGranite: {
 		Title: Taken for Granite
-		Contents: Discover a Granite Cave. (insert filler text)
+		Contents: Discover a Granite Cave. (PLACEHOLDER: insert filler text)
 		Tooltip: Enter a Granite Cave
 	}
 
@@ -554,7 +554,7 @@ Chapter1: {
 	}
 
 	GetObsidian: {
-		Title: PLACEHOLDER
+		Title: Black Glass
 		Contents:
 			'''
 			This one won't take hours, promise!
@@ -616,7 +616,7 @@ Chapter1: {
 	}
 
 	KillUndeadMiner: {
-		Title: PLACEHOLDER
+		Title: Cavern's Haunting
 		Contents: Kill an Undead Miner and take their mining gear!
 		Tooltip: Defeat an Undead Miner
 	}
