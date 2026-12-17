@@ -42,10 +42,14 @@ namespace QuestBooks.QuestLog.DefaultElements
         [ElementTooltip("JumpChapter")]
         public virtual QuestChapter JumpChapter { get; set; } = QuestManager.QuestBooks?.FirstOrDefault(defaultValue: null)?.Chapters.FirstOrDefault(defaultValue: null) ?? null;
 
+        /// <summary>
+        /// The canvas position in the target chapter that this jump leads to, usually the position of the matching jump element there.<br/>
+        /// After jumping, this position sits where this element was on screen, so the cursor ends up over the same spot of the matching element.
+        /// </summary>
         [JsonProperty]
         [UseConverter(typeof(Vector2Converter))]
-        [ElementTooltip("JumpOffset")]
-        public virtual Vector2 JumpOffset { get; set; } = Vector2.Zero;
+        [ElementTooltip("JumpPosition")]
+        public virtual Vector2 JumpPosition { get; set; } = Vector2.Zero;
 
         [JsonIgnore]
         [UseConverter(typeof(DisplayElement.TextureChecker))]
@@ -94,6 +98,11 @@ namespace QuestBooks.QuestLog.DefaultElements
 
         public List<Connector> Connections { get; set; } = [];
 
+        /// <summary>
+        /// Where the cursor last hovered this element, in canvas coordinates. Used to keep the cursor over the same spot of the matching element after jumping.
+        /// </summary>
+        private Vector2 hoverPosition;
+
         public override bool VisibleOnCanvas() => IncomingFeeds >= DisplayFeeds || QuestLogDrawer.ActiveStyle.UseDesigner;
         public bool Unlocked() => IncomingFeeds >= UnlockFeeds;
 
@@ -112,16 +121,20 @@ namespace QuestBooks.QuestLog.DefaultElements
             if (hovered && tooltip is not null)
                 mouseTooltip = tooltip;
 
+            if (hovered)
+                hoverPosition = mousePosition;
+
             return hovered && unlocked;
         }
 
         public override void OnSelect()
         {
-            QuestLogDrawer.ActiveStyle.SelectBook(JumpBook);
-            QuestLogDrawer.ActiveStyle.SelectChapter(JumpChapter);
+            if (JumpBook is null || JumpChapter is null)
+                return;
 
-            if (JumpChapter.EnableShifting)
-                QuestLogDrawer.ActiveStyle.QuestAreaOffset = JumpOffset * QuestLogDrawer.ActiveStyle.Zoom;
+            // Line up the cursor rather than this element's center, so that the cursor lands on the same spot of the matching element
+            Vector2 cursorOffset = hoverPosition - CanvasPosition;
+            QuestLogDrawer.ActiveStyle.JumpTo(JumpBook, JumpChapter, CanvasPosition + cursorOffset, JumpPosition + cursorOffset);
         }
 
         public override void DrawToCanvas(SpriteBatch spriteBatch, Vector2 canvasViewOffset, float zoom, bool selected, bool hovered)
@@ -202,6 +215,42 @@ namespace QuestBooks.QuestLog.DefaultElements
         }
 
         public override void OnDelete() => this.DeleteConnections();
+
+        public override void OnBookReplaced(QuestBook oldBook, QuestBook newBook)
+        {
+            if (JumpBook == oldBook)
+                JumpBook = newBook;
+        }
+
+        public override void OnChapterReplaced(QuestChapter oldChapter, QuestChapter newChapter)
+        {
+            if (JumpChapter == oldChapter)
+                JumpChapter = newChapter;
+        }
+
+        public override Action OnBookRemoved(QuestBook book) => JumpBook == book ? ResetTarget() : null;
+
+        public override Action OnChapterRemoved(QuestBook book, QuestChapter chapter) => JumpChapter == chapter ? ResetTarget() : null;
+
+        /// <summary>
+        /// Points this jump back at its default target (the first chapter of the first book, at position 0, 0).<br/>
+        /// Returns an action that restores the previous target.
+        /// </summary>
+        private Action ResetTarget()
+        {
+            var (book, chapter, position) = (JumpBook, JumpChapter, JumpPosition);
+
+            JumpBook = QuestManager.QuestBooks?.FirstOrDefault(defaultValue: null);
+            JumpChapter = JumpBook?.Chapters.FirstOrDefault(defaultValue: null);
+            JumpPosition = Vector2.Zero;
+
+            return () =>
+            {
+                JumpBook = book;
+                JumpChapter = chapter;
+                JumpPosition = position;
+            };
+        }
 
         public class QuestBookChecker : IMemberConverter<QuestBook>
         {

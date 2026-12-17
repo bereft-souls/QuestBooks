@@ -524,6 +524,22 @@ namespace QuestBooks.QuestLog.DefaultStyles
             }
         }
 
+        public override void JumpTo(QuestBook book, QuestChapter chapter, Vector2 sourcePosition, Vector2 targetPosition)
+        {
+            Vector2 screenPosition = (sourcePosition - QuestAreaOffset) * Zoom;
+            float zoom = Zoom;
+
+            SelectBook(book);
+            SelectChapter(chapter);
+
+            if (!(chapter?.EnableShifting ?? false))
+                return;
+
+            // Keep the zoom from the previous chapter, as long as it is valid for this one
+            Zoom = float.Clamp(zoom, MinFitZoom, MaxZoom);
+            QuestAreaOffset = targetPosition - screenPosition / Zoom;
+        }
+
         public override void OnEnterWorld() => SortedElements = null;
 
         #region Area Calculation

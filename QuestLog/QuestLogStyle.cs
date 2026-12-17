@@ -77,6 +77,25 @@ namespace QuestBooks.QuestLog
         public abstract void SelectBook(QuestBook book);
         public abstract void SelectChapter(QuestChapter chapter);
 
+        /// <summary>
+        /// Switches to the given book and chapter, keeping the current zoom where possible, and lines up the view so that <paramref name="targetPosition"/> in the new chapter lands where <paramref name="sourcePosition"/> was on screen.<br/>
+        /// Both positions are canvas coordinates; <paramref name="sourcePosition"/> belongs to the chapter open before the jump.
+        /// </summary>
+        public virtual void JumpTo(QuestBook book, QuestChapter chapter, Vector2 sourcePosition, Vector2 targetPosition)
+        {
+            Vector2 screenPosition = (sourcePosition - QuestAreaOffset) * Zoom;
+            float zoom = Zoom;
+
+            SelectBook(book);
+            SelectChapter(chapter);
+
+            if (!(chapter?.EnableShifting ?? false))
+                return;
+
+            Zoom = zoom;
+            QuestAreaOffset = targetPosition - screenPosition / Zoom;
+        }
+
         public virtual void SavePlayerData(TagCompound tag) { }
         public virtual void SaveWorldData(TagCompound tag) { }
         public virtual void LoadPlayerData(TagCompound tag) { }

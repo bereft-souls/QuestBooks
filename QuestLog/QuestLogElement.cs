@@ -92,6 +92,32 @@ namespace QuestBooks.QuestLog
 
         public virtual void OnUndoMove() { }
 
+        /// <summary>
+        /// Called when a quest book in the active quest log is swapped for a new instance, such as when its type is changed in the designer.<br/>
+        /// Elements that store references to quest books must redirect them here. Otherwise the old instance stays referenced and is saved alongside the new one.
+        /// </summary>
+        public virtual void OnBookReplaced(QuestBook oldBook, QuestBook newBook) { }
+
+        /// <summary>
+        /// Called when a chapter in the active quest log is swapped for a new instance, such as when its type is changed in the designer.<br/>
+        /// Elements that store references to chapters must redirect them here. Otherwise the old instance stays referenced and is saved alongside the new one.
+        /// </summary>
+        public virtual void OnChapterReplaced(QuestChapter oldChapter, QuestChapter newChapter) { }
+
+        /// <summary>
+        /// Called when a quest book is removed from the active quest log, such as when it is deleted in the designer.<br/>
+        /// Elements that reference the book must drop those references here. Otherwise the removed book is still saved with the quest log.<br/>
+        /// Return an action that restores the previous references if the removal is undone, or <see langword="null"/> if nothing changed.
+        /// </summary>
+        public virtual Action OnBookRemoved(QuestBook book) => null;
+
+        /// <summary>
+        /// Called when a chapter is removed from a quest book, such as when it is deleted in the designer.<br/>
+        /// Elements that reference the chapter must drop those references here. Otherwise the removed chapter is still saved with the quest log.<br/>
+        /// Return an action that restores the previous references if the removal is undone, or <see langword="null"/> if nothing changed.
+        /// </summary>
+        public virtual Action OnChapterRemoved(QuestBook book, QuestChapter chapter) => null;
+
         #endregion
 
         #region Designer Attributes

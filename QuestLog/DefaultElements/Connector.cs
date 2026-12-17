@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Mono.Cecil;
+using Newtonsoft.Json;
 using QuestBooks.Assets;
 using QuestBooks.Systems;
 using System.Collections.Generic;
@@ -46,7 +47,15 @@ namespace QuestBooks.QuestLog.DefaultElements
                 hovered ? Color.Yellow :
                 Source.ConnectionActive(Destination) || QuestLogDrawer.ActiveStyle.UseDesigner ? Color.White : Color.DimGray;
 
-            DrawConnection(spriteBatch, Source.ConnectorAnchor * zoom, Destination.ConnectorAnchor * zoom, color, zoom);
+            Vector2 source = Source.ConnectorAnchor;
+            Vector2 destination = Destination.ConnectorAnchor;
+
+            if (Math.Abs(destination.X - source.X) <= 1f)
+                destination.X = source.X;
+            if (Math.Abs(destination.Y - source.Y) <= 1f)
+                destination.Y = source.Y;
+
+            DrawConnection(spriteBatch, source * zoom, destination * zoom, color, zoom);
         }
 
         public override void DrawPlacementPreview(SpriteBatch spriteBatch, Vector2 mousePosition, Vector2 canvasViewOffset, float zoom)

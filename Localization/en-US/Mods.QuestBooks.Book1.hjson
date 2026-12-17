@@ -7,7 +7,7 @@ blueprint: {
 Name: Journey's Start
 
 Chapter0: {
-	Name: Surface
+	Name: The Surface
 
 	StartTheWorldInfo: {
 		Title: The World & Your Map
@@ -424,7 +424,7 @@ Chapter0: {
 }
 
 Chapter1: {
-	Name: Caving
+	Name: Beneath the Crust
 
 	// -------------------
 	// <-> Underground <->

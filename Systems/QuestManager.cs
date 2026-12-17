@@ -107,6 +107,62 @@ namespace QuestBooks.Systems
             QuestLogDrawer.ActiveStyle?.SelectQuestLog(questLog);
         }
 
+        /// <summary>
+        /// Swaps a quest book in the active quest log for a new instance, and redirects every element's reference to the old instance.<br/>
+        /// Use this instead of assigning into <see cref="QuestBooks"/> directly, so that the old instance is not left referenced and saved as a duplicate.
+        /// </summary>
+        public static void ReplaceBook(QuestBook oldBook, QuestBook newBook)
+        {
+            int index = QuestBooks.IndexOf(oldBook);
+            if (index < 0)
+                return;
+
+            QuestBooks[index] = newBook;
+            foreach (var element in QuestBooks.SelectMany(b => b.Chapters).SelectMany(c => c.Elements))
+                element.OnBookReplaced(oldBook, newBook);
+        }
+
+        /// <summary>
+        /// Swaps a chapter of a quest book for a new instance, and redirects every element's reference to the old instance.<br/>
+        /// Use this instead of assigning into <see cref="QuestBook.Chapters"/> directly, so that the old instance is not left referenced and saved as a duplicate.
+        /// </summary>
+        public static void ReplaceChapter(QuestBook book, QuestChapter oldChapter, QuestChapter newChapter)
+        {
+            int index = book.Chapters.IndexOf(oldChapter);
+            if (index < 0)
+                return;
+
+            book.Chapters[index] = newChapter;
+            foreach (var element in QuestBooks.SelectMany(b => b.Chapters).SelectMany(c => c.Elements))
+                element.OnChapterReplaced(oldChapter, newChapter);
+        }
+
+        /// <summary>
+        /// Removes a quest book from the active quest log, and lets every remaining element drop its references to it.<br/>
+        /// Returns an action that restores those references if the removal is undone (re-adding the book is left to the caller), or <see langword="null"/> if the book was not in the log.
+        /// </summary>
+        public static Action RemoveBook(QuestBook book)
+        {
+            if (!QuestBooks.Remove(book))
+                return null;
+
+            var restores = QuestBooks.SelectMany(b => b.Chapters).SelectMany(c => c.Elements).Select(e => e.OnBookRemoved(book)).Where(a => a is not null).ToList();
+            return () => restores.ForEach(restore => restore());
+        }
+
+        /// <summary>
+        /// Removes a chapter from a quest book, and lets every remaining element drop its references to it.<br/>
+        /// Returns an action that restores those references if the removal is undone (re-adding the chapter is left to the caller), or <see langword="null"/> if the chapter was not in the book.
+        /// </summary>
+        public static Action RemoveChapter(QuestBook book, QuestChapter chapter)
+        {
+            if (!book.Chapters.Remove(chapter))
+                return null;
+
+            var restores = QuestBooks.SelectMany(b => b.Chapters).SelectMany(c => c.Elements).Select(e => e.OnChapterRemoved(book, chapter)).Where(a => a is not null).ToList();
+            return () => restores.ForEach(restore => restore());
+        }
+
         internal static Quest GetQuest(string questName) => ActiveQuests[questName];
         internal static TQuest GetQuest<TQuest>() where TQuest : Quest => (TQuest)GetQuest(QuestLoader.QuestKeys[typeof(TQuest)]);
 

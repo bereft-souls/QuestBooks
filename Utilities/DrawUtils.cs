@@ -1,6 +1,7 @@
 ﻿using QuestBooks.Assets;
 using ReLogic.Graphics;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using Terraria.UI.Chat;
@@ -61,7 +62,7 @@ namespace QuestBooks.Utilities
 
         public static void DrawParagraphText(this SpriteBatch spriteBatch, DynamicSpriteFont font, Vector2 position, string text, float scale, int maxWidth, float verticalSpacing, Vector2? mousePosition, out TextSnippet hoveredSnippet, float stroke = 1.6f)
         {
-            var list = Terraria.Utils.WordwrapStringSmart(text, Color.White, font, maxWidth, -1);
+            var list = WordwrapStringSmarter(text, Color.White, font, maxWidth, -1);
             hoveredSnippet = null;
 
             for (int i = 0; i < list.Count; i++)
@@ -80,6 +81,114 @@ namespace QuestBooks.Utilities
                 if (hoveredSnippetIndex >= 0)
                     hoveredSnippet = list[i][hoveredSnippetIndex];
             }
+        }
+
+        private static List<List<TextSnippet>> WordwrapStringSmarter(string text, Color c, DynamicSpriteFont font, int maxWidth, int maxLines)
+        {
+            TextSnippet[] array = ChatManager.ParseMessage(text, c).ToArray();
+            List<List<TextSnippet>> list = new List<List<TextSnippet>>();
+            List<TextSnippet> list2 = new List<TextSnippet>();
+            foreach (TextSnippet textSnippet in array)
+            {
+                string[] array2 = textSnippet.Text.Split('\n');
+                for (int j = 0; j < array2.Length - 1; j++)
+                {
+                    list2.Add(textSnippet.CopyMorph(array2[j]));
+                    list.Add(list2);
+                    list2 = new List<TextSnippet>();
+                }
+
+                list2.Add(textSnippet.CopyMorph(array2[array2.Length - 1]));
+            }
+
+            list.Add(list2);
+            if (maxWidth != -1)
+            {
+                for (int k = 0; k < list.Count; k++)
+                {
+                    List<TextSnippet> list3 = list[k];
+                    float num = 0f;
+                    for (int l = 0; l < list3.Count; l++)
+                    {
+                        float stringLength = list3[l].GetStringLength(font);
+                        if (stringLength + num > (float)maxWidth)
+                        {
+                            int num2 = maxWidth - (int)num;
+                            if (num > 0f)
+                                num2 -= 16;
+
+                            int num3 = Math.Min(list3[l].Text.Length, num2 / 8);
+
+                            // Loop added by TML. Explain what this is?
+                            for (int i = 0; i < list3[l].Text.Length; i++)
+                            {
+                                // TODO: hypen?, more efficient, binary search?, use ChatManager.GetStringSize to support other tags better.
+                                if (font.MeasureString(list3[l].Text.Substring(0, i)).X * list3[l].Scale < num2)
+                                    num3 = i;
+                            }
+
+                            if (num3 < 0)
+                                num3 = 0;
+
+                            string[] array3 = list3[l].Text.Split(' ');
+                            int num4 = num3;
+                            if (array3.Length > 1)
+                            {
+                                num4 = 0;
+                                for (int m = 0; m < array3.Length; m++)
+                                {
+                                    bool flag = num4 == 0;
+                                    if (!(num4 + array3[m].Length <= num3 || flag))
+                                        break;
+
+                                    num4 += array3[m].Length + 1;
+                                }
+
+                                if (num4 > num3)
+                                    num4 = num3;
+                            }
+
+                            string newText = list3[l].Text.Substring(0, num4);
+                            string newText2 = list3[l].Text.Substring(num4);
+
+                            if (!string.IsNullOrWhiteSpace(newText2))
+                            {
+                                while (char.IsWhiteSpace(newText2[0]))
+                                    newText2 = newText2[1..];
+                            }
+
+                            list2 = new List<TextSnippet>
+                            {
+                                list3[l].CopyMorph(newText2)
+                            };
+
+                            for (int n = l + 1; n < list3.Count; n++)
+                            {
+                                list2.Add(list3[n]);
+                            }
+
+                            list3[l] = list3[l].CopyMorph(newText);
+                            list[k] = list[k].Take(l + 1).ToList();
+                            list.Insert(k + 1, list2);
+                            break;
+                        }
+
+                        num += stringLength;
+                    }
+
+                    num = 0f;
+                }
+            }
+
+            if (maxLines != -1)
+            {
+                while (list.Count > maxLines)
+                {
+                    list.RemoveAt(maxLines);
+                }
+            }
+
+            return list;
         }
 
         public static Vector2 DrawColorCodedStringNoColorWave(SpriteBatch spriteBatch, DynamicSpriteFont font, TextSnippet[] snippets, Vector2 position, float rotation, Vector2 origin, Vector2 baseScale, Vector2? mousePosition, out int hoveredSnippet, float maxWidth = -1f, float spread = 2f)

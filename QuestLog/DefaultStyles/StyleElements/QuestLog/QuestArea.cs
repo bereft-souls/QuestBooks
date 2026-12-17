@@ -6,6 +6,8 @@ namespace QuestBooks.QuestLog.DefaultStyles
 {
     public partial class BasicQuestLogStyle
     {
+        private const float MaxZoom = 4f;
+
         private float questElementSwipeOffset = 0f;
         private Vector2 minQuestAreaOffset => UseDesigner ? new(float.MinValue) : SelectedChapter.MinViewPoint;
         private Vector2 maxQuestAreaOffset => UseDesigner ? new(float.MaxValue) : SelectedChapter.MaxViewPoint + defaultCanvasSize * (1f - 1f / Zoom);
@@ -114,7 +116,7 @@ namespace QuestBooks.QuestLog.DefaultStyles
             {
                 float oldZoom = Zoom;
                 Zoom += scrollAmount * 0.005f;
-                Zoom = float.Min(Zoom, 4f);
+                Zoom = float.Min(Zoom, MaxZoom);
                 Zoom = float.Max(Zoom, MinFitZoom);
 
                 // Adjust offset to keep the mouse's canvas position stable

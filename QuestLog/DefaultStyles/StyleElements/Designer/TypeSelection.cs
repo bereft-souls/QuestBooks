@@ -1,6 +1,7 @@
 ﻿using QuestBooks.Assets;
 using QuestBooks.Systems;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameInput;
@@ -17,6 +18,49 @@ namespace QuestBooks.QuestLog.DefaultStyles
 
         private int bookTypeScrollOffset = 0;
         private int lineTypeScrollOffset = 0;
+
+        /// <summary>
+        /// Replaces a quest book with a copy of a different type, keeping every reference to it pointed at the copy.
+        /// </summary>
+        private QuestBook SwapBookType(QuestBook book, Type type)
+        {
+            if (!QuestManager.QuestBooks.Contains(book))
+                return book;
+
+            var replacement = (QuestBook)Activator.CreateInstance(type);
+            book.CloneTo(replacement);
+            replacement.CloneFrom(book);
+
+            QuestManager.ReplaceBook(book, replacement);
+            if (SelectedBook == book)
+                SelectedBook = replacement;
+
+            return replacement;
+        }
+
+        /// <summary>
+        /// Replaces a chapter with a copy of a different type, keeping every reference to it pointed at the copy.<br/>
+        /// The owning book is looked up at call time, because books can be swapped or reordered between undo steps.
+        /// </summary>
+        private QuestChapter SwapChapterType(QuestChapter chapter, Type type)
+        {
+            var book = QuestManager.QuestBooks.FirstOrDefault(b => b.Chapters.Contains(chapter));
+            if (book is null)
+                return chapter;
+
+            var replacement = (QuestChapter)Activator.CreateInstance(type);
+            chapter.CloneTo(replacement);
+            replacement.CloneFrom(chapter);
+
+            QuestManager.ReplaceChapter(book, chapter, replacement);
+            if (SelectedChapter == chapter)
+                SelectedChapter = replacement;
+
+            if (CachedViews.Remove(chapter, out var view))
+                CachedViews[replacement] = view;
+
+            return replacement;
+        }
 
         private void HandleTypeSelection()
         {
@@ -224,28 +268,10 @@ namespace QuestBooks.QuestLog.DefaultStyles
                         void onClick()
                         {
                             var oldType = SelectedBook.GetType();
-                            var instance = (QuestBook)Activator.CreateInstance(bookType);
-                            SelectedBook.CloneTo(instance);
-                            instance.CloneFrom(SelectedBook);
 
-                            int index = QuestManager.QuestBooks.IndexOf(SelectedBook);
-                            QuestManager.QuestBooks[index] = instance;
-                            SelectedBook = instance;
-
-                            AddHistory(() =>
-                            {
-                                var oldInstance = (QuestBook)Activator.CreateInstance(oldType);
-                                instance.CloneTo(oldInstance);
-                                oldInstance.CloneFrom(instance);
-                                QuestManager.QuestBooks[index] = oldInstance;
-                            }, () =>
-                            {
-                                var newInstance = (QuestBook)Activator.CreateInstance(bookType);
-                                var instance = QuestManager.QuestBooks[index];
-                                instance.CloneTo(newInstance);
-                                newInstance.CloneFrom(instance);
-                                QuestManager.QuestBooks[index] = newInstance;
-                            });
+                            // Undo and redo always swap whichever instance is current, never one captured earlier
+                            QuestBook current = SwapBookType(SelectedBook, bookType);
+                            AddHistory(() => current = SwapBookType(current, oldType), () => current = SwapBookType(current, bookType));
                         }
 
                         typeSelections.Add((typeBox, onClick, bookType == SelectedBook.GetType(), bookType));
@@ -260,29 +286,10 @@ namespace QuestBooks.QuestLog.DefaultStyles
                         void onClick()
                         {
                             var oldType = SelectedChapter.GetType();
-                            var instance = (QuestChapter)Activator.CreateInstance(lineType);
-                            SelectedChapter.CloneTo(instance);
-                            instance.CloneFrom(SelectedChapter);
 
-                            var book = SelectedBook;
-                            int index = book.Chapters.IndexOf(SelectedChapter);
-                            book.Chapters[index] = instance;
-                            SelectedChapter = instance;
-
-                            AddHistory(() =>
-                            {
-                                var oldInstance = (QuestChapter)Activator.CreateInstance(oldType);
-                                instance.CloneTo(oldInstance);
-                                oldInstance.CloneFrom(instance);
-                                book.Chapters[index] = oldInstance;
-                            }, () =>
-                            {
-                                var newInstance = (QuestChapter)Activator.CreateInstance(lineType);
-                                var instance = book.Chapters[index];
-                                instance.CloneTo(newInstance);
-                                newInstance.CloneFrom(instance);
-                                book.Chapters[index] = newInstance;
-                            });
+                            // Undo and redo always swap whichever instance is current, never one captured earlier
+                            QuestChapter current = SwapChapterType(SelectedChapter, lineType);
+                            AddHistory(() => current = SwapChapterType(current, oldType), () => current = SwapChapterType(current, lineType));
                         }
 
                         typeSelections.Add((typeBox, onClick, lineType == SelectedChapter.GetType(), lineType));

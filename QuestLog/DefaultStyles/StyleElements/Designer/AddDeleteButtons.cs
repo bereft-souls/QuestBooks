@@ -38,14 +38,16 @@ namespace QuestBooks.QuestLog.DefaultStyles
                     QuestManager.QuestBooks.Add(newBook);
                     SoundEngine.PlaySound(SoundID.MenuTick);
 
+                    Action restoreReferences = null;
                     AddHistory(() =>
                     {
-                        QuestManager.QuestBooks.Remove(newBook);
+                        restoreReferences = QuestManager.RemoveBook(newBook);
                         if (newBook == SelectedBook)
                             SelectBook(null);
                     }, () =>
                     {
                         QuestManager.QuestBooks.Add(newBook);
+                        restoreReferences?.Invoke();
                     });
                 }
             }
@@ -64,14 +66,16 @@ namespace QuestBooks.QuestLog.DefaultStyles
                     book.Chapters.Add(newLine);
                     SoundEngine.PlaySound(SoundID.MenuTick);
 
+                    Action restoreReferences = null;
                     AddHistory(() =>
                     {
-                        book.Chapters.Remove(newLine);
+                        restoreReferences = QuestManager.RemoveChapter(book, newLine);
                         if (SelectedChapter == newLine)
                             SelectChapter(null);
                     }, () =>
                     {
                         book.Chapters.Add(newLine);
+                        restoreReferences?.Invoke();
                     });
                 }
             }
@@ -114,16 +118,20 @@ namespace QuestBooks.QuestLog.DefaultStyles
                     if (result == 0 && buttonId == 1)
                     {
                         var book = SelectedBook;
-                        QuestManager.QuestBooks.Remove(book);
+                        int index = QuestManager.QuestBooks.IndexOf(book);
+
+                        // Jumps that targeted this book are reset; undoing the deletion points them back at it
+                        Action restoreReferences = QuestManager.RemoveBook(book);
                         SelectBook(null);
                         SoundEngine.PlaySound(SoundID.MenuTick);
 
                         AddHistory(() =>
                         {
-                            QuestManager.QuestBooks.Add(book);
+                            QuestManager.QuestBooks.Insert(Math.Clamp(index, 0, QuestManager.QuestBooks.Count), book);
+                            restoreReferences?.Invoke();
                         }, () =>
                         {
-                            QuestManager.QuestBooks.Remove(book);
+                            restoreReferences = QuestManager.RemoveBook(book);
                             if (book == SelectedBook)
                                 SelectBook(null);
                         });
@@ -173,18 +181,21 @@ namespace QuestBooks.QuestLog.DefaultStyles
                     {
                         var book = SelectedBook;
                         var chapter = SelectedChapter;
+                        int index = book.Chapters.IndexOf(chapter);
 
-                        book.Chapters.Remove(chapter);
+                        // Jumps that targeted this chapter are reset; undoing the deletion points them back at it
+                        Action restoreReferences = QuestManager.RemoveChapter(book, chapter);
                         SelectChapter(null);
 
                         SoundEngine.PlaySound(SoundID.MenuTick);
 
                         AddHistory(() =>
                         {
-                            book.Chapters.Add(chapter);
+                            book.Chapters.Insert(Math.Clamp(index, 0, book.Chapters.Count), chapter);
+                            restoreReferences?.Invoke();
                         }, () =>
                         {
-                            book.Chapters.Remove(chapter);
+                            restoreReferences = QuestManager.RemoveChapter(book, chapter);
                             if (chapter == SelectedChapter)
                                 SelectChapter(null);
                         });
