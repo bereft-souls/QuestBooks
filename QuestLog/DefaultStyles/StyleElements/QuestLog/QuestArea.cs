@@ -1,5 +1,8 @@
-﻿using System.Linq;
+﻿using QuestBooks.QuestLog.DefaultElements;
+using System.Linq;
+using System.Reflection;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameInput;
 
 namespace QuestBooks.QuestLog.DefaultStyles
@@ -258,13 +261,84 @@ namespace QuestBooks.QuestLog.DefaultStyles
 
             // This is things like the placement preview and actually placing elements
             if (UseDesigner)
+            {
                 DesignerPostQuestRegion(placementPosition, mouseInBounds);
+                DrawSelectionReadout(questArea);
+            }
 
             // Cache the view to return to when re-selecting this chapter
             if (SelectedChapter?.EnableShifting ?? false)
                 CachedViews[SelectedChapter] = (QuestAreaOffset, Zoom);
 
             SwitchTargets(null);
+        }
+
+        /// <summary>
+        /// While an element is selected, shows a small darkened box in the bottom-right corner of the quest area with the element's type
+        /// and the position a quest jump would use to link to it (its <see cref="QuestJumpElement.JumpPosition"/>).<br/>
+        /// <paramref name="questArea"/> is the visible quest area in render target pixels, inside the faded edges.
+        /// </summary>
+        private void DrawSelectionReadout(Rectangle questArea)
+        {
+            if (SelectedElement is null)
+                return;
+
+            string position = TryGetLinkPosition(SelectedElement, out Vector2 linkPosition) ? $"{linkPosition.X}, {linkPosition.Y}" : "-";
+            string[] lines = [$"Type: {SelectedElement.GetType().Name}", $"Pos: {position}"];
+
+            const float textScale = 0.3f;
+            const float stroke = 1.5f;
+            const int padding = 6;
+            const int margin = 4;
+
+            var font = FontAssets.DeathText.Value;
+            Vector2[] sizes = lines.Select(line => font.MeasureString(line) * textScale).ToArray();
+            int width = (int)Math.Ceiling(sizes.Max(size => size.X) + stroke * 2f) + padding * 2;
+            int lineHeight = (int)Math.Ceiling(sizes.Max(size => size.Y));
+            int height = lineHeight * lines.Length + padding * 2;
+
+            // Elements draw in unscaled canvas units; the quest area is in target pixels
+            int right = (int)(questArea.Right / TargetScale) - margin;
+            int bottom = (int)(questArea.Bottom / TargetScale) - margin;
+            Rectangle box = new(right - width, bottom - height, width, height);
+
+            AddRectangle(box, Color.Black * 0.35f, fill: true);
+            DrawTasks.Add(sb =>
+            {
+                for (int i = 0; i < lines.Length; i++)
+                    sb.DrawOutlinedString(font, lines[i], new Vector2(box.X + padding + stroke, box.Y + padding + lineHeight * i), Vector2.Zero, textScale, stroke);
+            });
+        }
+
+        /// <summary>
+        /// The canvas position a quest jump would use to link to <paramref name="element"/>: its <c>CanvasPosition</c>, or the midpoint of a connector's ends.
+        /// </summary>
+        private bool TryGetLinkPosition(QuestLogElement element, out Vector2 position)
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            Type type = element.GetType();
+
+            if (type.GetProperty("CanvasPosition", flags) is { CanRead: true } property && property.PropertyType == typeof(Vector2))
+            {
+                position = (Vector2)property.GetValue(element);
+                return true;
+            }
+
+            if (type.GetField("CanvasPosition", flags) is { } field && field.FieldType == typeof(Vector2))
+            {
+                position = (Vector2)field.GetValue(element);
+                return true;
+            }
+
+            // Connector anchors are relative to the current view
+            if (element is Connector { Source: not null, Destination: not null } connector)
+            {
+                position = (connector.Source.ConnectorAnchor + connector.Destination.ConnectorAnchor) * 0.5f + QuestAreaOffset;
+                return true;
+            }
+
+            position = default;
+            return false;
         }
     }
 }
