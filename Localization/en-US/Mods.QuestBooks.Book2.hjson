@@ -9,7 +9,7 @@ Name: Journey's Hardship
 Chapter0: {
 	Name: Journey's Trials
 
-	StartHardmode: {
+	StartHardmodeInfo: {
 		Title: It's Hard!
 		Contents: Unleash the ancient spirits of light and darkness across your world, enabling much stronger foes and showering the world with dazzling treasures (and rainbows!).
 		Tooltip: Enter "Hardmode"
@@ -25,8 +25,8 @@ Chapter0: {
 	// <-> Main Pathway <->
 	SmashEvilAltar: {
 		Title: Begone, Evil!
-		Contents: Smash a demon or crimson altar with a powerful, holy hammer.
-		Tooltip: Smash a Demon or Crimson Altar
+		Contents: Smash a [evil:Altar] with a powerful, holy hammer.
+		Tooltip: Smash a [evil:Altar]
 	}
 
 	MineHardmodeOre: {
@@ -126,35 +126,30 @@ Chapter0: {
 	EnterHardmodeEvil: {
 		Title: Evil Up
 		Contents: PLACEHOLDER
-		Tooltip: Enter the Corruption or Crimson in Hardmode
+		Tooltip: Enter the [evil:Biome] in Hardmode
 	}
 
 	GetEvilEssence: {
 		Title: Essence of Evil
-		Contents: Fight new monsters lurking in the newly erected underground Corruption or Crimson and collect Cursed Flames or Ichor, the essence of the infection.
-		Tooltip: Obtain Cursed Flames or Ichor
+		Contents: Fight new monsters lurking in the newly erected underground [evil:Biome] and collect [evil:Essence], the essence of the infection.
+		Tooltip: Obtain [evil:Essence]
 	}
 
 	GetInfectionSouls: {
 		Title: Light and Dark
-		Contents: Collect the souls of the dark night and the glimmering light from the enemies of the underground Corruption, Crimson and Hallow biomes.
+		Contents: Collect the souls of the dark night and the glimmering light from the enemies of the underground [evil:Biome] and Hallow biomes.
 		Tooltip: Obtain a Soul of Light or Soul of Night
 	}
 
 	GetDesertShard: {
 		Title: Ill Deserts and Glistening Dunes
 		Contents: Deserts struck by the infection of either light or dark will house special infected variants of various enemies, some of which can drop special materials...
-		Tooltip:
-			'''
-			Obtain a Light or Dark Shard from an empowered mummy.
-
-			Mummies will spawn in deserts that have been afflicted by evil or the hallow.
-			'''
+		Tooltip: Obtain a Light or Dark Shard from an empowered mummy.
 	}
 
 	GetKeyOfNight: {
 		Title: Key of Night
-		Contents: Craft a Key of Night, capable of awakening a chest into a monstrous Corrupt or Crimson form...
+		Contents: Craft a Key of Night, capable of awakening a chest into a monstrous [evil:Adjective] form...
 		Tooltip: Obtain a Key of Night
 	}
 
@@ -166,7 +161,7 @@ Chapter0: {
 
 	DefeatBiomeMimic: {
 		Title: I'm Not Loot.
-		Contents: Defeat a powerful Biome Mimic, a great impostor of the underground Hallow, Corruption or Crimson.
+		Contents: Defeat a powerful Biome Mimic, a great impostor of the underground Hallow or [evil:Biome].
 		Tooltip: Defeat a Biome Mimic
 	}
 

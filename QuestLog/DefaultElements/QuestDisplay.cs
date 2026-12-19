@@ -96,24 +96,22 @@ namespace QuestBooks.QuestLog.DefaultElements
 
         public List<Connector> Connections { get; set; } = [];
 
-        // The following 2 fields are used to track when a "notification"
-        // should be shown to indicate a new quest.
-        [JsonIgnore] private bool? _showNotification = null;
-
-        /// <summary>
-        /// Determines whether the "notification" indicator should be displayed on the "open quest log" button in the inventory.
-        /// </summary>
-        [JsonIgnore]
-        [HideInDesigner]
-        public virtual bool ShowNotification
-        {
-            get => Unlocked() && (_showNotification ?? false);
-            set => _showNotification = value;
-        }
-
         public override bool VisibleOnCanvas() => Quest.Completed || IncomingFeeds >= DisplayFeeds || QuestLogDrawer.ActiveStyle.UseDesigner;
         public bool Unlocked() => Quest.Completed || IncomingFeeds >= UnlockFeeds;
         public bool Completed() => Quest.Completed;
+
+        // Locked or hidden (0), unlocked and visible (1), completed (2)
+        public override int NotificationState
+        {
+            get
+            {
+                if (Quest.Completed)
+                    return 2;
+
+                int feeds = IncomingFeeds;
+                return feeds >= DisplayFeeds && feeds >= UnlockFeeds ? 1 : 0;
+            }
+        }
 
         public bool CompleteConnection(IConnectable source) => VisibleOnCanvas();
 
@@ -124,7 +122,7 @@ namespace QuestBooks.QuestLog.DefaultElements
         public override bool IsHovered(Vector2 mousePosition, Vector2 canvasViewOffset, float zoom, ref string mouseTooltip)
         {
             // mousePosition is already in logical canvas coordinates (zoom factored out)
-            _completedTexture ??= ModContent.Request<Texture2D>(_completedTexturePath);
+            _completedTexture = QuestAssets.RequestQuestTexture(_completedTexturePath);
             bool hovered = VisibleOnCanvas() && CenteredRectangle(CanvasPosition, _completedTexture.Size()).Contains(mousePosition.ToPoint());
             bool unlocked = HasInfoPage && (Unlocked() || QuestLogDrawer.ActiveStyle.UseDesigner);
 
@@ -171,18 +169,15 @@ namespace QuestBooks.QuestLog.DefaultElements
                     DrawCompleted(spriteBatch, canvasViewOffset, zoom, hovered, selected);
             }
 
-            if (selected)
-                _showNotification = false;
-
             Quest.PostTextureDraw(spriteBatch, CanvasPosition, canvasViewOffset, zoom, unlocked, selected, hovered);
 
-            if (ShowNotification)
+            if (HasNotification && !QuestLogDrawer.ActiveStyle.UseDesigner)
                 Quest.DrawNotification(spriteBatch, (CanvasPosition - canvasViewOffset + new Vector2(20f)) * zoom, zoom, unlocked, hovered);
         }
 
         protected virtual void DrawOutline(SpriteBatch spriteBatch, Vector2 canvasOffset, float zoom, Color color)
         {
-            _outlineTexture ??= ModContent.Request<Texture2D>(_outlineTexturePath);
+            _outlineTexture = QuestAssets.RequestQuestTexture(_outlineTexturePath);
             DrawTexture(spriteBatch, _outlineTexture.Value, canvasOffset, zoom, color);
         }
 
@@ -190,12 +185,12 @@ namespace QuestBooks.QuestLog.DefaultElements
         {
             if (!string.IsNullOrWhiteSpace(_lockedTexturePath))
             {
-                _lockedTexture ??= ModContent.Request<Texture2D>(_lockedTexturePath);
+                _lockedTexture = QuestAssets.RequestQuestTexture(_lockedTexturePath);
                 DrawTexture(spriteBatch, _lockedTexture.Value, canvasOffset, zoom, Color.White);
                 return;
             }
 
-            _completedTexture ??= ModContent.Request<Texture2D>(_completedTexturePath);
+            _completedTexture = QuestAssets.RequestQuestTexture(_completedTexturePath);
             DrawOutline(spriteBatch, canvasOffset, zoom, Color.Black);
             DrawTexture(spriteBatch, _completedTexture.Value, canvasOffset, zoom, Color.Black);
         }
@@ -214,12 +209,12 @@ namespace QuestBooks.QuestLog.DefaultElements
 
             if (!string.IsNullOrWhiteSpace(_incompleteTexturePath))
             {
-                _incompleteTexture ??= ModContent.Request<Texture2D>(_incompleteTexturePath);
+                _incompleteTexture = QuestAssets.RequestQuestTexture(_incompleteTexturePath);
                 DrawTexture(spriteBatch, _incompleteTexture.Value, canvasOffset, zoom, Color.White);
                 return;
             }
 
-            _completedTexture ??= ModContent.Request<Texture2D>(_completedTexturePath);
+            _completedTexture = QuestAssets.RequestQuestTexture(_completedTexturePath);
             Effect grayscale = QuestAssets.Grayscale;
 
             spriteBatch.GetDrawParameters(out var blend, out var sampler, out var depth, out var raster, out var effect, out var matrix);
@@ -243,7 +238,7 @@ namespace QuestBooks.QuestLog.DefaultElements
             else
                 DrawOutline(spriteBatch, canvasOffset, zoom, new(108, 118, 199, 255));
 
-            _completedTexture ??= ModContent.Request<Texture2D>(_completedTexturePath);
+            _completedTexture = QuestAssets.RequestQuestTexture(_completedTexturePath);
             DrawTexture(spriteBatch, _completedTexture.Value, canvasOffset, zoom, Color.White);
         }
 
@@ -251,31 +246,6 @@ namespace QuestBooks.QuestLog.DefaultElements
         {
             Vector2 drawPos = (CanvasPosition - canvasOffset) * zoom;
             spriteBatch.Draw(texture, drawPos, null, color, 0f, texture.Size() * 0.5f, zoom, SpriteEffects.None, 0f);
-        }
-
-        public override void Update()
-        {
-            if (_showNotification.HasValue)
-                return;
-
-            _showNotification = !Unlocked();
-        }
-
-        public override void OverrideIconDraw(ref float drawPriority, ref QuestLogStyle.IconDrawDelegate iconDraw)
-        {
-            // Don't draw the notification if something else is already changing the draw method
-            if (!ShowNotification || drawPriority > 0)
-                return;
-
-            var normalIcon = iconDraw;
-            iconDraw = (spriteBatch, texture, center, scale, hovered) =>
-            {
-                normalIcon(spriteBatch, texture, center, scale, hovered);
-                Vector2 bottomRight = center + (texture.Size() * 0.45f * scale);
-
-                texture = QuestAssets.NotificationMark;
-                spriteBatch.Draw(texture, bottomRight, null, Color.White, 0f, texture.Size() * 0.5f, scale, SpriteEffects.None, 0f);
-            };
         }
 
         public override void DrawDesignerIcon(SpriteBatch spriteBatch, Rectangle iconArea) => DrawSimpleIcon(spriteBatch, QuestAssets.MediumQuest, iconArea);

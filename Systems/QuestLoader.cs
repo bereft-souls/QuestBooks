@@ -17,6 +17,15 @@ namespace QuestBooks.Systems
     internal class QuestLoader : ModSystem
     {
         private const string TagKey = "QuestBooks:CompletedQuests";
+        private const string VisitedKey = "QuestBooks:Visited";
+
+        // Whether the loaded world has been played before (saved once a session in it has started).
+        private static bool worldVisited = false;
+
+        /// <summary>
+        /// Whether the loaded world had never been played before this session. Sent to multiplayer clients with the world's completed quests.
+        /// </summary>
+        internal static bool FreshWorld { get; private set; } = false;
 
         // We use a separate dictionary for loading and accessing to
         // improve performance and ensure that quests are not modified post-setup.
@@ -83,6 +92,14 @@ namespace QuestBooks.Systems
 
         public override void LoadWorldData(TagCompound tag)
         {
+            // A world counts as new until a session has been played in it.
+            // Worlds saved before this flag existed count as played if they have any completed quests.
+            bool hasCompletedQuests = tag.TryGet(TagKey, out string[] savedQuests) && savedQuests.Length > 0;
+            worldVisited = tag.GetBool(VisitedKey) || hasCompletedQuests;
+            FreshWorld = !worldVisited;
+            QuestNotifications.FreshWorld = FreshWorld;
+            worldVisited = true;
+
             // Attempt to fetch completed quest data from world.
             // If it does not exist, leave all quests as incomplete.
             if (tag.TryGet(TagKey, out string[] quests))
@@ -116,6 +133,10 @@ namespace QuestBooks.Systems
 
             public override void OnEnterWorld()
             {
+                // A player that has never completed a quest is brand new: joining a world
+                // completes the first quests straight away, so any played character has some.
+                QuestNotifications.FreshPlayer = !((tagCompound?.TryGet(TagKey, out string[] savedQuests) ?? false) && savedQuests.Length > 0);
+
                 // Attempt to fetch completed quest data from player.
                 // If it does not exist, leave all player quests as incomplete.
                 if (tagCompound?.TryGet(TagKey, out string[] quests) ?? false)
@@ -137,6 +158,8 @@ namespace QuestBooks.Systems
 
                 QuestLogDrawer.ActiveStyle.LoadPlayerData(tagCompound);
 
+                // Covers worlds without any saved quest data, where LoadWorldData is not called
+                worldVisited = true;
                 QuestsLoaded = true;
             }
         }
@@ -145,12 +168,24 @@ namespace QuestBooks.Systems
 
         #region Quest Saving
 
-        public override void ClearWorld() => QuestsLoaded = false;
+        public override void ClearWorld()
+        {
+            QuestsLoaded = false;
+
+            // LoadWorldData is not called for worlds without saved quest data, so they start out new
+            worldVisited = false;
+            FreshWorld = true;
+            QuestNotifications.FreshWorld = true;
+        }
 
         public override void SaveWorldData(TagCompound tag)
         {
             var worldQuests = QuestManager.CompletedWorldQuests?.Concat(QuestManager.UnloadedCompletedWorldQuests) ?? QuestManager.UnloadedCompletedWorldQuests;
             tag[TagKey] = worldQuests.ToArray();
+
+            // Only a world that has actually been loaded for play is "visited": the save right after world generation comes before any session.
+            if (worldVisited)
+                tag[VisitedKey] = true;
             QuestLogDrawer.ActiveStyle.SaveWorldData(tag);
         }
 

@@ -91,9 +91,57 @@ if (customQuestShouldReset)
 ```
 
 ---
+## RegisterDynamicKey
+`DynamicKey QuestBooksMod.RegisterDynamicKey(string name, string baseLocalizationPath, Func<int> selector, params string[] values)` registers a dynamic key: a named choice between several values, picked at runtime by `selector`. Localization keys, texture paths and localized text can then change with it. Call it in `Mod.Load`.
+
+- `name` - the name used in tokens, e.g. `evil` for `[evil]` and `[evil:Term]`. Avoid chat tag names such as `i` or `c`, which would stop those tags working.
+- `baseLocalizationPath` - where `[name:Term]` looks for terms.
+- `selector` - returns the index into `values` of the active value.
+- `values` - the values the key can take.
+
+Once registered, a key is used in two ways:
+- **`[name]` in a localization key or texture path** is replaced with the active value. `Mods.CoolMod.Quests.Paint.Title_[supercolor]` reads `Title_Red`, `Title_Green` or `Title_Blue`, and the texture path `CoolMod/Assets/Paint_[supercolor]` loads `Paint_Red` and so on. This works in every element texture path, jump tooltip key, and book or chapter name key, and in a quest's `TitleKey`, `ContentsKey`, `TooltipKey` and `LockedTooltipKey`.
+- **`[name:Term]` in localized text** is replaced, after the text is retrieved and formatted, with the text at `{baseLocalizationPath}.{active value}.{Term}`.
+
+Both are replaced by `DynamicKeys.Apply(string text)`, which you can pass any text through. QuestBooks already applies it to element texture paths, jump tooltips, book and chapter names, and quest text.
+
+QuestBooks registers four keys:
+| Key | Values | Terms |
+|---|---|---|
+| `evil` | `Corruption`, `Crimson` | `Mods.QuestBooks.WorldEvil` |
+| `hardmodeore1` | `Cobalt`, `Palladium`, `Unknown` | `Mods.QuestBooks.HardmodeOres.Tier1` |
+| `hardmodeore2` | `Mythril`, `Orichalcum`, `Unknown` | `Mods.QuestBooks.HardmodeOres.Tier2` |
+| `hardmodeore3` | `Adamantite`, `Titanium`, `Unknown` | `Mods.QuestBooks.HardmodeOres.Tier3` |
+
+The hardmode ore keys follow the ores the world picked when its first altars were smashed, and are `Unknown` until then.
+
+`QuestBooksMod.GetDynamicKeyValue(string name)` returns a key's active value, or `null` if no key has that name.
+
+### Example
+```cs
+public override void Load()
+{
+  QuestBooksMod.RegisterDynamicKey("supercolor", "Mods.CoolMod.SuperColor", () => (int)ColorSystem.ClosestPrimary, "Red", "Green", "Blue");
+}
+```
+```hjson
+SuperColor: {
+  Red: { Paint: Crimson Paint }
+  Green: { Paint: Leaf Paint }
+  Blue: { Paint: Sky Paint }
+}
+
+Quests.PaintTheTown: {
+  Title: Paint the Town
+  Contents: Cover the town in [supercolor:Paint].
+}
+```
+
+---
 # Mod Calls
 
 All of the above mentioned methods are available via the use of mod calls.<br/>
+Dynamic keys use `Call("RegisterDynamicKey", name, baseLocalizationPath, Func<int> selector, values...)` (the values as a `string[]`) and `Call("GetDynamicKeyValue", name)`.<br/>
 QuestBooks makes use of a uniquely powerful tool to allow access to typed members without the use of strong typing.
 
 Wherever you see `DynamicDict(object)`, the returned object can be cast into an `IDictionary<string, object>` in which all values can also be cast into an `IDictionary<string, object>`. You can use this dictionary structure to automatically get, set, and invoke any field, property, or method on the object. This can be chained for members that return typed objects.

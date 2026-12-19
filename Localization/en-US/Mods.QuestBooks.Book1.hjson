@@ -4,7 +4,7 @@ blueprint: {
 	Tooltip: Hello!
 }
 
-Name: Journey's Start
+Name: A New Journey
 
 Chapter0: {
 	Name: The Surface
@@ -114,11 +114,11 @@ Chapter0: {
 		Contents:
 			'''
 			While caving throughout Terraria, you may have come across bright glowing ore you couldn't mine... this is it!
-			Also dropped by the Eye of Cthulhu, Demonite or Crimtane Ore is a special type of ore linked to the infection of your world.
+			Also dropped by the Eye of Cthulhu, [evil:Ore] is a special type of ore linked to the infection of your world.
 
 			This ore can be used to craft new powerful gear now and later down the line, so smelt it up and make yourself some wicked new gear!
 			'''
-		Tooltip: Craft using Demonite / Crimtane Bars
+		Tooltip: Craft using [evil:Bars]
 	}
 
 	// --------------------
@@ -205,22 +205,16 @@ Chapter0: {
 	// ------------------
 	// <-> Evil Biome <->
 	
-	EnterCorruption: {
+	EnterEvilBiome: {
 		Title: God's Blind Spot
-		Contents: Venture into the sickening Corruption biome, a continuously spreading illness on the world filled with rancid monsters.
-		Tooltip: Enter the Corruption
-	}
-
-	EnterCrimson: {
-		Title: God's Blind Spot
-		Contents: Venture into the sickening Crimson biome, a continuously spreading illness on the world filled with rancid monsters.
-		Tooltip: Enter the Crimson
+		Contents: Venture into the sickening [evil:Biome] biome, a continuously spreading illness on the world filled with rancid monsters.
+		Tooltip: Enter the [evil:Biome]
 	}
 
 	SmashEvilCore: {
 		Title: Smashing Poppet
-		Contents: Using explosives or your trusty hammer, smash a Shadow Orb or Crimson Heart in the evil parts of your world.
-		Tooltip: Break an Evil Core
+		Contents: Using explosives or your trusty hammer, smash a [evil:Core] in the evil parts of your world.
+		Tooltip: Break a [evil:Core]
 	}
 
 	CraftAtEvilAltar: {
@@ -230,15 +224,15 @@ Chapter0: {
 			...I bring an offering.
 
 			Scattered throughout the infected caverns and dotted throughout Terraria are the Evil Altars, unique crafting stations allowing the conjuring of rare summoning items and other wicked trinkets.
-			Find one of these Demon or Crimson Altars in your world and manifest any item.
+			Find one of these [evil:Altars] in your world and manifest any item.
 			'''
-		Tooltip: Craft at an Evil Altar
+		Tooltip: Craft at a [evil:Altar]
 	}
 
 	CraftEvilBarArmor: {
 		Title: Coated in Evil
-		Contents: Using Shadow Scales or Tissue Samples, craft yourself a Shadow or Crimson armor set to prepare for the challenges ahead.
-		Tooltip: Craft any Evil Bar armor set
+		Contents: Using [evil:Material], craft yourself a [evil:Armor] armor set to prepare for the challenges ahead.
+		Tooltip: Craft a [evil:Armor] armor set
 	}
 
 	EnterMeteor: {

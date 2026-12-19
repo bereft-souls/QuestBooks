@@ -191,15 +191,27 @@ namespace QuestBooks.QuestLog.DefaultStyles
                     SoundEngine.PlaySound(SoundID.MenuTick);
 
                 if (!UseDesigner)
+                {
+                    // Clicking an element clears its notification, even when the click closes its open info page
+                    if (lastHoveredElement is not null)
+                        lastHoveredElement.HasNotification = false;
+
                     element?.OnSelect();
+                }
 
-                element = ((element?.HasInfoPage ?? false) || UseDesigner) ? element : null;
-                swipingBetweenInfoPages = element is not null && SelectedElement is not null;
-                bool swiping = swipingBetweenInfoPages || (element is null != SelectedElement is null);
-                SelectedElement = (element?.HasInfoPage ?? false) || UseDesigner ? element : null;
+                // Some elements (like quest jumps) act on click without opening or closing an info page
+                bool keepInfoPage = !UseDesigner && element is not null && !element.HasInfoPage && element.KeepsInfoPage;
 
-                if (swiping)
-                    questInfoSwipeOffset = questInfoTarget.Height * (element is null ? -1 : 1);
+                if (!keepInfoPage)
+                {
+                    element = ((element?.HasInfoPage ?? false) || UseDesigner) ? element : null;
+                    swipingBetweenInfoPages = element is not null && SelectedElement is not null;
+                    bool swiping = swipingBetweenInfoPages || (element is null != SelectedElement is null);
+                    SelectedElement = (element?.HasInfoPage ?? false) || UseDesigner ? element : null;
+
+                    if (swiping)
+                        questInfoSwipeOffset = questInfoTarget.Height * (element is null ? -1 : 1);
+                }
             }
 
             if (questElementSwipeOffset != 0f)

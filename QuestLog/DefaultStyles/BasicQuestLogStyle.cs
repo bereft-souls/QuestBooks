@@ -506,7 +506,7 @@ namespace QuestBooks.QuestLog.DefaultStyles
 
             void Select()
             {
-                int sign = SelectedBook.Chapters.IndexOf(chapter ?? SelectedChapter) >= SelectedBook.Chapters.IndexOf(SelectedChapter) ? 1 : -1;
+                int sign = ChapterOrder(chapter ?? SelectedChapter) >= ChapterOrder(SelectedChapter) ? 1 : -1;
                 questElementSwipeOffset = questAreaTarget.Width * sign;
                 SortedElements = null;
 
@@ -524,21 +524,30 @@ namespace QuestBooks.QuestLog.DefaultStyles
             }
         }
 
-        public override void JumpTo(QuestBook book, QuestChapter chapter, Vector2 sourcePosition, Vector2 targetPosition)
+        /// <summary>
+        /// A chapter's place across all books (book first, then chapter), so swipes run the right way even when a jump opens a chapter from another book.
+        /// </summary>
+        private static int ChapterOrder(QuestChapter chapter)
         {
-            Vector2 screenPosition = (sourcePosition - QuestAreaOffset) * Zoom;
-            float zoom = Zoom;
+            var books = QuestManager.QuestBooks;
+            if (chapter is null || books is null)
+                return -1;
 
-            SelectBook(book);
-            SelectChapter(chapter);
+            for (int i = 0; i < books.Count; i++)
+            {
+                int index = books[i].Chapters.IndexOf(chapter);
+                if (index >= 0)
+                    return i * 10000 + index;
+            }
 
-            if (!(chapter?.EnableShifting ?? false))
-                return;
-
-            // Keep the zoom from the previous chapter, as long as it is valid for this one
-            Zoom = float.Clamp(zoom, MinFitZoom, MaxZoom);
-            QuestAreaOffset = targetPosition - screenPosition / Zoom;
+            return -1;
         }
+
+        // Jumps use the base JumpTo; these give it this style's view size and zoom limits.
+        // Near a chapter's view bounds, the quest area's per-frame clamp still stops the view at the edge.
+        public override Vector2 QuestAreaViewSize => defaultCanvasSize;
+
+        public override float ClampZoom(float zoom) => float.Clamp(zoom, MinFitZoom, MaxZoom);
 
         public override void OnEnterWorld() => SortedElements = null;
 

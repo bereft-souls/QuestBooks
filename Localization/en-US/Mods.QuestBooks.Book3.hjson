@@ -219,8 +219,9 @@ Chapter0: {
 
 	CraftEvilPickaxe: {
 		Title: Macabre Miner
-		Contents: Craft a wretched pickaxe using the darkest of scales or the freshest tissue samples.
-		Tooltip: Craft a Nightmare or Deathbringer Pickaxe
+		Contents_Corruption: Craft a wretched pickaxe using the darkest of scales.
+		Contents_Crimson: Craft a wretched pickaxe using the freshest tissue samples.
+		Tooltip: Craft a [evil:Pickaxe]
 	}
 
 	CraftMoltenPickaxe: {
@@ -629,7 +630,7 @@ Chapter2: {
 			'''
 			Craft the Armor Bracing using Armor Polish and Vitamins.
 			Armor Polish can be dropped by Armored Skeletons in the Dungeon.
-			Vitamins can be dropped by Corruptors or Floaty Grosses within the evil biome.
+			Vitamins can be dropped by [evil:HardmodeFlyers] within the [evil:Biome].
 			'''
 		Tooltip: Craft Armor Bracing
 	}
@@ -744,8 +745,8 @@ Chapter3: {
 	
 	PurifyWorld: {
 		Title: And Good Riddance!
-		Contents: Completely purify all Corruption, Crimson, and Hallow from your world, until the Dryad is satisfied!
-		Tooltip: Cleanse all Corruption and Crimson from the world
+		Contents: Completely purify all [evil:Biome] and Hallow from your world, until the Dryad is satisfied!
+		Tooltip: Cleanse all [evil:Biome] from the world
 	}
 
 	ObtainHighDefense: {

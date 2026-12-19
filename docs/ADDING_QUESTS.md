@@ -140,12 +140,28 @@ You can override the above mentioned method like this:
 
 In addition to how your quest presents its page, you can also change the way your quest renders to the quest line UI.
 
-By overriding `PreTextureDraw`, you can change the drawing logic of your quest to the quest canvas. This is useful for things like world-evil dependent quests, where you may want to present one boss if the world is crimson, and another if the world is corruption.<br/>
+By overriding `PreTextureDraw`, you can change the drawing logic of your quest to the quest canvas. For quests that only need to change with the world (its evil, its hardmode ores, or another mod's dynamic key), you don't need this: see [Dynamic keys](#dynamic-keys) below.<br/>
 `PreTextureDraw` returns a bool that indicates whether you want the default draw logic to be performed. Returning false will prevent the default icon draw, and returning true will draw it as normal.
 
 You can also override `PostTextureDraw` to add some more draw logic on top of the base draw logic. `PostTextureDraw` will be called regardless of whether `PreTextureDraw` returned true or false.
 
-Lastly, you can override `DrawNotification` to change how a notification is drawn when your quest is unlocked for the first time. The default behavior draws a simple exclamation mark in the bottom right-hand corner of the quest icon.
+### Dynamic keys
+
+Quests can switch their icon and text with the world, such as the Corruption or Crimson, or the hardmode ores, using dynamic keys. A dynamic key is a named choice between several values; QuestBooks registers `evil` (`Corruption`, `Crimson`) and `hardmodeore1`-`3` (e.g. `Cobalt`, `Palladium`, `Unknown`), and other mods can register their own (see `RegisterDynamicKey` in [Other Uses](OTHER_USES.md)).
+
+**Icons:** write `[key]` in a node's texture path and it is replaced with the active value. `Quests/Book1/Chapter0/CraftEvilBar_[evil]` loads `CraftEvilBar_Corruption` or `CraftEvilBar_Crimson`. Every value needs its own texture; if a variant has no art of its own, write the plain file name instead of using the token. This works for every texture of every element.
+
+**Text:** write `[key:Term]` in quest text (title, contents, tooltips, and jump tooltips) and it is replaced with that key's term for the active value. `Tooltip: Craft using [evil:Bars]` reads "Craft using Demonite Bars" or "Craft using Crimtane Bars". The terms for QuestBooks' keys are in `Mods.QuestBooks.WorldEvil.hjson` and `Mods.QuestBooks.HardmodeOres.hjson`; add new ones there for every value.
+
+**Whole-line variants:** when a whole line differs, override the quest's key and use `[key]` in it:
+```cs
+public override string TitleKey => this.GetLocalizationKey("Title_[evil]");
+```
+Then write `Title_Corruption` and `Title_Crimson` in the localization file. `TitleKey`, `ContentsKey`, `TooltipKey` and `LockedTooltipKey` can all be overridden.
+
+`DefeatEvilBoss` uses all three: the `EvilBoss_[evil]` icon, `Title_[evil]` and `Contents_[evil]` keys, and `[evil:Boss]` in its tooltip. All of this is done by passing the path, key or text through `DynamicKeys.Apply`.
+
+Lastly, you can override `DrawNotification` to change how a notification is drawn on your quest. A notification appears whenever the quest unlocks or completes, and clears when the player clicks it. The default behavior draws a simple exclamation mark in the bottom right-hand corner of the quest icon.
 
 <img width="1296" height="658" alt="image" src="https://github.com/user-attachments/assets/8a428fe6-21e8-46b1-b0a8-679dd4b43dc8" />
 

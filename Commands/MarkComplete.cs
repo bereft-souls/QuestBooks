@@ -1,4 +1,5 @@
 ﻿using QuestBooks.Systems;
+using System.Linq;
 
 namespace QuestBooks.Commands
 {
@@ -15,6 +16,15 @@ namespace QuestBooks.Commands
             }
 
             string questKey = TryFormatQuestKey(args[0]);
+            if (questKey == "_")
+            {
+                foreach (var incompleteQuest in QuestManager.ActiveQuests.Values.Where(q => !q.Completed))
+                    QuestManager.MarkComplete(incompleteQuest);
+
+                caller.Reply(this.GetLocalization("Success").Format(questKey));
+                return;
+            }
+
             if (!QuestManager.TryGetQuest(questKey, out var quest))
             {
                 caller.Reply(this.GetLocalization("NoMatch").Format(questKey));

@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using QuestBooks.Assets;
+using Newtonsoft.Json;
 using QuestBooks.Systems;
 using ReLogic.Content;
 
@@ -54,13 +55,13 @@ namespace QuestBooks.QuestLog.DefaultElements
         public override bool IsHovered(Vector2 mousePosition, Vector2 canvasViewOffset, float zoom, ref string mouseTooltip)
         {
             // mousePosition is already in logical canvas coordinates (zoom factored out)
-            _texture ??= ModContent.Request<Texture2D>(_texturePath);
+            _texture = QuestAssets.RequestQuestTexture(_texturePath);
             return QuestLogDrawer.ActiveStyle.UseDesigner && CenteredRectangle(CanvasPosition, _texture.Size() * Scale).Contains(mousePosition.ToPoint());
         }
 
         public override void DrawToCanvas(SpriteBatch spriteBatch, Vector2 canvasViewOffset, float zoom, bool selected, bool hovered)
         {
-            _texture ??= ModContent.Request<Texture2D>(_texturePath);
+            _texture = QuestAssets.RequestQuestTexture(_texturePath);
             Texture2D texture = _texture.Value;
             Vector2 drawPos = (CanvasPosition - canvasViewOffset) * zoom;
             float scaledScale = Scale * zoom;

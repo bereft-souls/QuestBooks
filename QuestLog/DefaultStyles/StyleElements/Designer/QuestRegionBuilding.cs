@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using QuestBooks.Assets;
+using QuestBooks.QuestLog.DefaultElements;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -382,15 +383,18 @@ namespace QuestBooks.QuestLog.DefaultStyles
                     placingElement = null;
 
                     if (!element.PreviouslyPlaced)
+                    {
+                        // A new connector is hooked to both of its ends on placement, so undo has to unhook it too
+                        Connector[] attached = element is Connector connector ? [connector] : [];
+
                         AddHistory(() =>
                         {
-                            chapter.Elements.Remove(element);
-                            SortedElements = null;
+                            DeleteElement(chapter, element, attached);
                         }, () =>
                         {
-                            chapter.Elements.Add(element);
-                            SortedElements = null;
+                            RestoreElement(chapter, element, attached);
                         });
+                    }
 
                     else
                     {

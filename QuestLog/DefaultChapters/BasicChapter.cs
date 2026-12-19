@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using QuestBooks.Systems;
+using System.Collections.Generic;
 using Terraria.Localization;
 
 namespace QuestBooks.QuestLog.DefaultChapters
 {
     public abstract class BasicChapter : QuestChapter
     {
-        public override string DisplayName => Language.GetOrRegister(NameKey).Value;
+        public override string DisplayName => DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(NameKey)).Value);
 
         /// <summary>
         /// The localization key used to display this line's title.

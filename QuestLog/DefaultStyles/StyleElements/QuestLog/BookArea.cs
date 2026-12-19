@@ -86,7 +86,13 @@ namespace QuestBooks.QuestLog.DefaultStyles
                 }
 
                 bool selected = SelectedBook == questBook;
-                DrawTasks.Add(sb => questBook.Draw(sb, rectangle, TargetScale, selected, hovered));
+                DrawTasks.Add(sb =>
+                {
+                    questBook.Draw(sb, rectangle, TargetScale, selected, hovered);
+
+                    if (!UseDesigner && questBook.HasNotification)
+                        questBook.DrawNotification(sb, rectangle, TargetScale);
+                });
             }
 
             SwitchTargets(null);

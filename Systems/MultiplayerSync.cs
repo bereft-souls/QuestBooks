@@ -36,6 +36,9 @@ namespace QuestBooks.Systems
             // Write each completed quest.
             foreach (var quest in QuestManager.CompletedQuests)
                 modPacket.WriteNullTerminatedString(quest);
+
+            // Whether the world is brand new, for the starting notifications.
+            modPacket.Write(QuestLoader.FreshWorld);
         }
 
         public override void HandlePacket(in BinaryReader packet, int sender)
@@ -53,6 +56,9 @@ namespace QuestBooks.Systems
 
             foreach (string quest in unloaded)
                 QuestManager.UnloadedCompletedWorldQuests.Add(quest);
+
+            // The world's progress has arrived: notifications can start tracking from here.
+            QuestNotifications.OnSyncReceived(packet.ReadBoolean());
         }
     }
 

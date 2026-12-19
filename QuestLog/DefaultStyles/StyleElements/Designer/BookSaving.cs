@@ -9,6 +9,25 @@ namespace QuestBooks.QuestLog.DefaultStyles
 {
     public partial class BasicQuestLogStyle
     {
+        /// <summary>
+        /// Key of the quest log holding a book loaded into the designer.
+        /// </summary>
+        public const string EditorLogKey = "Editor";
+
+        /// <summary>
+        /// Adds or replaces the designer's loaded quest log, with the same cover and title callbacks every other log gets from
+        /// <see cref="QuestBooksMod.AddQuestLog(string, IList{QuestBook}, Mod)"/>. The log cover and log list look these up by key and would throw without them.
+        /// </summary>
+        private static void RegisterEditorLog(List<QuestBook> questLog)
+        {
+            QuestManager.QuestLogs[EditorLogKey] = questLog;
+            QuestManager.QuestLogMods[EditorLogKey] = QuestBooksMod.Instance;
+
+            QuestLogDrawer.CoverDrawCalls.TryAdd(EditorLogKey, DrawDefaultCover);
+            QuestLogDrawer.LogTitleRetrievalCalls.TryAdd(EditorLogKey, RetrieveDefaultLogTitle);
+            QuestLogDrawer.LogTitleDrawCalls.TryAdd(EditorLogKey, DrawDefaultLogTitle);
+        }
+
         private void HandleSaveLoadButtons()
         {
             Rectangle saveBook = LogArea.CookieCutter(new(-1.06f, -0.94f), new(0.05f, 0.05f));
@@ -110,35 +129,43 @@ namespace QuestBooks.QuestLog.DefaultStyles
                     if (result == 0 && buttonId == 1)
                     {
                         var file = nativefiledialog.NFD_OpenDialog("json", null, out string path);
+
                         List<QuestBook> questLog = null;
 
+                        // A cancelled dialog keeps the current log
                         if (file == nativefiledialog.nfdresult_t.NFD_OKAY)
                         {
                             try
                             {
+                                // Returns null itself when the file isn't a valid quest log
                                 questLog = QuestLoader.LoadQuestLog(path);
+                            }
+                            catch { }
+
+                            if (questLog is null)
+                                Main.NewText(Language.GetText("Mods.QuestBooks.ChatMessages.Designer.ParseError").Format(path));
+
+                            else
                                 Main.NewText(Language.GetTextValue("Mods.QuestBooks.ChatMessages.Designer.QuestLogImported"));
-                            }
-                            catch
-                            {
-                                Main.NewText(Language.GetText("Mods.QuestBooks.ChatMessages.Designer.ParseError").Format(file));
-                            }
                         }
 
-                        DrawTasks.Add(_ =>
+                        // Only switch to a log that actually loaded
+                        if (questLog is not null)
                         {
-                            SelectedBook = null;
-                            SelectedChapter = null;
-                            SelectedElement = null;
+                            DrawTasks.Add(_ =>
+                            {
+                                SelectedBook = null;
+                                SelectedChapter = null;
+                                SelectedElement = null;
 
-                            QuestAreaOffset = Vector2.Zero;
-                            questElementSwipeOffset = questAreaTarget.Width;
-                            SortedElements = null;
+                                QuestAreaOffset = Vector2.Zero;
+                                questElementSwipeOffset = questAreaTarget.Width;
+                                SortedElements = null;
 
-                            QuestManager.QuestLogs.Remove("Editor");
-                            QuestManager.QuestLogs.Add("Editor", questLog);
-                            QuestManager.SelectQuestLog("Editor");
-                        });
+                                RegisterEditorLog(questLog);
+                                QuestManager.SelectQuestLog(EditorLogKey);
+                            });
+                        }
                     }
                 }
             }

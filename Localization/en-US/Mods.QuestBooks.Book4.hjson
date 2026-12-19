@@ -125,14 +125,14 @@ Chapter0: {
 	
 	CraftHardmodeAnvil: {
 		Title: Fantasy Metal
-		Contents: Construct a Mythril or Orichalcum Anvil. (PLACEHOLDER: flavour text)
-		Tooltip: Craft a Mythril or Orichalcum Anvil
+		Contents: Construct [hardmodeore2:Article] [hardmodeore2:Anvil]. (PLACEHOLDER: flavour text)
+		Tooltip: Craft [hardmodeore2:Article] [hardmodeore2:Anvil]
 	}
 
 	CraftHardmodeFurnace: {
 		Title: Fantastical Matter
-		Contents: Construct an Adamantite or Titanium Forge using the bare ores, allowing you to smelt them and much more!
-		Tooltip: Craft an Adamantite or Titanium Forge
+		Contents: Construct [hardmodeore3:Article] [hardmodeore3:Forge] using the bare ores, allowing you to smelt them and much more!
+		Tooltip: Craft [hardmodeore3:Article] [hardmodeore3:Forge]
 	}
 
 	BuyAutohammer: {
@@ -333,7 +333,7 @@ Chapter1: {
 			'''
 			Have the Tavernkeep move into one of your towns!
 
-			Once found passed out somewhere in the world after the defeat of an Evil Boss, he'll move into a vacant house.
+			Once found passed out somewhere in the world after the defeat of the [evil:Boss], he'll move into a vacant house.
 			'''
 		Tooltip: House the Tavernkeep
 	}

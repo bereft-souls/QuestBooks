@@ -1,4 +1,5 @@
 ﻿using QuestBooks.Assets;
+using QuestBooks.QuestLog.DefaultElements;
 using SDL2;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,62 @@ namespace QuestBooks.QuestLog.DefaultStyles
         private bool previewElementInfo = false;
 
         private static object MemberHash(MemberInfo memberInfo) => memberInfo is FieldInfo field ? field.FieldHandle : memberInfo;
+
+        /// <summary>
+        /// The connectors removed along with <paramref name="element"/> when it is deleted: its own lines, or itself if it is a line.
+        /// </summary>
+        protected static Connector[] AttachedConnectors(QuestLogElement element) => element switch
+        {
+            Connector connector => [connector],
+            IConnectable connectable => [.. connectable.Connections],
+            _ => []
+        };
+
+        /// <summary>
+        /// Removes an element and its attached connectors from <paramref name="chapter"/>, unhooking the connectors from both of their ends.<br/>
+        /// Works on the given chapter even when another one is open, so it is safe to call from undo/redo.
+        /// </summary>
+        protected void DeleteElement(QuestChapter chapter, QuestLogElement element, Connector[] attached)
+        {
+            chapter.Elements.Remove(element);
+            foreach (Connector connector in attached)
+            {
+                chapter.Elements.Remove(connector);
+                connector.Source?.Connections.Remove(connector);
+                connector.Destination?.Connections.Remove(connector);
+            }
+
+            // Lets custom elements clean up anything else; their connections are already gone
+            element.OnDelete();
+
+            if (SelectedElement == element || attached.Contains(SelectedElement))
+                SelectedElement = null;
+
+            SortedElements = null;
+        }
+
+        /// <summary>
+        /// Undoes <see cref="DeleteElement"/>: puts the element and its connectors back (appended to the end of the chapter) and rehooks the connectors to their ends.
+        /// </summary>
+        protected void RestoreElement(QuestChapter chapter, QuestLogElement element, Connector[] attached)
+        {
+            if (!chapter.Elements.Contains(element))
+                chapter.Elements.Add(element);
+
+            foreach (Connector connector in attached)
+            {
+                if (!chapter.Elements.Contains(connector))
+                    chapter.Elements.Add(connector);
+
+                if (connector.Source is not null && !connector.Source.Connections.Contains(connector))
+                    connector.Source.Connections.Add(connector);
+
+                if (connector.Destination is not null && !connector.Destination.Connections.Contains(connector))
+                    connector.Destination.Connections.Add(connector);
+            }
+
+            SortedElements = null;
+        }
 
         private static readonly object[] defaultMembers = typeof(QuestLogElement)
             .GetProperties().Cast<MemberInfo>().Concat(typeof(QuestLogElement).GetFields().Cast<MemberInfo>())
@@ -103,21 +160,19 @@ namespace QuestBooks.QuestLog.DefaultStyles
                         var chapter = SelectedChapter;
                         var element = SelectedElement;
 
-                        chapter.Elements.Remove(element);
-                        element.OnDelete();
-                        SortedElements = null;
-                        SelectedElement = null;
+                        // Deleting also removes every line attached to the element, so remember them to bring back on undo
+                        Connector[] attached = AttachedConnectors(element);
+
+                        DeleteElement(chapter, element, attached);
                         questInfoSwipeOffset = -questInfoTarget.Height;
                         SoundEngine.PlaySound(SoundID.MenuTick);
 
                         AddHistory(() =>
                         {
-                            chapter.Elements.Add(element);
-                            SortedElements = null;
+                            RestoreElement(chapter, element, attached);
                         }, () =>
                         {
-                            chapter.Elements.Remove(element);
-                            element.OnDelete();
+                            DeleteElement(chapter, element, attached);
                         });
 
                         return;

@@ -18,7 +18,39 @@ namespace QuestBooks
         public static bool DesignerEnabled { get; internal set; } = false;
         public static Mod DesignerMod { get; private set; } = null;
 
-        public override void Load() => Instance = this;
+        public override void Load()
+        {
+            Instance = this;
+            RegisterDefaultDynamicKeys();
+        }
+
+        public override void Unload() => DynamicKeys.Unload();
+
+        private static void RegisterDefaultDynamicKeys()
+        {
+            RegisterDynamicKey("evil", "Mods.QuestBooks.WorldEvil", () => WorldGen.crimson ? 1 : 0, "Corruption", "Crimson");
+
+            RegisterDynamicKey("hardmodeore1", "Mods.QuestBooks.HardmodeOres.Tier1", () => WorldGen.SavedOreTiers.Cobalt switch
+            {
+                TileID.Cobalt => 0,
+                TileID.Palladium => 1,
+                _ => 2
+            }, "Cobalt", "Palladium", "Unknown");
+
+            RegisterDynamicKey("hardmodeore2", "Mods.QuestBooks.HardmodeOres.Tier2", () => WorldGen.SavedOreTiers.Mythril switch
+            {
+                TileID.Mythril => 0,
+                TileID.Orichalcum => 1,
+                _ => 2
+            }, "Mythril", "Orichalcum", "Unknown");
+
+            RegisterDynamicKey("hardmodeore3", "Mods.QuestBooks.HardmodeOres.Tier3", () => WorldGen.SavedOreTiers.Adamantite switch
+            {
+                TileID.Adamantite => 0,
+                TileID.Titanium => 1,
+                _ => 2
+            }, "Adamantite", "Titanium", "Unknown");
+        }
 
         public override void PostSetupContent()
         {
@@ -176,6 +208,32 @@ namespace QuestBooks
             QuestLoader.LogStyleRegistry[mod].Add(questLogStyle);
         }
 
+        /// <summary>
+        /// Registers a dynamic key: a named choice between several values that localization keys, texture paths and localized text can depend on.<br/>
+        /// <br/>
+        /// Example: <c>RegisterDynamicKey("evil", "Mods.QuestBooks.WorldEvil", () => WorldGen.crimson ? 1 : 0, "Corruption", "Crimson")</c>.<br/>
+        /// <br/>
+        /// <c>[name]</c> inside a localization key or texture path is replaced with <c>values[selector()]</c>, e.g. <c>CraftEvilBar_[evil]</c> becomes
+        /// <c>CraftEvilBar_Corruption</c> or <c>CraftEvilBar_Crimson</c>.<br/>
+        /// <br/>
+        /// <c>[name:Term]</c> inside localized text is replaced with the text at <c>{baseLocalizationPath}.{values[selector()]}.Term</c>,
+        /// e.g. <c>[evil:Core]</c> reads <c>Mods.QuestBooks.WorldEvil.Corruption.Core</c> or <c>Mods.QuestBooks.WorldEvil.Crimson.Core</c>.<br/>
+        /// <br/>
+        /// Pass any text through <see cref="DynamicKeys.Apply(string)"/> to replace both kinds of token.
+        /// QuestBooks registers <c>evil</c>, <c>hardmodeore1</c>, <c>hardmodeore2</c> and <c>hardmodeore3</c>. You should call this inside of <see cref="Mod.Load"/>.
+        /// </summary>
+        /// <param name="name">The name used in tokens. Avoid chat tag names such as <c>i</c> or <c>c</c>, which would stop those tags working.</param>
+        /// <param name="baseLocalizationPath">Where <c>[name:Term]</c> looks for terms.</param>
+        /// <param name="selector">Returns the index into <paramref name="values"/> of the active value.</param>
+        /// <param name="values">The values the key can take.</param>
+        public static void RegisterDynamicKey(string name, string baseLocalizationPath, Func<int> selector, params string[] values) =>
+            DynamicKeys.Register(name, baseLocalizationPath, selector, values);
+
+        /// <summary>
+        /// The active value of a registered dynamic key, or <see langword="null"/> if no key has that name.
+        /// </summary>
+        public static string GetDynamicKeyValue(string name) => DynamicKeys.GetValue(name);
+
         public static Quest GetQuest(string questName) => QuestManager.GetQuest(questName);
         public static TQuest GetQuest<TQuest>() where TQuest : Quest => QuestManager.GetQuest<TQuest>();
 
@@ -210,6 +268,8 @@ namespace QuestBooks
                 "markcomplete" => Void(() => MarkComplete(args[1] as string)),
                 "markincomplete" => Void(() => MarkIncomplete(args[1] as string)),
                 "cast" => (args[1] as DynamicDict).Target,
+                "registerdynamickey" => Void(() => RegisterDynamicKey(args[1] as string, args[2] as string, (Func<int>)args[3], (string[])args[4])),
+                "getdynamickeyvalue" => GetDynamicKeyValue(args[1] as string),
                 _ => new ArgumentOutOfRangeException(nameof(args), "Arguments provided not implemented by QuestBooks mod call!")
             };
         }

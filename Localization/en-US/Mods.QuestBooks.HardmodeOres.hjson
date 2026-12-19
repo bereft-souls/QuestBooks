@@ -1,0 +1,90 @@
+// Terms for the "hardmodeore1", "hardmodeore2" and "hardmodeore3" dynamic keys (registered in QuestBooksMod).
+// Each tier follows the ore the world picked when its first altars were smashed; "Unknown" is used until then.
+// In quest text, [hardmodeore1:Ore] reads Tier1.Cobalt.Ore, Tier1.Palladium.Ore or Tier1.Unknown.Ore below.
+// Article is "a" or "an" to suit the name, e.g. "[hardmodeore3:Article] [hardmodeore3:Forge]".
+// In localization keys and texture paths, [hardmodeore1] becomes "Cobalt", "Palladium" or "Unknown".
+// See QuestBooks.Systems.DynamicKeys.
+
+Tier1: {
+	Cobalt: {
+		Article: a
+		Name: Cobalt
+		Ore: Cobalt Ore
+		Bar: Cobalt Bar
+		Bars: Cobalt Bars
+	}
+
+	Palladium: {
+		Article: a
+		Name: Palladium
+		Ore: Palladium Ore
+		Bar: Palladium Bar
+		Bars: Palladium Bars
+	}
+
+	Unknown: {
+		Article: a
+		Name: Cobalt or Palladium
+		Ore: Cobalt or Palladium Ore
+		Bar: Cobalt or Palladium Bar
+		Bars: Cobalt or Palladium Bars
+	}
+}
+
+Tier2: {
+	Mythril: {
+		Article: a
+		Name: Mythril
+		Ore: Mythril Ore
+		Bar: Mythril Bar
+		Bars: Mythril Bars
+		Anvil: Mythril Anvil
+	}
+
+	Orichalcum: {
+		Article: an
+		Name: Orichalcum
+		Ore: Orichalcum Ore
+		Bar: Orichalcum Bar
+		Bars: Orichalcum Bars
+		Anvil: Orichalcum Anvil
+	}
+
+	Unknown: {
+		Article: a
+		Name: Mythril or Orichalcum
+		Ore: Mythril or Orichalcum Ore
+		Bar: Mythril or Orichalcum Bar
+		Bars: Mythril or Orichalcum Bars
+		Anvil: Mythril or Orichalcum Anvil
+	}
+}
+
+Tier3: {
+	Adamantite: {
+		Article: an
+		Name: Adamantite
+		Ore: Adamantite Ore
+		Bar: Adamantite Bar
+		Bars: Adamantite Bars
+		Forge: Adamantite Forge
+	}
+
+	Titanium: {
+		Article: a
+		Name: Titanium
+		Ore: Titanium Ore
+		Bar: Titanium Bar
+		Bars: Titanium Bars
+		Forge: Titanium Forge
+	}
+
+	Unknown: {
+		Article: an
+		Name: Adamantite or Titanium
+		Ore: Adamantite or Titanium Ore
+		Bar: Adamantite or Titanium Bar
+		Bars: Adamantite or Titanium Bars
+		Forge: Adamantite or Titanium Forge
+	}
+}

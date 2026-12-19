@@ -14,6 +14,11 @@
 	  <None Remove=".vs\**" />
 	</ItemGroup>
 
+	<!-- Unused sprites: kept in source, left out of the .tmod and of the build's additional files -->
+	<ItemGroup>
+	  <AdditionalFiles Remove="Assets\Textures\Alts\**" />
+	</ItemGroup>
+
 	<!-- References -->
 
 </Project>

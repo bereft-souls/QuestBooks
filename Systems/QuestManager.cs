@@ -242,6 +242,7 @@ namespace QuestBooks.Systems
 
             quest.Completed = true;
             quest.MarkAsComplete();
+            QuestNotifications.MarkDirty();
         }
 
         internal static void MarkIncomplete(Quest quest)
@@ -283,6 +284,7 @@ namespace QuestBooks.Systems
             }
 
             quest.Completed = false;
+            QuestNotifications.MarkDirty();
         }
     }
 }

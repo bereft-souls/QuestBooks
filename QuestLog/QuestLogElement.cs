@@ -20,6 +20,65 @@ namespace QuestBooks.QuestLog
         public virtual bool HasInfoPage { get => false; }
 
         /// <summary>
+        /// Whether clicking this element (outside the designer) leaves the currently open info page alone.<br/>
+        /// By default, clicking an element without an info page closes the open one. Elements that only act on click, such as quest jumps, can return <see langword="true"/> to keep it open.
+        /// </summary>
+        [JsonIgnore]
+        public virtual bool KeepsInfoPage { get => false; }
+
+        #region Notifications
+
+        // The last state the notification tracker saw. Unset until the element is first checked, so that
+        // newly added or reloaded elements start without a notification.
+        private const int UnsetNotificationState = int.MinValue;
+        [JsonIgnore] private int seenNotificationState = UnsetNotificationState;
+
+        /// <summary>
+        /// This element's progress, as used for notifications. A notification is shown whenever this value rises, and stays until the element is clicked.<br/>
+        /// Return -1 (the default) for elements that never show notifications. Otherwise, return a value that only rises as the player progresses,
+        /// such as 0 while locked or hidden, 1 once unlocked, and 2 once completed. Values above 0 should only be returned while the element can be clicked.
+        /// </summary>
+        [JsonIgnore]
+        [HideInDesigner]
+        public virtual int NotificationState { get => -1; }
+
+        /// <summary>
+        /// Whether this element currently shows a notification. Set by <see cref="Systems.QuestNotifications"/>, and cleared when the element is clicked.<br/>
+        /// Rolls up into <see cref="QuestChapter.HasNotification"/>.
+        /// </summary>
+        [JsonIgnore]
+        [HideInDesigner]
+        public bool HasNotification { get; set; } = false;
+
+        /// <summary>
+        /// Forgets any notification, and takes the element's current state as already seen.
+        /// </summary>
+        public void ResetNotification()
+        {
+            seenNotificationState = NotificationState;
+            HasNotification = false;
+        }
+
+        /// <summary>
+        /// Compares the element's state with the last one seen, and shows a notification if it rose.<br/>
+        /// <paramref name="seen"/> takes the change as seen without a notification, such as when the element's info page is already open.
+        /// </summary>
+        public void RefreshNotification(bool seen = false)
+        {
+            int state = NotificationState;
+
+            if (state <= 0)
+                HasNotification = false;
+
+            else if (state > seenNotificationState && seenNotificationState != UnsetNotificationState && !seen)
+                HasNotification = true;
+
+            seenNotificationState = state;
+        }
+
+        #endregion
+
+        /// <summary>
         /// Determines the layer this element should draw to.<br/>
         /// <c>0f</c> is closer to the background, <c>1f</c> the foreground.
         /// </summary>

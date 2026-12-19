@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using QuestBooks.Systems;
+using System.Collections.Generic;
 using Terraria.Localization;
 
 namespace QuestBooks.QuestLog.DefaultQuestBooks
@@ -9,7 +10,7 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
     /// </summary>
     public abstract class BasicQuestBook : QuestBook
     {
-        public override string DisplayName { get => Language.GetOrRegister(NameKey).Value; }
+        public override string DisplayName { get => DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(NameKey)).Value); }
 
         public string NameKey;
 

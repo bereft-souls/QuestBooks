@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using QuestBooks.Assets;
 using QuestBooks.QuestLog.DefaultChapters;
 using QuestBooks.Quests;
 using System.Collections.Generic;
@@ -97,6 +98,24 @@ namespace QuestBooks.QuestLog
         {
             foreach (QuestLogElement questElement in Elements)
                 questElement.Update();
+        }
+
+        /// <summary>
+        /// Whether this chapter shows a "notification" indicator: true while any of its elements has one.<br/>
+        /// Chapters that are hidden or locked in the log never show one, so their notifications wait until the chapter can be opened.
+        /// </summary>
+        [JsonIgnore]
+        public virtual bool HasNotification => VisibleInLog() && IsUnlocked() && Elements.Any(e => e.HasNotification);
+
+        /// <summary>
+        /// Draws the "notification" indicator onto this chapter's entry in the library, inside the right end of <paramref name="designatedArea"/>.<br/>
+        /// Override this to change how the notification displays.
+        /// </summary>
+        public virtual void DrawNotification(SpriteBatch spriteBatch, Rectangle designatedArea, float scale)
+        {
+            Texture2D texture = QuestAssets.NotificationMark;
+            Vector2 position = designatedArea.Center() + new Vector2(74f * scale, 0f);
+            spriteBatch.Draw(texture, position, null, Color.White, 0f, texture.Size() * 0.5f, scale, SpriteEffects.None, 0f);
         }
 
         /// <summary>

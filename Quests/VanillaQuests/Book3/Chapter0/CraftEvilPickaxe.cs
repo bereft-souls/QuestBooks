@@ -16,6 +16,8 @@ public class CraftEvilPickaxe : VanillaQuest
 
     public override QuestType QuestType => QuestType.Player;
 
+    public override string ContentsKey => this.GetLocalizationKey("Contents_[evil]");
+
     public override bool CheckCompletion() => false;
 
     public class CraftEvilPickaxeCheck() : CraftItemHook<CraftEvilPickaxe>(EvilPickaxes);

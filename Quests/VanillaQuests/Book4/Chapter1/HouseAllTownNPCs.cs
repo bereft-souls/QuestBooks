@@ -26,7 +26,6 @@ public class HouseAllTownNPCs : VanillaQuest
         NPCID.Truffle,
         NPCID.Pirate,
         NPCID.Steampunker,
-        NPCID.Cyborg,
-        NPCID.Princess
+        NPCID.Cyborg
     );
 }

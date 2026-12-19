@@ -75,6 +75,9 @@ namespace QuestBooks.Controls
             QuestLogDrawer.ActiveStyle.SelectedElement = null;
 
             QuestLogDrawer.ActiveStyle.OnEnterWorld();
+
+            // Joining a world clears all notifications, once the world's quest progress has loaded
+            QuestNotifications.OnEnterWorld();
         }
     }
 }

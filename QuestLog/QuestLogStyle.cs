@@ -1,6 +1,7 @@
 ﻿using QuestBooks.Assets;
 using QuestBooks.Systems;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
 
@@ -58,8 +59,20 @@ namespace QuestBooks.QuestLog
             outlineDrawAction(spriteBatch, QuestAssets.QuestBookOutline, center, scale, hovered);
             iconDrawAction(spriteBatch, QuestAssets.QuestBookIcon, center, scale, hovered);
 
+            if (QuestManager.QuestBooks?.Any(b => b.HasNotification) ?? false)
+                DrawQuestLogIconNotification(spriteBatch, center + QuestAssets.QuestBookIcon.Asset.Size() * 0.45f * scale, scale);
+
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Deferred, blend, sampler, depth, raster, effect, matrix);
+        }
+
+        /// <summary>
+        /// Draws the "notification" indicator on the "open quest log" button, centered on <paramref name="bottomRight"/>. Shown while any quest book has a notification.
+        /// </summary>
+        public virtual void DrawQuestLogIconNotification(SpriteBatch spriteBatch, Vector2 bottomRight, float scale)
+        {
+            Texture2D texture = QuestAssets.NotificationMark;
+            spriteBatch.Draw(texture, bottomRight, null, Color.White, 0f, texture.Size() * 0.5f, scale, SpriteEffects.None, 0f);
         }
 
         private static void DefaultDrawOutline(SpriteBatch spriteBatch, Texture2D texture, Vector2 center, float scale, bool hovered)
@@ -77,23 +90,35 @@ namespace QuestBooks.QuestLog
         public abstract void SelectBook(QuestBook book);
         public abstract void SelectChapter(QuestChapter chapter);
 
-        /// <summary>
-        /// Switches to the given book and chapter, keeping the current zoom where possible, and lines up the view so that <paramref name="targetPosition"/> in the new chapter lands where <paramref name="sourcePosition"/> was on screen.<br/>
-        /// Both positions are canvas coordinates; <paramref name="sourcePosition"/> belongs to the chapter open before the jump.
-        /// </summary>
-        public virtual void JumpTo(QuestBook book, QuestChapter chapter, Vector2 sourcePosition, Vector2 targetPosition)
-        {
-            Vector2 screenPosition = (sourcePosition - QuestAreaOffset) * Zoom;
-            float zoom = Zoom;
 
-            SelectBook(book);
+        /// <summary>
+        /// The size of the quest area in canvas units at a zoom of 1. At any other zoom, the view covers <c>QuestAreaViewSize / Zoom</c> of the canvas.<br/>
+        /// Used to center the view on a jump's target. Leave at zero if unknown, which lines the target up with the view's top-left corner instead.
+        /// </summary>
+        public virtual Vector2 QuestAreaViewSize => Vector2.Zero;
+
+        /// <summary>
+        /// Limits a zoom level to what the currently selected chapter allows.
+        /// </summary>
+        public virtual float ClampZoom(float zoom) => zoom;
+
+        /// <summary>
+        /// Opens the given chapter in the quest area, zooms in +0.3 from the chapter's default zoom, and centers the view on <paramref name="centerPosition"/> (a canvas position in the new chapter).<br/>
+        /// The selected book (the library view) is left as it is, even when the chapter belongs to a different book.
+        /// </summary>
+        public virtual void JumpTo(QuestChapter chapter, Vector2 centerPosition)
+        {
             SelectChapter(chapter);
 
             if (!(chapter?.EnableShifting ?? false))
                 return;
 
-            Zoom = zoom;
-            QuestAreaOffset = targetPosition - screenPosition / Zoom;
+            // Settle the zoom first: how much canvas the view covers depends on it
+            Zoom = ClampZoom(chapter.DefaultZoom + 0.3f);
+
+            // QuestAreaOffset is the canvas position at the view's top-left corner, not its center,
+            // and the view spans QuestAreaViewSize / Zoom canvas units, so the corner sits half of that before the target
+            QuestAreaOffset = centerPosition - QuestAreaViewSize / Zoom * 0.5f;
         }
 
         public virtual void SavePlayerData(TagCompound tag) { }

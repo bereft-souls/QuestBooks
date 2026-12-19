@@ -117,7 +117,13 @@ namespace QuestBooks.QuestLog.DefaultStyles
                 }
 
                 bool selected = SelectedChapter == questLine;
-                DrawTasks.Add(sb => questLine.Draw(sb, rectangle, TargetScale, selected, hovered));
+                DrawTasks.Add(sb =>
+                {
+                    questLine.Draw(sb, rectangle, TargetScale, selected, hovered);
+
+                    if (!UseDesigner && questLine.HasNotification)
+                        questLine.DrawNotification(sb, rectangle, TargetScale);
+                });
                 //AddRectangle(rectangle, Color.Red * 0.5f);
             }
 

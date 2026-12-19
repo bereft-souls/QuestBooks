@@ -20,26 +20,22 @@ DefeatEyeOfCthulhu: {
 	Tooltip: Defeat the Eye of Cthulhu
 }
 
-DefeatEaterOfWorlds: {
-	Title: Worm Fodder
-	Contents:
+DefeatEvilBoss: {
+	Title_Corruption: Worm Fodder
+	Title_Crimson: Mastermind
+	Contents_Corruption:
 		'''
 		Defeat the Eater of Worlds, a massive worm who dwells in the Corruption.
 
 		The Eater of Worlds will appear after the shattering of 3 Shadow Orbs [i:ShadowOrb], or lured in using rotten Worm Food [i:WormFood].
 		'''
-	Tooltip: Defeat the Eater of Worlds
-}
-
-DefeatBrainOfCthulhu: {
-	Title: Mastermind
-	Contents:
+	Contents_Crimson:
 		'''
 		Defeat the Brain of Cthulhu, an enormous demon brain which haunts the creeping Crimson.
 
 		The Brain of Cthulhu will manifest after the destruction of 3 Crimson Hearts [i:CrimsonHeart], or summoned using a Bloody Spine [i:BloodySpine].
 		'''
-	Tooltip: Defeat the Brain of Cthulhu
+	Tooltip: Defeat the [evil:Boss]
 }
 
 DefeatQueenBee: {

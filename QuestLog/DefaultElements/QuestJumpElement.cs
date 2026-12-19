@@ -20,6 +20,13 @@ namespace QuestBooks.QuestLog.DefaultElements
         [ElementTooltip("UnlockPrerequisites")]
         public virtual int UnlockFeeds { get; set; } = 0;
 
+        /// <summary>
+        /// The number of active incoming feeds this jump needs to send an active signal through its outgoing connections, as with connector points.<br/>
+        /// Separate from <see cref="UnlockFeeds"/>: the jump's unlock shows the state of the jump pair, while its output carries on the logic from the other side.
+        /// </summary>
+        [ElementTooltip("QuestJumpFeeds")]
+        public virtual int RequiredFeeds { get; set; } = 1;
+
         private const string DefaultTexture = "QuestBooks/Assets/Textures/Quests/Diamond";
         private const string DefaultOutline = "QuestBooks/Assets/Textures/Quests/DiamondOutline";
         private static readonly Asset<Texture2D> DefaultAsset = Main.dedServ ? null : ModContent.Request<Texture2D>(DefaultTexture);
@@ -32,19 +39,21 @@ namespace QuestBooks.QuestLog.DefaultElements
         [JsonIgnore] protected Asset<Texture2D> _lockedTexture = null;
         [JsonIgnore] protected Asset<Texture2D> _unlockedTexture = null;
 
-        [JsonProperty]
+        // Replace: the defaults below point into the live quest log. Without it, loading a log while another is open makes Newtonsoft
+        // fill the live first book/chapter in place of a new one, which overwrites it and fails once a second jump reuses the same instance.
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [UseConverter(typeof(QuestBookChecker))]
         [ElementTooltip("JumpBook")]
         public virtual QuestBook JumpBook { get; set; } = QuestManager.QuestBooks?.FirstOrDefault(defaultValue: null) ?? null;
 
-        [JsonProperty]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [UseConverter(typeof(QuestChapterChecker))]
         [ElementTooltip("JumpChapter")]
         public virtual QuestChapter JumpChapter { get; set; } = QuestManager.QuestBooks?.FirstOrDefault(defaultValue: null)?.Chapters.FirstOrDefault(defaultValue: null) ?? null;
 
         /// <summary>
-        /// The canvas position in the target chapter that this jump leads to, usually the position of the matching jump element there.<br/>
-        /// After jumping, this position sits where this element was on screen, so the cursor ends up over the same spot of the matching element.
+        /// The canvas position in the target chapter that this jump leads to, usually the quest connected to the matching jump element there.<br/>
+        /// After jumping, the view is centered on this position, zoomed in one scroll step from the chapter's default zoom.
         /// </summary>
         [JsonProperty]
         [UseConverter(typeof(Vector2Converter))]
@@ -86,11 +95,11 @@ namespace QuestBooks.QuestLog.DefaultElements
 
         [JsonIgnore]
         [HideInDesigner]
-        public string Tooltip { get => string.IsNullOrWhiteSpace(TooltipLocalization) ? null : Language.GetOrRegister(TooltipLocalization).Value; }
+        public string Tooltip { get => string.IsNullOrWhiteSpace(TooltipLocalization) ? null : DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(TooltipLocalization)).Value); }
 
         [JsonIgnore]
         [HideInDesigner]
-        public string LockedTooltip { get => string.IsNullOrWhiteSpace(LockedTooltipLocalization) ? null : Language.GetOrRegister(LockedTooltipLocalization).Value; }
+        public string LockedTooltip { get => string.IsNullOrWhiteSpace(LockedTooltipLocalization) ? null : DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(LockedTooltipLocalization)).Value); }
 
         public Vector2 CanvasPosition { get; set; }
 
@@ -98,31 +107,36 @@ namespace QuestBooks.QuestLog.DefaultElements
 
         public List<Connector> Connections { get; set; } = [];
 
-        /// <summary>
-        /// Where the cursor last hovered this element, in canvas coordinates. Used to keep the cursor over the same spot of the matching element after jumping.
-        /// </summary>
-        private Vector2 hoverPosition;
+        // Jumping only moves the quest area; the open info page stays where it is
+        public override bool KeepsInfoPage => true;
 
         public override bool VisibleOnCanvas() => IncomingFeeds >= DisplayFeeds || QuestLogDrawer.ActiveStyle.UseDesigner;
         public bool Unlocked() => IncomingFeeds >= UnlockFeeds;
 
+        // Locked or hidden (0), unlocked and visible (1)
+        public override int NotificationState
+        {
+            get
+            {
+                int feeds = IncomingFeeds;
+                return feeds >= DisplayFeeds && feeds >= UnlockFeeds ? 1 : 0;
+            }
+        }
+
         public bool CompleteConnection(IConnectable source) => VisibleOnCanvas();
         public bool ConnectionVisible(IConnectable destination) => VisibleOnCanvas();
-        public bool ConnectionActive(IConnectable destination) => true;
+        public bool ConnectionActive(IConnectable destination) => IncomingFeeds >= RequiredFeeds;
 
         public override bool IsHovered(Vector2 mousePosition, Vector2 canvasViewOffset, float zoom, ref string mouseTooltip)
         {
             // mousePosition is already in logical canvas coordinates (zoom factored out)
-            _unlockedTexture ??= ModContent.Request<Texture2D>(_unlockedTexturePath);
+            _unlockedTexture = QuestAssets.RequestQuestTexture(_unlockedTexturePath);
             bool hovered = CenteredRectangle(CanvasPosition, _unlockedTexture.Size()).Contains(mousePosition.ToPoint());
             bool unlocked = Unlocked() || QuestLogDrawer.ActiveStyle.UseDesigner;
 
             string tooltip = unlocked ? Tooltip : LockedTooltip;
             if (hovered && tooltip is not null)
                 mouseTooltip = tooltip;
-
-            if (hovered)
-                hoverPosition = mousePosition;
 
             return hovered && unlocked;
         }
@@ -132,9 +146,7 @@ namespace QuestBooks.QuestLog.DefaultElements
             if (JumpBook is null || JumpChapter is null)
                 return;
 
-            // Line up the cursor rather than this element's center, so that the cursor lands on the same spot of the matching element
-            Vector2 cursorOffset = hoverPosition - CanvasPosition;
-            QuestLogDrawer.ActiveStyle.JumpTo(JumpBook, JumpChapter, CanvasPosition + cursorOffset, JumpPosition + cursorOffset);
+            QuestLogDrawer.ActiveStyle.JumpTo(JumpChapter, JumpPosition);
         }
 
         public override void DrawToCanvas(SpriteBatch spriteBatch, Vector2 canvasViewOffset, float zoom, bool selected, bool hovered)
@@ -159,11 +171,23 @@ namespace QuestBooks.QuestLog.DefaultElements
 
             else
                 DrawUnlocked(spriteBatch, canvasViewOffset, zoom, hovered, selected);
+
+            if (HasNotification)
+                DrawNotification(spriteBatch, (CanvasPosition - canvasViewOffset + new Vector2(20f)) * zoom, zoom);
+        }
+
+        /// <summary>
+        /// Draws the "notification" indicator, centered on <paramref name="bottomRight"/> (the bottom right of the jump, in screen space).
+        /// </summary>
+        protected virtual void DrawNotification(SpriteBatch spriteBatch, Vector2 bottomRight, float zoom)
+        {
+            Texture2D texture = QuestAssets.NotificationMark;
+            spriteBatch.Draw(texture, bottomRight, null, Color.White, 0f, texture.Size() * 0.5f, zoom, SpriteEffects.None, 0f);
         }
 
         protected virtual void DrawOutline(SpriteBatch spriteBatch, Vector2 canvasOffset, float zoom, Color color)
         {
-            _outlineTexture ??= ModContent.Request<Texture2D>(_outlineTexturePath);
+            _outlineTexture = QuestAssets.RequestQuestTexture(_outlineTexturePath);
             DrawTexture(spriteBatch, _outlineTexture.Value, canvasOffset, zoom, color);
         }
 
@@ -171,12 +195,12 @@ namespace QuestBooks.QuestLog.DefaultElements
         {
             if (!string.IsNullOrWhiteSpace(_lockedTexturePath))
             {
-                _lockedTexture ??= ModContent.Request<Texture2D>(_lockedTexturePath);
+                _lockedTexture = QuestAssets.RequestQuestTexture(_lockedTexturePath);
                 DrawTexture(spriteBatch, _lockedTexture.Value, canvasOffset, zoom, Color.White);
                 return;
             }
 
-            _unlockedTexture ??= ModContent.Request<Texture2D>(_unlockedTexturePath);
+            _unlockedTexture = QuestAssets.RequestQuestTexture(_unlockedTexturePath);
             DrawOutline(spriteBatch, canvasOffset, zoom, Color.Black);
             DrawTexture(spriteBatch, _unlockedTexture.Value, canvasOffset, zoom, Color.Black);
         }
@@ -184,12 +208,12 @@ namespace QuestBooks.QuestLog.DefaultElements
         protected virtual void DrawUnlocked(SpriteBatch spriteBatch, Vector2 canvasOffset, float zoom, bool hovered, bool selected)
         {
             if (hovered)
-                DrawOutline(spriteBatch, canvasOffset, zoom, Color.LightGray);
+                DrawOutline(spriteBatch, canvasOffset, zoom, Color.White);
 
             else
                 DrawOutline(spriteBatch, canvasOffset, zoom, new(108, 118, 199, 255));
 
-            _unlockedTexture ??= ModContent.Request<Texture2D>(_unlockedTexturePath);
+            _unlockedTexture = QuestAssets.RequestQuestTexture(_unlockedTexturePath);
             DrawTexture(spriteBatch, _unlockedTexture.Value, canvasOffset, zoom, Color.White);
         }
 

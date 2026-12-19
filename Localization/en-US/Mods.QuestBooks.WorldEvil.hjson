@@ -1,0 +1,36 @@
+// Terms for the "evil" dynamic key (registered in QuestBooksMod). In quest text, [evil:Term] reads
+// Corruption.Term or Crimson.Term below, matching the world: "Craft using [evil:Bars]" reads "Demonite Bars" or "Crimtane Bars".
+// In localization keys and texture paths, [evil] becomes "Corruption" or "Crimson", e.g. Title_[evil] or CraftEvilBar_[evil].
+// See QuestBooks.Systems.DynamicKeys.
+
+Corruption: {
+	Biome: Corruption
+	Adjective: Corrupt
+	Boss: Eater of Worlds
+	Core: Shadow Orb
+	Altar: Demon Altar
+	Altars: Demon Altars
+	Ore: Demonite Ore
+	Bars: Demonite Bars
+	Material: Shadow Scales
+	Armor: Shadow
+	Pickaxe: Nightmare Pickaxe
+	Essence: Cursed Flames
+	HardmodeFlyers: Corruptors
+}
+
+Crimson: {
+	Biome: Crimson
+	Adjective: Crimson
+	Boss: Brain of Cthulhu
+	Core: Crimson Heart
+	Altar: Crimson Altar
+	Altars: Crimson Altars
+	Ore: Crimtane Ore
+	Bars: Crimtane Bars
+	Material: Tissue Samples
+	Armor: Crimson
+	Pickaxe: Deathbringer Pickaxe
+	Essence: Ichor
+	HardmodeFlyers: Floaty Grosses
+}

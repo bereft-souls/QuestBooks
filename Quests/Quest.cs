@@ -28,21 +28,38 @@ namespace QuestBooks.Quests
 
         /// <summary>
         /// Allows you to modify the collection of objects passed to all of this quest's localization retrievals.<br/>
-        /// The default contains only 1 entry, which is a color string (green if the quest is completed, yellow if not).
+        /// The default contains only 1 entry, which is a color string (green if the quest is completed, yellow if not).<br/>
+        /// Quest text can also use dynamic key terms such as <c>[evil:Boss]</c>; see <see cref="DynamicKeys"/>.
         /// </summary>
         public virtual object[] LocalizationArgs { get => [(Completed ? new Color(20, 210, 70) : new Color(255, 240, 0)).Hex3()]; }
+
+        /// <summary>
+        /// The localization keys this quest reads its text from. They may contain dynamic key tokens, e.g. <c>this.GetLocalizationKey("Title_[evil]")</c>
+        /// reads <c>Title_Corruption</c> or <c>Title_Crimson</c>; see <see cref="DynamicKeys"/>.<br/>
+        /// Defaults are <c>Title</c>, <c>Contents</c>, <c>Tooltip</c> and <c>LockedTooltip</c> under <see cref="LocalizationCategory"/>.
+        /// </summary>
+        public virtual string TitleKey => this.GetLocalizationKey("Title");
+
+        /// <inheritdoc cref="TitleKey"/>
+        public virtual string ContentsKey => this.GetLocalizationKey("Contents");
+
+        /// <inheritdoc cref="TitleKey"/>
+        public virtual string TooltipKey => this.GetLocalizationKey("Tooltip");
+
+        /// <inheritdoc cref="TitleKey"/>
+        public virtual string LockedTooltipKey => this.GetLocalizationKey("LockedTooltip");
 
         /// <summary>
         /// The text that should display in the mouse tooltip whenever this quest is hovered over in the quest log.<br/>
         /// This value is not required.
         /// </summary>
-        public virtual string HoverTooltip => Language.Exists(this.GetLocalizationKey("Tooltip")) ? this.GetLocalization("Tooltip").Format(LocalizationArgs) : null;
+        public virtual string HoverTooltip => Language.Exists(DynamicKeys.Apply(TooltipKey)) ? DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(TooltipKey)).Format(LocalizationArgs)) : null;
 
         /// <summary>
         /// The text that should display in the mouse tooltip whenever this quest is both locked and being hovered over in the quest log.<br/>
         /// This value is not required.
         /// </summary>
-        public virtual string LockedTooltip => Language.Exists(this.GetLocalizationKey("LockedTooltip")) ? this.GetLocalization("LockedTooltip").Format(LocalizationArgs) : Language.GetTextValue("Mods.QuestBooks.Tooltips.Library.LockedTooltip");
+        public virtual string LockedTooltip => Language.Exists(DynamicKeys.Apply(LockedTooltipKey)) ? DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(LockedTooltipKey)).Format(LocalizationArgs)) : Language.GetTextValue("Mods.QuestBooks.Tooltips.Library.LockedTooltip");
 
         /// <summary>
         /// Override this method to implement your own custom drawing for info pages in the quest log.<br/>
@@ -72,8 +89,8 @@ namespace QuestBooks.Quests
         /// 
         public virtual void MakeSimpleInfoPage(out string title, out string contents, out Texture2D texture)
         {
-            title = this.GetLocalization("Title").Format(LocalizationArgs);
-            contents = this.GetLocalization("Contents").Format(LocalizationArgs);
+            title = DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(TitleKey)).Format(LocalizationArgs));
+            contents = DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(ContentsKey)).Format(LocalizationArgs));
             texture = ModContent.RequestIfExists<Texture2D>($"{TextureCategory}/{Name}", out var asset, ReLogic.Content.AssetRequestMode.ImmediateLoad) ? asset.Value : null;
         }
 
