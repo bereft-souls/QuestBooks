@@ -92,7 +92,7 @@ if (customQuestShouldReset)
 
 ---
 ## RegisterDynamicKey
-`DynamicKey QuestBooksMod.RegisterDynamicKey(string name, string baseLocalizationPath, Func<int> selector, params string[] values)` registers a dynamic key: a named choice between several values, picked at runtime by `selector`. Localization keys, texture paths and localized text can then change with it. Call it in `Mod.Load`.
+`void QuestBooksMod.RegisterDynamicKey(string name, string baseLocalizationPath, Func<int> selector, params string[] values)` registers a dynamic key: a named choice between several values, picked at runtime by `selector`. Localization keys, texture paths and localized text can then change with it. Call it in `Mod.Load`.
 
 - `name` - the name used in tokens, e.g. `evil` for `[evil]` and `[evil:Term]`. Avoid chat tag names such as `i` or `c`, which would stop those tags working.
 - `baseLocalizationPath` - where `[name:Term]` looks for terms.
@@ -141,7 +141,7 @@ Quests.PaintTheTown: {
 # Mod Calls
 
 All of the above mentioned methods are available via the use of mod calls.<br/>
-Dynamic keys use `Call("RegisterDynamicKey", name, baseLocalizationPath, Func<int> selector, values...)` (the values as a `string[]`) and `Call("GetDynamicKeyValue", name)`.<br/>
+Dynamic keys use `Call("RegisterDynamicKey", name, baseLocalizationPath, Func<int> selector, string[] values)` and `Call("GetDynamicKeyValue", name)`.<br/>
 QuestBooks makes use of a uniquely powerful tool to allow access to typed members without the use of strong typing.
 
 Wherever you see `DynamicDict(object)`, the returned object can be cast into an `IDictionary<string, object>` in which all values can also be cast into an `IDictionary<string, object>`. You can use this dictionary structure to automatically get, set, and invoke any field, property, or method on the object. This can be chained for members that return typed objects.
