@@ -89,6 +89,7 @@ namespace QuestBooks.QuestLog.DefaultStyles
                 DrawTasks.Add(sb =>
                 {
                     questBook.Draw(sb, rectangle, TargetScale, selected, hovered);
+                    questBook.DrawProgress(sb, rectangle, TargetScale);
 
                     if (!UseDesigner && questBook.HasNotification)
                         questBook.DrawNotification(sb, rectangle, TargetScale);

@@ -108,14 +108,27 @@ namespace QuestBooks.QuestLog
         public virtual bool HasNotification => VisibleInLog() && IsUnlocked() && Elements.Any(e => e.HasNotification);
 
         /// <summary>
-        /// Draws the "notification" indicator onto this chapter's entry in the library, inside the right end of <paramref name="designatedArea"/>.<br/>
+        /// Draws the "notification" indicator onto this chapter's entry in the library, just right of its progress banner.<br/>
         /// Override this to change how the notification displays.
         /// </summary>
         public virtual void DrawNotification(SpriteBatch spriteBatch, Rectangle designatedArea, float scale)
         {
             Texture2D texture = QuestAssets.NotificationMark;
-            Vector2 position = designatedArea.Center() + new Vector2(74f * scale, 0f);
+            Vector2 position = designatedArea.Center() + (new Vector2(98f, -8f) * scale);
             spriteBatch.Draw(texture, position, null, Color.White, 0f, texture.Size() * 0.5f, scale, SpriteEffects.None, 0f);
+        }
+
+        /// <summary>
+        /// Draws this chapter's progress banner onto its entry in the library, folded over the top edge near its right end. The notification indicator sits just right of it.<br/>
+        /// While <see cref="Progress"/> is below 1, a blue banner shows it rounded down to the nearest percent; once complete, a red banner with a crown is drawn instead.<br/>
+        /// Chapters with no quests, or that are locked, show no banner. Override this to change how progress displays.
+        /// </summary>
+        public virtual void DrawProgress(SpriteBatch spriteBatch, Rectangle designatedArea, float scale)
+        {
+            if (!IsUnlocked())
+                return;
+
+            spriteBatch.DrawProgressBanner(designatedArea.Center() + new Vector2(54f, -26f) * scale, Progress, scale);
         }
 
         /// <summary>

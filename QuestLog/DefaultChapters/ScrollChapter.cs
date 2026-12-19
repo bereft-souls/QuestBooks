@@ -54,10 +54,13 @@ namespace QuestBooks.QuestLog.DefaultChapters
         /// </summary>
         public static void DrawChapterText(SpriteBatch spriteBatch, string text, Color textColor, Color outlineColor, Rectangle area, float scale)
         {
-            Rectangle nameRectangle = area.CreateScaledMargins(left: 0.12f, right: 0.25f);//.CreateScaledMargins(left: 0.1f, right: 0.165f, top: 0.1f, bottom: 0.1f);
+            Rectangle nameRectangle = area.CreateScaledMargins(left: 0.12f).CookieCutter(new(0f, 0.36f), new(1f, 0.85f));
+
+            // Stop a few pixels short of the progress banner's left edge (see QuestChapter.DrawProgress)
+            nameRectangle.Width = (int)(area.Center().X + 48f * scale) - nameRectangle.X;
 
             var font = FontAssets.DeathText.Value;
-            spriteBatch.DrawOutlinedStringInRectangle(nameRectangle.CookieCutter(new(0f, 0.36f), new(1f, 0.85f)), font, textColor, outlineColor, text, alignment: Utilities.TextAlignment.Left, clipBounds: false);
+            spriteBatch.DrawOutlinedStringInRectangle(nameRectangle, font, textColor, outlineColor, text, alignment: Utilities.TextAlignment.Left, clipBounds: false);
         }
     }
 }

@@ -24,6 +24,9 @@ namespace QuestBooks.Assets
         public static LazyTexture QuestBookIcon { get; } = new("QuestLog/QuestBookIcon");
         public static LazyTexture QuestBookOutline { get; } = new("QuestLog/QuestBookOutline");
         public static LazyTexture NotificationMark { get; } = new("QuestLog/Notification");
+        public static LazyTexture ProgressBanner { get; } = new("QuestLog/ProgressBanner");
+        public static LazyTexture CompletedBanner { get; } = new("QuestLog/CompletedBanner");
+        public static LazyTexture CompletedCrown { get; } = new("QuestLog/CompletedCrown");
 
         public static LazyTexture TerrariaLogo { get; } = new("QuestLog/TerrariaLogo");
         public static LazyTexture TerrariaLogoOutline { get; } = new("QuestLog/TerrariaLogoOutline");

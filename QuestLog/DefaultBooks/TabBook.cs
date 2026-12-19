@@ -1,20 +1,33 @@
-﻿using QuestBooks.Assets;
+﻿using Newtonsoft.Json;
+using QuestBooks.Assets;
 using Terraria.GameContent;
 
 namespace QuestBooks.QuestLog.DefaultQuestBooks
 {
     /// <summary>
-    /// Represents a basic <see cref="QuestBook"/> implementation. Always visible, always unlocked.
+    /// Represents a basic <see cref="QuestBook"/> implementation. Always visible, always unlocked.<br/>
+    /// Its tab is red by default; override <see cref="TabColor"/> and <see cref="AccentColor"/> to recolour it.
     /// </summary>
     [BookTooltip("TabBook")]
     public class TabBook : BasicQuestBook
     {
         /// <summary>
+        /// The colour the body of the tab is tinted with.
+        /// </summary>
+        [JsonIgnore]
+        public virtual Color TabColor => new(235, 80, 70);
+
+        /// <summary>
+        /// The colour of the gradient overlay drawn over the tab (at the overlay's usual low opacity). White by default.
+        /// </summary>
+        [JsonIgnore]
+        public virtual Color AccentColor => Color.White;
+
+        /// <summary>
         /// Performs the default drawing behavior of for this <see cref="TabBook"/>. Assigns colors and calls <see cref="DrawBasicBook(SpriteBatch, string, Color, Color, Color, Color, Color, Rectangle, float)"/>.
         /// </summary>
         public override void Draw(SpriteBatch spriteBatch, Rectangle designatedArea, float scale, bool selected, bool hovered)
         {
-            Color color = new(255, 207, 64, 255);// new(240, 100, 100, 255);
             Color outlineColor = new(175, 175, 175, 255);
 
             if (selected)
@@ -24,7 +37,7 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
                 outlineColor = Color.Lerp(outlineColor, Color.White, 0.4f);
 
             Color textOutlineColor = new(40, 40, 40, 255);
-            DrawBasicBook(spriteBatch, DisplayName, color, Color.White with { A = 50 }, Color.White, outlineColor, textOutlineColor, designatedArea, scale);
+            DrawBasicBook(spriteBatch, DisplayName, TabColor, AccentColor with { A = 50 }, Color.White, outlineColor, textOutlineColor, designatedArea, scale);
         }
 
         /// <summary>
@@ -61,7 +74,10 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
         /// </summary>
         public static void DrawBookText(SpriteBatch spriteBatch, string text, Color textColor, Color outlineColor, Rectangle area, float scale)
         {
-            Rectangle nameRectangle = area.CreateScaledMargins(left: 0.1f, right: 0.2f, top: 0.1f, bottom: 0.1f).CookieCutter(new(0f, 0.2f), Vector2.One);
+            Rectangle nameRectangle = area.CreateScaledMargins(left: 0.06f, top: 0.1f, bottom: 0.1f).CookieCutter(new(0f, 0.2f), Vector2.One);
+
+            // Stop a few pixels short of the progress banner's left edge (see QuestBook.DrawProgress)
+            nameRectangle.Width = (int)(area.Center().X + 50f * scale) - nameRectangle.X;
             var font = FontAssets.DeathText.Value;
             spriteBatch.DrawOutlinedStringInRectangle(nameRectangle, font, textColor, outlineColor, text, alignment: Utilities.TextAlignment.Left, clipBounds: false);
         }

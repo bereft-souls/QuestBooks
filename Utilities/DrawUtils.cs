@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using Terraria.GameContent;
 using Terraria.UI.Chat;
 
 namespace QuestBooks.Utilities
@@ -55,6 +56,57 @@ namespace QuestBooks.Utilities
             spriteBatch.Draw(pixel, new Rectangle(rectangle.Left - halfStroke, rectangle.Top - halfStroke, (int)stroke, rectangle.Height + (int)stroke), color);
             spriteBatch.Draw(pixel, new Rectangle(rectangle.Left - halfStroke, rectangle.Bottom - halfStroke, rectangle.Width + (int)stroke, (int)stroke), color);
             spriteBatch.Draw(pixel, new Rectangle(rectangle.Right - halfStroke, rectangle.Top - halfStroke, (int)stroke, rectangle.Height + (int)stroke), color);
+        }
+
+        /// <summary>
+        /// Draws a library progress banner with its top-left corner at <paramref name="topLeft"/>.<br/>
+        /// While <paramref name="progress"/> is below 1, a blue banner shows it rounded down to the nearest percent.
+        /// At 1 (complete), a red banner with a crown is drawn instead. Nothing is drawn when <paramref name="progress"/> is <c>float.NaN</c>.<br/>
+        /// The banner textures are 2x pixel art, like the library scrolls, and are drawn at <paramref name="scale"/>.
+        /// </summary>
+        public static void DrawProgressBanner(this SpriteBatch spriteBatch, Vector2 topLeft, float progress, float scale)
+        {
+            if (float.IsNaN(progress))
+                return;
+
+            bool complete = progress >= 1f;
+
+            spriteBatch.GetDrawParameters(out var blend, out var sampler, out var depth, out var raster, out var effect, out var matrix);
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, blend, SamplerState.PointClamp, depth, raster, effect, matrix);
+
+            Texture2D banner = complete ? QuestAssets.CompletedBanner : QuestAssets.ProgressBanner;
+            spriteBatch.Draw(banner, topLeft, null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+
+            // The centre of the banner's face, below the fold at its top
+            Vector2 faceCenter = topLeft + new Vector2(15f, 19f) * scale;
+
+            if (complete)
+            {
+                Texture2D crown = QuestAssets.CompletedCrown;
+                spriteBatch.Draw(crown, faceCenter, null, Color.White, 0f, crown.Size() * 0.5f, scale, SpriteEffects.None, 0f);
+            }
+
+            else
+            {
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, blend, SamplerState.LinearClamp, depth, raster, effect, matrix);
+
+                // The small offset keeps float error from dropping an exact percent (0.29f * 100 is 28.99...)
+                int percent = Math.Clamp((int)Math.Floor(progress * 100.0 + 0.0001), 0, 99);
+                string text = $"{percent}%";
+
+                // Every value is sized like the widest one, so the number keeps one size as it climbs
+                var font = FontAssets.DeathText.Value;
+                Vector2 widest = font.MeasureString("99%");
+                Vector2 textArea = new Vector2(26f, 20f) * scale;
+                float textScale = Math.Min(textArea.X / widest.X, textArea.Y / widest.Y) * 1.2f;
+
+                spriteBatch.DrawOutlinedString(font, text, faceCenter + new Vector2(0f, 2f) * scale, font.MeasureString(text) * 0.5f, textScale, 1.5f * scale, new Color(40, 48, 96), Color.White);
+            }
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, blend, sampler, depth, raster, effect, matrix);
         }
 
         public static void DrawParagraphText(this SpriteBatch spriteBatch, DynamicSpriteFont font, Vector2 position, string text, float scale, int maxWidth, float verticalSpacing, float stroke = 1.6f) =>
