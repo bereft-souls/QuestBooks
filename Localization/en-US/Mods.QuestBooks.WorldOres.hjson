@@ -1,0 +1,183 @@
+// Terms for the "copper", "iron", "silver" and "gold" dynamic keys (registered in QuestBooksMod), named after each tier's default metal.
+// Each tier follows the ore the world picked when it was generated; "Unknown" is a fallback for worlds that never saved one.
+// In quest text, [iron:Bar] reads Iron.Iron.Bar, Iron.Lead.Bar or Iron.Unknown.Bar below: "Iron Bar", "Lead Bar" or "Iron or Lead Bar".
+// The ...Icon terms are item glyphs; the Unknown entries show both possible items.
+// Article is "a" or "an" to suit the name, e.g. "Craft [iron:Article] [iron:Anvil]".
+// In localization keys and texture paths, [iron] becomes "Iron", "Lead" or "Unknown".
+// See QuestBooks.Systems.DynamicKeys.
+
+Copper: {
+	Copper: {
+		Article: a
+		Name: Copper
+		Ore: Copper Ore
+		Bar: Copper Bar
+		Bars: Copper Bars
+		OreIcon: "[i:CopperOre]"
+		BarIcon: "[i:CopperBar]"
+		Pickaxe: Copper Pickaxe
+		PickaxeIcon: "[i:CopperPickaxe]"
+		Watch: Copper Watch
+		WatchIcon: "[i:CopperWatch]"
+	}
+
+	Tin: {
+		Article: a
+		Name: Tin
+		Ore: Tin Ore
+		Bar: Tin Bar
+		Bars: Tin Bars
+		OreIcon: "[i:TinOre]"
+		BarIcon: "[i:TinBar]"
+		Pickaxe: Tin Pickaxe
+		PickaxeIcon: "[i:TinPickaxe]"
+		Watch: Tin Watch
+		WatchIcon: "[i:TinWatch]"
+	}
+
+	Unknown: {
+		Article: a
+		Name: Copper or Tin
+		Ore: Copper or Tin Ore
+		Bar: Copper or Tin Bar
+		Bars: Copper or Tin Bars
+		OreIcon: "[i:CopperOre][i:TinOre]"
+		BarIcon: "[i:CopperBar][i:TinBar]"
+		Pickaxe: Copper or Tin Pickaxe
+		PickaxeIcon: "[i:CopperPickaxe][i:TinPickaxe]"
+		Watch: Copper or Tin Watch
+		WatchIcon: "[i:CopperWatch][i:TinWatch]"
+	}
+}
+
+Iron: {
+	Iron: {
+		Article: an
+		Name: Iron
+		Ore: Iron Ore
+		Bar: Iron Bar
+		Bars: Iron Bars
+		OreIcon: "[i:IronOre]"
+		BarIcon: "[i:IronBar]"
+		Pickaxe: Iron Pickaxe
+		PickaxeIcon: "[i:IronPickaxe]"
+		Anvil: Iron Anvil
+		AnvilIcon: "[i:IronAnvil]"
+	}
+
+	Lead: {
+		Article: a
+		Name: Lead
+		Ore: Lead Ore
+		Bar: Lead Bar
+		Bars: Lead Bars
+		OreIcon: "[i:LeadOre]"
+		BarIcon: "[i:LeadBar]"
+		Pickaxe: Lead Pickaxe
+		PickaxeIcon: "[i:LeadPickaxe]"
+		Anvil: Lead Anvil
+		AnvilIcon: "[i:LeadAnvil]"
+	}
+
+	Unknown: {
+		Article: an
+		Name: Iron or Lead
+		Ore: Iron or Lead Ore
+		Bar: Iron or Lead Bar
+		Bars: Iron or Lead Bars
+		OreIcon: "[i:IronOre][i:LeadOre]"
+		BarIcon: "[i:IronBar][i:LeadBar]"
+		Pickaxe: Iron or Lead Pickaxe
+		PickaxeIcon: "[i:IronPickaxe][i:LeadPickaxe]"
+		Anvil: Iron or Lead Anvil
+		AnvilIcon: "[i:IronAnvil][i:LeadAnvil]"
+	}
+}
+
+Silver: {
+	Silver: {
+		Article: a
+		Name: Silver
+		Ore: Silver Ore
+		Bar: Silver Bar
+		Bars: Silver Bars
+		OreIcon: "[i:SilverOre]"
+		BarIcon: "[i:SilverBar]"
+		Pickaxe: Silver Pickaxe
+		PickaxeIcon: "[i:SilverPickaxe]"
+		Watch: Silver Watch
+		WatchIcon: "[i:SilverWatch]"
+	}
+
+	Tungsten: {
+		Article: a
+		Name: Tungsten
+		Ore: Tungsten Ore
+		Bar: Tungsten Bar
+		Bars: Tungsten Bars
+		OreIcon: "[i:TungstenOre]"
+		BarIcon: "[i:TungstenBar]"
+		Pickaxe: Tungsten Pickaxe
+		PickaxeIcon: "[i:TungstenPickaxe]"
+		Watch: Tungsten Watch
+		WatchIcon: "[i:TungstenWatch]"
+	}
+
+	Unknown: {
+		Article: a
+		Name: Silver or Tungsten
+		Ore: Silver or Tungsten Ore
+		Bar: Silver or Tungsten Bar
+		Bars: Silver or Tungsten Bars
+		OreIcon: "[i:SilverOre][i:TungstenOre]"
+		BarIcon: "[i:SilverBar][i:TungstenBar]"
+		Pickaxe: Silver or Tungsten Pickaxe
+		PickaxeIcon: "[i:SilverPickaxe][i:TungstenPickaxe]"
+		Watch: Silver or Tungsten Watch
+		WatchIcon: "[i:SilverWatch][i:TungstenWatch]"
+	}
+}
+
+Gold: {
+	Gold: {
+		Article: a
+		Name: Gold
+		Ore: Gold Ore
+		Bar: Gold Bar
+		Bars: Gold Bars
+		OreIcon: "[i:GoldOre]"
+		BarIcon: "[i:GoldBar]"
+		Pickaxe: Gold Pickaxe
+		PickaxeIcon: "[i:GoldPickaxe]"
+		Watch: Gold Watch
+		WatchIcon: "[i:GoldWatch]"
+	}
+
+	Platinum: {
+		Article: a
+		Name: Platinum
+		Ore: Platinum Ore
+		Bar: Platinum Bar
+		Bars: Platinum Bars
+		OreIcon: "[i:PlatinumOre]"
+		BarIcon: "[i:PlatinumBar]"
+		Pickaxe: Platinum Pickaxe
+		PickaxeIcon: "[i:PlatinumPickaxe]"
+		Watch: Platinum Watch
+		WatchIcon: "[i:PlatinumWatch]"
+	}
+
+	Unknown: {
+		Article: a
+		Name: Gold or Platinum
+		Ore: Gold or Platinum Ore
+		Bar: Gold or Platinum Bar
+		Bars: Gold or Platinum Bars
+		OreIcon: "[i:GoldOre][i:PlatinumOre]"
+		BarIcon: "[i:GoldBar][i:PlatinumBar]"
+		Pickaxe: Gold or Platinum Pickaxe
+		PickaxeIcon: "[i:GoldPickaxe][i:PlatinumPickaxe]"
+		Watch: Gold or Platinum Watch
+		WatchIcon: "[i:GoldWatch][i:PlatinumWatch]"
+	}
+}

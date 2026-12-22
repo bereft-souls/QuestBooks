@@ -14,31 +14,36 @@ Chapter0: {
 	
 	UseLifeCrystal: {
 		Title: Heart Breaker
-		Contents: Discover and smash your first Life Crystal underground, allowing you to further increase your health!
+		Contents: Discover and smash your first Life Crystal [i:LifeCrystal] underground, allowing you to further increase your health!
 		Tooltip: Consume a Life Crystal
 	}
 
 	UseManaCrystal: {
 		Title: Star Power
-		Contents: Craft a Mana Crystal out of Fallen Stars, and consume it.
+		Contents:
+			'''
+			Craft a Mana Crystal [i:ManaCrystal] out of Fallen Stars [i/s5:FallenStar], and consume it.
+
+			Fallen Stars drop from the sky at night.
+			'''
 		Tooltip: Consume a Mana Crystal
 	}
 
 	GetFullHP: {
 		Title: Cordis Maxima
-		Contents: Gather and shatter 15 Life Crystals to fill your health up to 400 HP!
+		Contents: Gather and shatter 15 Life Crystals [i/s15:LifeCrystal] to fill your health up to 400 HP!
 		Tooltip: Consume the maximum number of Life Crystals
 	}
 
 	UseLifeFruit: {
 		Title: Get a Life
-		Contents: Consume a Life Fruit, which grows in the thick of subterranean jungle grass.
+		Contents: Consume a Life Fruit [i:LifeFruit], which grows in the thick of subterranean jungle grass.
 		Tooltip: Consume a Life Fruit
 	}
 
 	GetFullHPAndMana: {
 		Title: Topped Off
-		Contents: Attain maximum life and mana possible without accessories or buffs.
+		Contents: Attain maximum life and mana possible without accessories or buffs. [i:LifeFruit][i:ManaCrystal]
 		Tooltip: Consume the maximum number of Life and Mana Crystals
 	}
 
@@ -77,11 +82,7 @@ Chapter0: {
 
 	EquipPet: {
 		Title: Little Friends!
-		Contents:
-			'''
-			Equip a Pet item.
-			Some pets are considered "Light pets" and have more functional uses, and take a separate slot, allowing you to have 2 pets at once!
-			'''
+		Contents: Equip a Pet item. [i:DogWhistle]
 		Tooltip: Equip a pet
 	}
 
@@ -99,12 +100,18 @@ Chapter0: {
 		Title: Dye Hard
 		Contents:
 			'''
-			Equip a dye in every possible dye slot.
+			Equip a dye [i:RedDye] in every possible dye slot.
+
 			This includes:
+
 			- Armor slots
+
 			- Accessory slots
+
 			- Pet slots
+
 			- Hook slot
+
 			- Minecart slot
 			'''
 		Tooltip: Fill every dye slot
@@ -124,21 +131,13 @@ Chapter0: {
 	
 	UseArtisanLoaf: {
 		Title: Delectable!
-		Contents:
-			'''
-			Consume the Artisan Loaf, occasionally sold by the Skeleton Merchant.
-			Consuming it will grant you increased reach for all crafting stations.
-			'''
+		Contents: Consume the Artisan Loaf [i:ArtisanLoaf], occasionally sold by the Skeleton Merchant.
 		Tooltip: Eat an Artisan Loaf
 	}
 
 	UseTorchGodsFavor: {
 		Title: Omni-Torch
-		Contents:
-			'''
-			Consume the Torch God's Favor, giving you the option to convert all placed torches into torches of the respective biome.
-			Lucky you!
-			'''
+		Contents: Consume the Torch God's Favor [i:TorchGodsFavor], giving you the option to convert all placed torches into torches of the respective biome.
 		Tooltip: Use the Torch God's Favor
 	}
 
@@ -147,13 +146,13 @@ Chapter0: {
 	
 	UseDemonHeart: {
 		Title: Demonic Influence
-		Contents: Rip out and consume the Demon Heart straight from the monstrous Wall of Flesh, permanently increasing your accessory slots by 1.
+		Contents: Rip out and consume the Demon Heart [i:DemonHeart] straight from the monstrous Wall of Flesh, permanently increasing your accessory slots by 1.
 		Tooltip: Consume a Demon Heart
 	}
 
 	UseMechCartKit: {
 		Title: Engine Powered
-		Contents: Use a Minecart Upgrade Kit, improving the speed of all of your Minecarts.
+		Contents: Use a Minecart Upgrade Kit [i:MinecartPowerup], improving the speed of all of your Minecarts. [i:Minecart]
 		Tooltip: Use a Minecart Upgrade Kit
 	}
 
@@ -162,43 +161,43 @@ Chapter0: {
 	
 	UseVitalCrystal: {
 		Title: Vitality
-		Contents: Transmute a Life Crystal into a Vital Crystal, permanently increasing your life regeneration.
+		Contents: Transmute a Life Crystal [i:LifeCrystal] into a Vital Crystal [i:AegisCrystal], permanently increasing your life regeneration.
 		Tooltip: Consume a Vital Crystal
 	}
 
 	UseArcaneCrystal: {
 		Title: Arcana
-		Contents: Transmute a Mana Crystal into an Arcane Crystal, permanently increasing your mana regeneration.
+		Contents: Transmute a Mana Crystal [i:ManaCrystal] into an Arcane Crystal [i:ArcaneCrystal], permanently increasing your mana regeneration.
 		Tooltip: Consume an Arcane Crystal
 	}
 
 	UseAmbrosia: {
 		Title: Longevity
-		Contents: Transmute any fruit into Ambrosia, permanently increasing your mining and placing speeds.
+		Contents: Transmute any fruit into Ambrosia [i:Ambrosia], permanently increasing your mining and placing speeds.
 		Tooltip: Consume Ambrosia
 	}
 
 	UseGummyWorm: {
 		Title: Luring
-		Contents: Transmute a Golden Worm into a Gummy Worm, permanently increasing your fishing power.
+		Contents: Transmute a Golden Worm [i:GoldWorm] into a Gummy Worm [i:GummyWorm], permanently increasing your fishing power.
 		Tooltip: Consume a Gummy Worm
 	}
 
 	UseGalaxyPearl: {
 		Title: Prosperity
-		Contents: Transmute a Pink Pearl into a Galaxy Pearl, permanently increasing your luck.
+		Contents: Transmute a Pink Pearl [i:PinkPearl] into a Galaxy Pearl [i:GalaxyPearl], permanently increasing your luck.
 		Tooltip: Consume a Galaxy Pearl
 	}
 
 	UsePeddlersSatchel: {
 		Title: Abundance
-		Contents: Transmute a Peddler's Hat into a Peddler's Satchel, permanently increasing the number of items sold by the Traveling Merchant by 1.
+		Contents: Transmute a Peddler's Hat [i:PeddlersHat] into a Peddler's Satchel [i:PeddlersSatchel], permanently increasing the number of items sold by the Traveling Merchant by 1.
 		Tooltip: Use a Peddler's Satchel
 	}
 
 	UseAegisFruit: {
 		Title: Warding
-		Contents: Transmute a Life Fruit into an Aegis Fruit, permanently increasing your defense.
+		Contents: Transmute a Life Fruit [i:LifeFruit] into an Aegis Fruit [i:AegisFruit], permanently increasing your defense.
 		Tooltip: Consume an Aegis Fruit
 	}
 
@@ -213,56 +212,56 @@ Chapter0: {
 
 	CraftOrePickaxe: {
 		Title: Getting an Upgrade
-		Contents: Craft yourself a shinier pickaxe using any ore you may have found.
+		Contents: Craft yourself a shinier pickaxe [iron:PickaxeIcon][gold:PickaxeIcon] using any ore you may have found.
 		Tooltip: Craft an ore pickaxe stronger than Copper
 	}
 
 	CraftEvilPickaxe: {
 		Title: Macabre Miner
-		Contents_Corruption: Craft a wretched pickaxe using the darkest of scales.
-		Contents_Crimson: Craft a wretched pickaxe using the freshest tissue samples.
+		Contents_Corruption: Craft a wretched pickaxe [i:NightmarePickaxe] using the darkest of scales. [i:ShadowScale]
+		Contents_Crimson: Craft a wretched pickaxe [i:DeathbringerPickaxe] using the freshest tissue samples. [i:TissueSample]
 		Tooltip: Craft a [evil:Pickaxe]
 	}
 
 	CraftMoltenPickaxe: {
 		Title: Miner for Fire
-		Contents: Craft a molten pickaxe using the hottest of materials.
+		Contents: Craft a molten pickaxe [i:MoltenPickaxe] using the hottest of materials. [i:HellstoneBar]
 		Tooltip: Craft a Molten Pickaxe
 	}
 
 	CraftHardmodeOrePickaxes: {
 		Title: Back-to-Back, Pick-to-Axe
-		Contents: Progress through the newly generated Hardmode ores and acquire a mining tool from each.
+		Contents: Progress through the newly generated Hardmode ores and acquire a mining tool from each. [hardmodeore1:BarIcon][hardmodeore2:BarIcon][hardmodeore3:BarIcon]
 		Tooltip: Craft a pickaxe from Hardmode ore
 	}
 
 	CraftShroomiteDiggingClaws: {
 		Title: Shroomverine
-		Contents: Craft the Shroomite Digging Claws, a rapid mining tool making tunneling as easy as plucking a mushroom!
+		Contents: Craft the Shroomite Digging Claws [i:ShroomiteDiggingClaw], a rapid mining tool making tunneling as easy as plucking a mushroom!
 		Tooltip: Craft Shroomite Digging Claws
 	}
 
 	GetPicksaw: {
 		Title: Ancient Excavator
-		Contents: Obtain the Picksaw, a marvel of ancient Lihzahrd technology capable of plowing through all tiles with its special design.
+		Contents: Obtain the Picksaw [i:Picksaw], a marvel of ancient Lihzahrd technology capable of plowing through all tiles with its special design.
 		Tooltip: Obtain the Picksaw
 	}
 
 	GetLaserDrill: {
 		Title: I'ma Firin' Mah Lazahh!!
-		Contents: Obtain the Laser Drill, a Martian high-tech drill with incredible reach.
+		Contents: Obtain the Laser Drill [i:LaserDrill], a Martian high-tech drill with incredible reach.
 		Tooltip: Obtain a Laser Drill
 	}
 
 	CraftLunarPickaxe: {
 		Title: Lunar Excavation
-		Contents: Craft yourself a celestial pickaxe or drill using Luminite and any Celestial Fragment.
+		Contents: Craft yourself a celestial pickaxe or drill using Luminite [i:LunarBar] and any Celestial Fragment. [i:SolarFlarePickaxe][i:VortexPickaxe][i:NebulaPickaxe][i:StardustPickaxe]
 		Tooltip: Craft a Luminite pickaxe or drill
 	}
 
 	CraftDrillContainmentUnit: {
 		Title: Special Containment Pulverization
-		Contents: Construct the Drill Containment Unit, a mount capable of destroying whole chunks of terrain with ease.
+		Contents: Construct the Drill Containment Unit [i:DrillContainmentUnit], a mount capable of destroying whole chunks of terrain with ease.
 		Tooltip: Craft the Drill Containment Unit
 	}
 }
@@ -280,6 +279,7 @@ Chapter1: {
 			The Bestiary is a special catalogue of all the characters, critters, foes and more you may encounter!
 
 			It will list various pieces of information in each entry, like its biome, stats or even drop tables and their chances!
+
 			The more you kill of a certain enemy, the more information unlocks!
 			'''
 		Tooltip: Info: Bestiary
@@ -326,7 +326,7 @@ Chapter1: {
 
 	GetWarTable: {
 		Title: Planning an Incursion
-		Contents: Acquire a War Table from the Old One's Army event, granting you another sentry slot!
+		Contents: Acquire a War Table [i:WarTable] from the Old One's Army event, granting you another sentry slot!
 		Tooltip: Obtain a War Table
 	}
 
@@ -338,13 +338,13 @@ Chapter1: {
 
 	DefeatOgre: {
 		Title: Etheria's Defender
-		Contents: Stop the Old One's Army once more by defeating the Ogre, a nasty brute who appears after the defeat of any Mechanical Boss.
+		Contents: Stop the Old One's Army once more by defeating the Ogre [npc:DD2OgreT2], a nasty brute who appears after the defeat of any Mechanical Boss.
 		Tooltip: Defeat the Ogre
 	}
 
 	DefeatBetsy: {
 		Title: Hero of Etheria
-		Contents: Repel the strongest forces the Old One's Army can muster by felling the great Betsy, which arrives after the defeat of Golem.
+		Contents: Repel the strongest forces the Old One's Army can muster by felling the great Betsy [npc:DD2Betsy], which arrives after the defeat of Golem.
 		Tooltip: Defeat Betsy
 	}
 
@@ -353,7 +353,7 @@ Chapter1: {
 	
 	GetAnyFish: {
 		Title: MA! I Caught Somethin'!
-		Contents: Using a fishing rod and some bait, drop a lure in a large pool of water and get a hit!
+		Contents: Using a fishing rod [i:WoodFishingPole] and some bait [i:ApprenticeBait], drop a lure in a large pool of water and get a hit! [i:Bass]
 		Tooltip: Catch anything with a fishing rod
 	}
 
@@ -377,23 +377,19 @@ Chapter1: {
 
 	GetGoldenCrate: {
 		Title: Better Lootbox Economy Than CS2
-		Contents: Hook up a Golden Crate, filled with riches and goodies!
+		Contents: Hook up a Golden Crate [i:GoldenCrate], filled with riches and goodies!
 		Tooltip: Fish up a Golden Crate
 	}
 
 	GetGoldenCarp: {
 		Title: Gilded Scales
-		Contents: Fish up the elusive Golden Carp; this fella must be worth a fortune!
+		Contents: Fish up the elusive Golden Carp [i:GoldenCarp]; this fella must be worth a fortune!
 		Tooltip: Catch a Golden Carp
 	}
 
 	GetAnglerTackleBox: {
 		Title: Tackling Head On
-		Contents:
-			'''
-			Combine various fishing accessories provided by the Angler into a single all-in-one Angler Tackle Bag.
-			It may be improved further with a hellish lure...
-			'''
+		Contents: Combine various fishing accessories provided by the Angler into a single all-in-one Angler Tackle Bag. [i:AnglerTackleBag]
 		Tooltip: Obtain an Angler Tackle Bag
 	}
 
@@ -402,21 +398,26 @@ Chapter1: {
 		Contents:
 			'''
 			Drop a lure in a pool of lava for a pre-fried haul!
-			To fish in Lava, you will need specialized gear or bait that can withstand the intense heat.
-			You may be able to find critters in the Underworld for that job...
+
+			You'll need lavaproof gear, like the Hotline Fishing Hook [i:HotlineFishingHook], or lavaproof bait such as the Lavafly [i:Lavafly], which can be caught in the Underworld.
 			'''
 		Tooltip: Cast your fishing line into lava
 	}
 
 	GetGoldenFishingRod: {
 		Title: Golden Glorious Pole
-		Contents: Obtain a Golden Fishing Rod.
+		Contents:
+			'''
+			Obtain a Golden Fishing Rod. [i:GoldenFishingRod]
+
+			It's a rare reward for completing the Angler's quests.
+			'''
 		Tooltip: Obtain the Golden Fishing Rod
 	}
 
 	GetAnglerSet: {
 		Title: Fishing With Style
-		Contents: Acquire all 3 pieces of the Angler Set from the Angler, improving your fishing power and decreasing spawn rates for calmer times at sea!
+		Contents: Acquire all 3 pieces of the Angler Set [i:AnglerHat][i:AnglerVest][i:AnglerPants] from the Angler, improving your fishing power and decreasing spawn rates for calmer times at sea!
 		Tooltip: Obtain the full Angler armor set
 	}
 
@@ -467,7 +468,7 @@ Chapter2: {
 		Title: Major Equipment
 		Contents:
 			'''
-			Terraria is filled with recipes and accessories, but some items take true dedication to craft.
+			Terraria is filled with recipes and accessories, but some items take true dedication to craft. [i:TinkerersWorkshop]
 
 			Here are some truly important items any Terrarian should strive to get on their journey.
 			'''
@@ -481,11 +482,13 @@ Chapter2: {
 		Title: Who Needs Maps Anymore?
 		Contents:
 			'''
-			Craft the GPS using a Compass, Depth Meter and a Gold or Platinum Watch.
+			Craft the GPS [i:GPS] using a Compass [i:Compass], Depth Meter [i:DepthMeter] and [gold:Article] [gold:Watch]. [gold:WatchIcon]
 
-			Watches can be crafted at home using tough metals and chains.
-			Depth Meters are occasionally dropped by Bats.
-			Compasses are dropped by a variety of cavern enemies, most commonly from Flinxes or Vikings in the Tundra or Piranhas in the Jungle.
+			- [gold:Article] [gold:Watch] is crafted from [gold:Bars] and a Chain [i:Chain] at a table and chair.
+
+			- Depth Meters are occasionally dropped by Bats.
+
+			- Compasses are dropped by a variety of cavern enemies, most commonly from Flinxes or Vikings in the Tundra or Piranhas in the Jungle.
 			'''
 		Tooltip: Craft a GPS
 	}
@@ -494,10 +497,11 @@ Chapter2: {
 		Title: No Goblin Was Involved in the Making of This Doohickey
 		Contents:
 			'''
-			Craft the Goblin Tech, an advanced goblin thingamajig made from a DPS Meter, a Stopwatch and a Metal Detector.
+			Craft the Goblin Tech [i:GoblinTech], an advanced goblin thingamajig made from a DPS Meter [i:DPSMeter], a Stopwatch [i:Stopwatch] and a Metal Detector. [i:MetalDetector]
 
-			Stopwatches and DPS Meters are occasionally sold by the Traveling Merchant.
-			Metal Detectors are dropped by a rare Cavern monster.
+			- Stopwatches and DPS Meters are occasionally sold by the Traveling Merchant.
+
+			- Metal Detectors are dropped by Nymphs.
 			'''
 		Tooltip: Craft a Goblin Tech
 	}
@@ -506,7 +510,7 @@ Chapter2: {
 		Title: Hot Fish in Your Area
 		Contents:
 			'''
-			Craft the Fish Finder, a marvel of fishing technology made from a Sextant, Weather Radio and a Fisherman's Calendar.
+			Craft the Fish Finder [i:FishFinder], a marvel of fishing technology made from a Sextant [i:Sextant], Weather Radio [i:WeatherRadio] and a Fisherman's Pocket Guide. [i:FishermansGuide]
 
 			All three of these items can be acquired from the Angler by completing their quests.
 			'''
@@ -517,18 +521,20 @@ Chapter2: {
 		Title: Rare, Enemies, Kills
 		Contents:
 			'''
-			Craft the R.E.K. 3000 using a Tally Counter, Radar and a Lifeform Analyzer to truly keep a tab on any foe you come across.
+			Craft the R.E.K. 3000 [i:REK] using a Tally Counter [i:TallyCounter], Radar [i:Radar] and a Lifeform Analyzer [i:LifeformAnalyzer] to truly keep a tab on any foe you come across.
 
-			Tally Counters can be dropped by some of the enemies of the Dungeon.
-			Radars are commonly found in Surface Chests or Wooden Crates.
-			Lifeform Analyzers are occasionally sold by the Traveling Merchant.
+			- Tally Counters can be dropped by some of the enemies of the Dungeon.
+
+			- Radars are commonly found in Surface Chests or Wooden Crates.
+
+			- Lifeform Analyzers are occasionally sold by the Traveling Merchant.
 			'''
 		Tooltip: Craft a R.E.K. 3000
 	}
 
 	CraftCellphone: {
 		Title: Black Mirror
-		Contents: Craft the Cell Phone using your PDA and a Magic Mirror. You'll never leave home without it again.
+		Contents: Craft the Cell Phone [i:CellPhone] using your PDA [i:PDA] and a Magic Mirror. [i:MagicMirror]
 		Tooltip: Craft a Cell Phone
 	}
 
@@ -536,9 +542,11 @@ Chapter2: {
 		Title: Sea You Later
 		Contents:
 			'''
-			Craft a Shellphone using your own Cell Phone, a Magic Conch and a Demon Conch.
-			Magic Conches can be found in the Underground Desert or Desert Crates.
-			Demon Conches can be fished up while lava fishing.
+			Craft a Shellphone [i:Shellphone] using your own Cell Phone [i:CellPhone], a Magic Conch [i:MagicConch] and a Demon Conch. [i:DemonConch]
+
+			- Magic Conches can be found in the Underground Desert or Desert Crates.
+
+			- Demon Conches can be fished up while lava fishing.
 			'''
 		Tooltip: Obtain a Shellphone
 	}
@@ -550,7 +558,7 @@ Chapter2: {
 		Title: Swift Toes
 		Contents:
 			'''
-			Obtain any running shoes, allowing you to run quickly across terrain!
+			Obtain any running shoes [i:HermesBoots], allowing you to run quickly across terrain!
 
 			They can be found in chests in a few biomes, or through crates.
 			'''
@@ -559,7 +567,7 @@ Chapter2: {
 
 	CraftSpectreBoots: {
 		Title: Soaring Like a Spectre
-		Contents: Craft the Spectre Boots using your running shoes and Rocket Boots sold by the Goblin Tinkerer!
+		Contents: Craft the Spectre Boots [i:SpectreBoots] using your running shoes [i:HermesBoots] and Rocket Boots [i:RocketBoots] sold by the Goblin Tinkerer!
 		Tooltip: Craft Spectre Boots
 	}
 
@@ -567,10 +575,11 @@ Chapter2: {
 		Title: Zipping Like a Lightning Bolt
 		Contents:
 			'''
-			Craft the Lightning Boots, an improvement of the Spectre Boots using an Aglet and an Anklet of the Wind.
+			Craft the Lightning Boots [i:LightningBoots], an improvement of the Spectre Boots using an Aglet [i:Aglet] and an Anklet of the Wind. [i:AnkletoftheWind]
 
-			Aglets are found in surface chests or crates.
-			Anklets of the Wind can be found in Jungle chests or crates.
+			- Aglets are found in surface chests or crates.
+
+			- Anklets of the Wind can be found in Jungle chests or crates.
 			'''
 		Tooltip: Craft Lightning Boots
 	}
@@ -579,7 +588,7 @@ Chapter2: {
 		Title: The Floor May Be Lava, but My Feet Are Obsidian!
 		Contents:
 			'''
-			Craft the Obsidian Water Walking Boots by combining normal Water Walking Boots with an Obsidian Skull.
+			Craft the Obsidian Water Walking Boots [i:ObsidianWaterWalkingBoots] by combining normal Water Walking Boots [i:WaterWalkingBoots] with an Obsidian Skull. [i:ObsidianSkull]
 
 			Water Walking Boots can be found in Ocean chests or crates.
 			'''
@@ -590,7 +599,7 @@ Chapter2: {
 		Title: Terraria... On Ice!
 		Contents:
 			'''
-			Craft the Frostspark Boots by adding Ice Skates to your Lightning Boots.
+			Craft the Frostspark Boots [i:FrostsparkBoots] by adding Ice Skates [i:IceSkates] to your Lightning Boots. [i:LightningBoots]
 
 			Ice Skates can also be found in Tundra chests or crates.
 			'''
@@ -601,17 +610,18 @@ Chapter2: {
 		Title: Hell's Jesus
 		Contents:
 			'''
-			Craft the Lava Waders, an upgrade of the Obsidian Water Walking Boots using a Lava Charm (or variants) and an Obsidian Rose.
+			Craft the Lava Waders [i:LavaWaders], an upgrade of the Obsidian Water Walking Boots using a Lava Charm [i:LavaCharm] (or variants) and an Obsidian Rose. [i:ObsidianRose]
 
-			Lava Charms can be found in chests found near the Underworld, or within Obsidian Crates fished in Lava.
-			Obsidian Roses are rarely dropped by Fire Imps in the Underworld.
+			- Lava Charms can be found in chests found near the Underworld, or within Obsidian Crates fished in Lava.
+
+			- Obsidian Roses are rarely dropped by Fire Imps in the Underworld.
 			'''
 		Tooltip: Craft Lava Waders
 	}
 
 	CraftTerrasparkBoots: {
 		Title: Boots of the Hero
-		Contents: Obtain the Terraspark Boots, forged from the finest boots of fire and ice.
+		Contents: Obtain the Terraspark Boots [i:TerrasparkBoots], forged from the finest boots of fire [i:LavaWaders] and ice. [i:FrostsparkBoots]
 		Tooltip: Craft Terraspark Boots
 	}
 
@@ -620,7 +630,7 @@ Chapter2: {
 	
 	CraftObsidianShield: {
 		Title: Tougher Than Diamonds
-		Contents: Craft the Obsidian Shield, using an Obsidian Skull and a Cobalt Shield, found in the Dungeon's locked chests.
+		Contents: Craft the Obsidian Shield [i:ObsidianShield], using an Obsidian Skull [i:ObsidianSkull] and a Cobalt Shield [i:CobaltShield], found in the Dungeon's locked chests.
 		Tooltip: Craft an Obsidian Shield
 	}
 
@@ -628,9 +638,11 @@ Chapter2: {
 		Title: Brace Yourself
 		Contents:
 			'''
-			Craft the Armor Bracing using Armor Polish and Vitamins.
-			Armor Polish can be dropped by Armored Skeletons in the Dungeon.
-			Vitamins can be dropped by [evil:HardmodeFlyers] within the [evil:Biome].
+			Craft the Armor Bracing [i:ArmorBracing] using Armor Polish [i:ArmorPolish] and Vitamins. [i:Vitamins]
+
+			- Armor Polish can be dropped by Armored Skeletons in the Dungeon.
+
+			- Vitamins can be dropped by [evil:HardmodeFlyers] within the [evil:Biome].
 			'''
 		Tooltip: Craft Armor Bracing
 	}
@@ -639,9 +651,11 @@ Chapter2: {
 		Title: Slick Shades
 		Contents:
 			'''
-			Craft the Reflective Shades using a Pocket Mirror and a Blindfold.
-			Pocket Mirrors can be dropped by Medusas.
-			Blindfolds can be dropped by infected Mummies or Slimes.
+			Craft the Reflective Shades [i:ReflectiveShades] using a Pocket Mirror [i:PocketMirror] and a Blindfold. [i:Blindfold]
+
+			- Pocket Mirrors can be dropped by Medusas.
+
+			- Blindfolds can be dropped by infected Mummies or Slimes.
 			'''
 		Tooltip: Craft Reflective Shades
 	}
@@ -650,9 +664,11 @@ Chapter2: {
 		Title: Is That Hygienic...?
 		Contents:
 			'''
-			Craft the Medicated Bandage using Bezoar and an Adhesive Bandage.
-			Bezoar drops from Hornets in the Jungle.
-			Adhesive Bandages can be dropped by Werewolves.
+			Craft the Medicated Bandage [i:MedicatedBandage] using Bezoar [i:Bezoar] and an Adhesive Bandage. [i:AdhesiveBandage]
+
+			- Bezoar drops from Hornets in the Jungle.
+
+			- Adhesive Bandages can be dropped by Werewolves.
 			'''
 		Tooltip: Craft a Medicated Bandage
 	}
@@ -661,7 +677,8 @@ Chapter2: {
 		Title: Tongue of the Devil
 		Contents:
 			'''
-			Craft the Countercurse Mantra, made from a Nazar and a Megaphone.
+			Craft the Countercurse Mantra [i:CountercurseMantra], made from a Nazar [i:Nazar] and a Megaphone. [i:Megaphone]
+
 			(PLACEHOLDER: explain how to get both)
 			'''
 		Tooltip: Craft a Countercurse Mantra
@@ -671,7 +688,8 @@ Chapter2: {
 		Title: This Is the Greeaatest Plaaaaan!
 		Contents:
 			'''
-			Craft The Plan, made from a Trifold Map and an Alarm Clock.
+			Craft The Plan [i:ThePlan], made from a Trifold Map [i:TrifoldMap] and a Fast Clock. [i:FastClock]
+
 			(PLACEHOLDER: explain how to get both)
 			'''
 		Tooltip: Craft The Plan
@@ -679,19 +697,24 @@ Chapter2: {
 
 	CraftAnkhCharm: {
 		Title: Th-ankh Me Later
-		Contents: Craft the Ankh Charm, a powerful protective item providing immunity to 10 different common debuffs!
+		Contents:
+			'''
+			Craft the Ankh Charm [i:AnkhCharm], a powerful protective item providing immunity to 10 different common debuffs!
+
+			It's made from the Armor Bracing, Reflective Shades, Medicated Bandage, Countercurse Mantra and The Plan. [i:ArmorBracing][i:ReflectiveShades][i:MedicatedBandage][i:CountercurseMantra][i:ThePlan]
+			'''
 		Tooltip: Craft an Ankh Charm
 	}
 
 	CraftAnkhShield: {
 		Title: Ankhumulation Complete
-		Contents: Obtain the Ankh Shield, the finest protection from unpleasant maladies and ailments.
+		Contents: Obtain the Ankh Shield [i:AnkhShield], the finest protection from unpleasant maladies and ailments.
 		Tooltip: Craft an Ankh Shield
 	}
 
 	CraftPDA: {
 		Title: Information Overload
-		Contents: Combine all 4 informational devices into 1 super PDA, displaying all the information at once!
+		Contents: Combine all 4 informational devices [i:GPS][i:GoblinTech][i:FishFinder][i:REK] into 1 super PDA [i:PDA], displaying all the information at once!
 		Tooltip: Craft a PDA
 	}
 }
@@ -704,6 +727,7 @@ Chapter3: {
 		Contents:
 			'''
 			Here are some extra challenges you could try and complete throughout the game!
+
 			Be sure to check here every now and then as new challenges may open up!
 			'''
 		Tooltip: Info: Extra Challenges
@@ -720,13 +744,13 @@ Chapter3: {
 
 	RunMarathon: {
 		Title: Marathon Medalist
-		Contents: Travel a total of 26.2 miles (roughly 69,200 tiles) on foot.
+		Contents: Travel a total of 26.2 miles (roughly 69,200 tiles) on foot. [i:HermesBoots]
 		Tooltip: Travel 26.2 miles
 	}
 
 	Break10kTiles: {
 		Title: Bulldozer
-		Contents: Destroy a total of 10,000 tiles.
+		Contents: Destroy a total of 10,000 tiles. [i:Dynamite]
 		Tooltip: Break 10,000 tiles
 	}
 
@@ -745,19 +769,29 @@ Chapter3: {
 	
 	PurifyWorld: {
 		Title: And Good Riddance!
-		Contents: Completely purify all [evil:Biome] and Hallow from your world, until the Dryad is satisfied!
+		Contents:
+			'''
+			Completely purify all [evil:Biome] and Hallow from your world, until the Dryad is satisfied!
+
+			A Clentaminator [i:Clentaminator] and some Green Solution [i:GreenSolution] will make quick work of it.
+			'''
 		Tooltip: Cleanse all [evil:Biome] from the world
 	}
 
 	ObtainHighDefense: {
 		Title: NEO Is Known for Its High Defense!
-		Contents: Amass a substantial amount of defense to truly protect you from major harm.
+		Contents: Amass a substantial amount of defense to truly protect you from major harm. [i:IronskinPotion]
 		Tooltip: Reach 100 defense
 	}
 
 	DefeatMechaMayhem: {
 		Title: Mecha Mayhem
-		Contents: Do battle against the Twins, the Destroyer, and Skeletron Prime simultaneously and emerge victorious.
+		Contents:
+			'''
+			Do battle against the Twins [npc:Retinazer][npc:Spazmatism], the Destroyer [npc:TheDestroyer], and Skeletron Prime [npc:SkeletronPrime] simultaneously and emerge victorious.
+
+			Use all three summons [i:MechanicalEye][i:MechanicalWorm][i:MechanicalSkull] on the same night.
+			'''
 		Tooltip: Defeat all three Mechanical Bosses at once
 	}
 
@@ -771,8 +805,9 @@ Chapter3: {
 		Title: A Show of Strength
 		Contents:
 			'''
-			Acquire a Boss Trophy from every single boss or event boss.
-			Boss Trophies are a special type of furniture that drops from bosses at a 10% chance, showing just how savage you can be.
+			Acquire a Boss Trophy [i:MoonLordTrophy] from every single boss or event boss.
+
+			Each boss has a 10% chance to drop its trophy.
 			'''
 		Tooltip: Collect every boss trophy
 	}

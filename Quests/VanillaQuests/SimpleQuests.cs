@@ -29,15 +29,15 @@ public abstract class InfoQuest : VanillaQuest
 {
     public override QuestType QuestType => QuestType.Player;
 
-    public bool Read { get; set; } = false;
+    public static Type InfoType = null!;
 
     public override void MakeSimpleInfoPage(out string title, out string contents, out Texture2D texture)
     {
         base.MakeSimpleInfoPage(out title, out contents, out texture);
-        Read = true;
+        InfoType = this.GetType();
     }
 
-    public override bool CheckCompletion() => Read;
+    public override bool CheckCompletion() => InfoType == this.GetType();
 }
 
 internal class Placeholder : Quest

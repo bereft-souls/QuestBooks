@@ -59,6 +59,51 @@ namespace QuestBooks.Utilities
         }
 
         /// <summary>
+        /// The area covered by a progress banner drawn by <see cref="DrawProgressBanner"/> with its top-left corner at <paramref name="topLeft"/>.
+        /// </summary>
+        public static Rectangle ProgressBannerBounds(Vector2 topLeft, float scale)
+        {
+            Vector2 size = QuestAssets.ProgressBanner.Asset.Size() * scale;
+            return new Rectangle((int)topLeft.X, (int)topLeft.Y, (int)size.X, (int)size.Y);
+        }
+
+        /// <summary>
+        /// How many of <paramref name="quests"/> are complete, out of how many, counting each quest once.
+        /// </summary>
+        public static (int completed, int total) CountCompletion(IEnumerable<Quests.Quest> quests)
+        {
+            int total = 0, completed = 0;
+
+            foreach (var quest in quests.Distinct())
+            {
+                total++;
+                if (quest.Completed)
+                    completed++;
+            }
+
+            return (completed, total);
+        }
+
+        /// <summary>
+        /// The fraction of <paramref name="quests"/> that are complete, counting each quest once, or <c>float.NaN</c> if there are none.
+        /// </summary>
+        public static float CompletionRatio(IEnumerable<Quests.Quest> quests)
+        {
+            var (completed, total) = CountCompletion(quests);
+            return total > 0 ? (float)completed / total : float.NaN;
+        }
+
+        /// <summary>
+        /// The hover text for a progress banner: <c>"completed / total"</c>, in lime green once every quest is complete.
+        /// </summary>
+        public static string ProgressBannerTooltip(IEnumerable<Quests.Quest> quests)
+        {
+            var (completed, total) = CountCompletion(quests);
+            string text = $"{completed} / {total}";
+            return total > 0 && completed == total ? $"[c/96E664:{text}]" : text;
+        }
+
+        /// <summary>
         /// Draws a library progress banner with its top-left corner at <paramref name="topLeft"/>.<br/>
         /// While <paramref name="progress"/> is below 1, a blue banner shows it rounded down to the nearest percent.
         /// At 1 (complete), a red banner with a crown is drawn instead. Nothing is drawn when <paramref name="progress"/> is <c>float.NaN</c>.<br/>
@@ -165,6 +210,21 @@ namespace QuestBooks.Utilities
                         float stringLength = list3[l].GetStringLength(font);
                         if (stringLength + num > (float)maxWidth)
                         {
+                            // Glyphs (items, NPCs) can't be split like words: each half would draw the whole glyph.
+                            // One that spills over the edge is bumped to start the next line instead, unless it already starts this one.
+                            if (list3[l].GetType() != typeof(TextSnippet))
+                            {
+                                if (l == 0)
+                                {
+                                    num += stringLength;
+                                    continue;
+                                }
+
+                                list.Insert(k + 1, list3.Skip(l).ToList());
+                                list[k] = list3.Take(l).ToList();
+                                break;
+                            }
+
                             int num2 = maxWidth - (int)num;
                             if (num > 0f)
                                 num2 -= 16;

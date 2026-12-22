@@ -403,10 +403,6 @@ public static partial class Utils
         for (var i = 0; i < 3; i++)
         {
             var item = player.dye[i];
-
-            if (item.IsAir)
-                continue;
-
             yield return (item, i);
         }
     }

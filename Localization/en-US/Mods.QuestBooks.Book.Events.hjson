@@ -18,7 +18,7 @@ DefeatDreadnautilus: {
 	Title: Dreadnautilus
 	Contents:
 		'''
-		Defeat the Dreadnautilus, murderous mollusk lurking beneath the surface of the sanguine seas.
+		Defeat the Dreadnautilus [npc:BloodNautilus], murderous mollusk lurking beneath the surface of the sanguine seas.
 
 		The Dreadnautilus is a rare and vicious mollusk that surfaces during the toughest blood moons and is rarely reeled up when fishing during it.
 		'''
@@ -27,7 +27,7 @@ DefeatDreadnautilus: {
 
 DefeatSolarEclipse: {
 	Title: Kill the Sun
-	Contents: Survive a solar eclipse, a day darker than night filled with creatures of horror that can occur after the defeat of any Mechanical Boss. [i:MechanicalEye][i:MechanicalWorm][i:MechanicalSkull]
+	Contents: Survive a solar eclipse, a day darker than night filled with creatures of horror that can occur after the defeat of any Mechanical Boss. [npc:Retinazer][npc:Spazmatism][npc:TheDestroyer][npc:SkeletronPrime]
 	Tooltip: Survive a Solar Eclipse
 }
 
@@ -51,9 +51,9 @@ DefeatOOAT2: {
 	Title: Old One's Army (Rematch)
 	Contents:
 		'''
-		Repel the second invasion of the Old One's Army by defeating the Ogre, a nasty brute with a fondness for clubbing.
+		Repel the second invasion of the Old One's Army by defeating the Ogre [npc:DD2OgreT2], a nasty brute with a fondness for clubbing.
 
-		The Ogre will only start marching with the army after the defeat of a Mechanical Boss. [i:MechanicalEye][i:MechanicalWorm][i:MechanicalSkull]
+		The Ogre will only start marching with the army after the defeat of a Mechanical Boss. [npc:Retinazer][npc:Spazmatism][npc:TheDestroyer][npc:SkeletronPrime]
 		'''
 	Tooltip: Defeat the Old One's Army - 2
 }
@@ -62,9 +62,9 @@ DefeatOOAT3: {
 	Title: Old One's Army (Final Stand)
 	Contents:
 		'''
-		Defeat the strongest forces the Old One's Army can muster by felling the great Betsy.
+		Defeat the strongest forces the Old One's Army can muster by felling the great Betsy [npc:DD2Betsy].
 
-		Betsy will only take flight with the army after the defeat of Golem [i:LihzahrdAltar].
+		Betsy will only take flight with the army after the defeat of Golem [npc:Golem].
 		'''
 	Tooltip: Defeat the Old One's Army - 3
 }
@@ -107,31 +107,31 @@ DefeatMartianInvasion: {
 
 DefeatAllPillars: {
 	Title: Star Destroyer
-	Contents: Defeat the four celestial towers of the moon, and prepare for its wrath...
+	Contents: Defeat the four celestial towers of the moon [i:FragmentSolar][i:FragmentVortex][i:FragmentNebula][i:FragmentStardust], and prepare for its wrath...
 	Tooltip: Defeat the Celestial Invasion
 }
 
 DefeatSolarPillar: {
 	Title: Solar Pillar
-	Contents: Destroy the Solar Pillar, one of the seals of an ancient terrible tyrant.
+	Contents: Destroy the Solar Pillar, one of the seals of an ancient terrible tyrant. [i:FragmentSolar]
 	Tooltip: Defeat the Solar Pillar
 }
 
 DefeatVortexPillar: {
 	Title: Vortex Pillar
-	Contents: Destroy the Vortex Pillar, one of the seals of an ancient terrible tyrant.
+	Contents: Destroy the Vortex Pillar, one of the seals of an ancient terrible tyrant. [i:FragmentVortex]
 	Tooltip: Defeat the Vortex Pillar
 }
 
 DefeatNebulaPillar: {
 	Title: Nebula Pillar
-	Contents: Defeat the Nebula Pillar, one of the seals of an ancient terrible tyrant.
+	Contents: Defeat the Nebula Pillar, one of the seals of an ancient terrible tyrant. [i:FragmentNebula]
 	Tooltip: Defeat the Nebula Pillar
 }
 
 DefeatStardustPillar: {
 	Title: Stardust Pillar
-	Contents: Defeat the Stardust Pillar, one of the seals of an ancient terrible tyrant.
+	Contents: Defeat the Stardust Pillar, one of the seals of an ancient terrible tyrant. [i:FragmentStardust]
 	Tooltip: Defeat the Stardust Pillar
 }
 

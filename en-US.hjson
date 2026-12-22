@@ -16,5 +16,12 @@ Mods: {
 				TownNPCDialogueName: the Spider Nest Biome
 			}
 		}
+
+		Items: {
+			NPCNameplate: {
+				DisplayName: NPC Nameplate
+				Tooltip: ""
+			}
+		}
 	}
 }

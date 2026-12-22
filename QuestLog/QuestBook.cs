@@ -31,24 +31,12 @@ namespace QuestBooks.QuestLog
 
         /// <summary>
         /// The completion progres of this quest book.<br/>
-        /// 0f is no quests completed, and 1f is all quests completed.<br/>
+        /// 0f is no quests completed, and 1f is all quests completed. Each quest counts once, even when it appears in several chapters.<br/>
         /// <c>float.NaN</c> is returned for quest books that contain no quests in any of their chapters.<br/>
         /// Pulls from <see cref="BasicChapter.QuestList"/>.
         /// </summary>
         [JsonIgnore]
-        public virtual float Progress
-        {
-            get
-            {
-                int applicableCount = 0;
-                float totalProgress = Chapters
-                    .Where(x => !float.IsNaN(x.Progress))
-                    .Select(x => { applicableCount++; return x; })
-                    .Sum(x => x.Progress);
-
-                return applicableCount > 0 ? totalProgress / applicableCount : float.NaN;
-            }
-        }
+        public virtual float Progress => Utilities.Utils.CompletionRatio(QuestList);
 
         /// <summary>
         /// Whether or not all quests in all chapters of this quest book are complete.<br/>
@@ -91,8 +79,27 @@ namespace QuestBooks.QuestLog
             if (!IsUnlocked())
                 return;
 
-            spriteBatch.DrawProgressBanner(designatedArea.Center() + new Vector2(58f, -30f) * scale, Progress, scale);
+            spriteBatch.DrawProgressBanner(ProgressBannerPosition(designatedArea, scale), Progress, scale);
         }
+
+        /// <summary>
+        /// The top-left corner of this book's progress banner on its entry in the library. Used by <see cref="DrawProgress"/> and <see cref="ProgressBannerArea"/>.
+        /// </summary>
+        public virtual Vector2 ProgressBannerPosition(Rectangle designatedArea, float scale) => designatedArea.Center() + new Vector2(58f, -30f) * scale;
+
+        /// <summary>
+        /// The area of this book's progress banner, for hovering it, or <see langword="null"/> while no banner is shown.
+        /// Override this alongside <see cref="DrawProgress"/> if you draw the banner somewhere else.
+        /// </summary>
+        public virtual Rectangle? ProgressBannerArea(Rectangle designatedArea, float scale) =>
+            IsUnlocked() && !float.IsNaN(Progress) ? Utilities.Utils.ProgressBannerBounds(ProgressBannerPosition(designatedArea, scale), scale) : null;
+
+        /// <summary>
+        /// The hover text of this book's progress banner: how many quests across all its chapters are complete, out of how many.
+        /// Each quest counts once, even when it appears in several chapters, and hidden quests don't count.
+        /// </summary>
+        [JsonIgnore]
+        public virtual string ProgressTooltip => Utilities.Utils.ProgressBannerTooltip(QuestList);
 
         /// <summary>
         /// Performs the default drawing behavior of for this <see cref="TabBook"/>. Assigns colors and calls <see cref="DrawBasicBook(SpriteBatch, string, Color, Color, Color, Rectangle, float)"/>.

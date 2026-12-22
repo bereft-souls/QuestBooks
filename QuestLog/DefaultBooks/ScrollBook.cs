@@ -36,15 +36,9 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
         }
 
         /// <summary>
-        /// Draws the progress banner like <see cref="QuestChapter.DrawProgress"/>, 6 pixels higher because this scroll's paper starts higher than <see cref="ScrollChapter"/>'s.
+        /// Places the progress banner like <see cref="QuestChapter.ProgressBannerPosition"/>, 6 pixels higher because this scroll's paper starts higher than <see cref="ScrollChapter"/>'s.
         /// </summary>
-        public override void DrawProgress(SpriteBatch spriteBatch, Rectangle designatedArea, float scale)
-        {
-            if (!IsUnlocked())
-                return;
-
-            spriteBatch.DrawProgressBanner(designatedArea.Center() + new Vector2(54f, -32f) * scale, Progress, scale);
-        }
+        public override Vector2 ProgressBannerPosition(Rectangle designatedArea, float scale) => designatedArea.Center() + new Vector2(54f, -32f) * scale;
 
         /// <summary>
         /// Draws the notification indicator where <see cref="QuestChapter.DrawNotification"/> places it.

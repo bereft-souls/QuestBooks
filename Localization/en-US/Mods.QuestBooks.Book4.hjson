@@ -11,59 +11,60 @@ Chapter0: {
 
 	CraftFurnace: {
 		Title: Hot Topic
-		Contents: Craft a Furnace, capable of smelting ores into bars, alloying bricks and more!
+		Contents: Craft a Furnace [i:Furnace], capable of smelting ores into bars, alloying bricks and more!
 		Tooltip: Craft a Furnace
 	}
 
 	CraftAnvil: {
 		Title: Heavy Metal
-		Contents: Craft an Anvil, enabling you to smith tools and weaponry using metal bars!
-		Tooltip: Craft an Iron Anvil
+		Contents: Craft [iron:Article] [iron:Anvil] [iron:AnvilIcon], enabling you to smith tools and weaponry using metal bars!
+		Tooltip: Craft [iron:Article] [iron:Anvil]
 	}
 
 	CraftSawmill: {
 		Title: Sawed-on
-		Contents: Construct a Sawmill, an advanced woodworking device capable of crafting plenty of furniture and some utility pieces.
+		Contents: Construct a Sawmill [i:Sawmill], an advanced woodworking device capable of crafting plenty of furniture and some utility pieces.
 		Tooltip: Craft a Sawmill
 	}
 
 	CraftLoom: {
 		Title: A Looming Feeling
-		Contents: Craft a Loom, a device letting you craft Silk from cobwebs, and use it for various stitching activities!
+		Contents: Craft a Loom [i:Loom], a device letting you craft Silk [i:Silk] from cobwebs [i:Cobweb], and use it for various stitching activities!
 		Tooltip: Craft a Loom
 	}
 
 	CraftBed: {
 		Title: Urgh... 5 More Minutes, Mom
-		Contents:
-			'''
-			Construct a Bed using silk and wood at a Sawmill.
-			Beds allow you to change your spawn point and to rapidly advance time while sleeping in them!
-			'''
+		Contents: Construct a Bed [i:Bed] using silk and wood at a Sawmill.
 		Tooltip: Craft a Bed
 	}
 
 	CraftSink: {
 		Title: Let That Sink In
-		Contents: There are some recipes that require you to be near pools of different liquids, so craft yourself a Sink to have a water source for any craft!
+		Contents: There are some recipes that require you to be near pools of different liquids, so craft yourself a Sink [i:WoodenSink] to have a water source for any craft!
 		Tooltip: Craft a Sink
 	}
 
 	CraftCauldron: {
 		Title: On Today's Menu: Cauldron Surprise
-		Contents: Construct a Cooking Pot, with which you can make plenty of food recipes!
+		Contents: Construct a Cooking Pot [i:CookingPot], with which you can make plenty of food recipes!
 		Tooltip: Craft a Cauldron
 	}
 
 	GetHellforge: {
 		Title: Scorching Subject
-		Contents: Obtain the Hellforge, a demonic furnace capable of smelting even tougher metals!
+		Contents:
+			'''
+			Obtain the Hellforge [i:Hellforge], a demonic furnace capable of smelting even tougher metals!
+
+			They're often found in the ruined houses of the Underworld.
+			'''
 		Tooltip: Obtain a Hellforge
 	}
 
 	GetAlchemyStation: {
 		Title: Advanced Alchemy
-		Contents: Acquire an Alchemy Table deep within the Dungeon, a special brewing station that can salvage some of the recipe cost of anything it crafts!
+		Contents: Acquire an Alchemy Table [i:AlchemyTable] deep within the Dungeon, a special brewing station that can salvage some of the recipe cost of anything it crafts!
 		Tooltip: Obtain an Alchemy Table
 	}
 
@@ -71,52 +72,40 @@ Chapter0: {
 		Title: Tinker-belle
 		Contents:
 			'''
-			Purchase and place down a Tinkerer's Workshop.
-			This workshop allows you to combine certain accessories together to make even stronger equipment!
+			Purchase and place down a Tinkerer's Workshop. [i:TinkerersWorkshop]
+
+			The Goblin Tinkerer sells it.
 			'''
 		Tooltip: Buy a Tinkerer's Workshop
 	}
 
 	PlaceBottle: {
 		Title: Novice Brewing
-		Contents: Craft and place down a Bottle on a platform or table of any kind, enabling you to make potions!
+		Contents: Craft and place down a Bottle [i:Bottle] on a platform or table of any kind, enabling you to make potions! [i:LesserHealingPotion]
 		Tooltip: Place a Bottle on a platform
 	}
 
 	BuySafe: {
 		Title: Safely Secured
-		Contents:
-			'''
-			Purchase a Safe from the Merchant.
-			Safes are another private and personal storage space, separate from the Piggy Bank, that can be placed on any surface.
-			'''
+		Contents: Purchase a Safe [i:Safe] from the Merchant.
 		Tooltip: Buy a Safe
 	}
 
 	BuyPiggyBank: {
 		Title: Little Savings Jar
-		Contents:
-			'''
-			Purchase a Piggy Bank from the Merchant, a private and personal inventory space.
-			Money placed within the piggy bank will still be available whenever you buy anything, but will also be safe from getting lost when you die!
-			'''
+		Contents: Purchase a Piggy Bank [i:PiggyBank] from the Merchant, a private and personal inventory space.
 		Tooltip: Buy a Piggy Bank
 	}
 
 	BuyDefendersForge: {
 		Title: Defending Your Stash
-		Contents: Purchase a Defender's Forge from the Tavernkeep, a private and personal storage space separate from the Piggy Bank.
+		Contents: Purchase a Defender's Forge [i:DefendersForge] from the Tavernkeep, a private and personal storage space separate from the Piggy Bank.
 		Tooltip: Buy a Defender's Forge
 	}
 
 	CraftVoidBag: {
 		Title: Personal Dimensional Pocket
-		Contents:
-			'''
-			Construct a Void Vault and craft a Void Bag.
-			The Void Vault is another private and personal storage space, separate from the rest.
-			Uniquely, a Void Vault will be connected to a player's Void Bag, allowing you to access it from anywhere and for the bag to collect items directly into it if the player's inventory is full!
-			'''
+		Contents: Construct a Void Vault [i:VoidVault] and craft a Void Bag. [i:VoidLens]
 		Tooltip: Craft a Void Bag
 	}
 
@@ -131,29 +120,25 @@ Chapter0: {
 
 	CraftHardmodeFurnace: {
 		Title: Fantastical Matter
-		Contents: Construct [hardmodeore3:Article] [hardmodeore3:Forge] using the bare ores, allowing you to smelt them and much more!
+		Contents: Construct [hardmodeore3:Article] [hardmodeore3:Forge] [hardmodeore3:ForgeIcon] using the bare ores, allowing you to smelt them and much more!
 		Tooltip: Craft [hardmodeore3:Article] [hardmodeore3:Forge]
 	}
 
 	BuyAutohammer: {
 		Title: Autonomous Hammer Time!
-		Contents:
-			'''
-			Purchase the Autohammer from the Truffle after the defeat of Plantera.
-			The Autohammer is a specialized device capable of alloying Chlorophyte together with Glowing Mushrooms into a marvelous alloy called Shroomite.
-			'''
+		Contents: Purchase the Autohammer [i:Autohammer] from the Truffle after the defeat of Plantera.
 		Tooltip: Buy an Autohammer
 	}
 
 	CraftChlorophyteExtractinator: {
 		Title: Behold! My Chlor-extractinator-inator!
-		Contents: Reinforce an Extractinator with Chlorophyte to get the Chlorophyte Extractinator, a stronger machine capable of some special new features, like cleansing infected blocks or converting materials into an alternate version...
+		Contents: Reinforce an Extractinator with Chlorophyte to get the Chlorophyte Extractinator [i:ChlorophyteExtractinator], a stronger machine capable of some special new features, like cleansing infected blocks or converting materials into an alternate version...
 		Tooltip: Craft a Chlorophyte Extractinator
 	}
 
 	GetAncientManipulator: {
 		Title: Ancient Doomscrafter
-		Contents: Place down the Ancient Manipulator, the Cultists' enchanted apparatus capable of crafting celestial items.
+		Contents: Place down the Ancient Manipulator [i:LunarCraftingStation], the Cultists' enchanted apparatus capable of crafting celestial items.
 		Tooltip: Obtain an Ancient Manipulator
 	}
 
@@ -169,23 +154,13 @@ Chapter1: {
 
 	BuildTown: {
 		Title: Town Skylines
-		Contents:
-			'''
-			Establish your first town by having 3 Townsfolk move in close vicinity to each other!
-
-			Towns drastically reduce the spawn rate of enemies around them, and the townsfolk will influence each other's happiness.
-			'''
+		Contents: Establish your first town by having 3 Townsfolk move in close vicinity to each other!
 		Tooltip: Have 3 housed townsfolk living near each other
 	}
 
 	HouseGuide: {
 		Title: Guiding the Way
-		Contents:
-			'''
-			Have the Guide move into one of your towns!
-
-			They've been waiting for one from the beginning.
-			'''
+		Contents: Have the Guide [npc:Guide] move into one of your towns!
 		Tooltip: House the Guide
 	}
 
@@ -199,7 +174,7 @@ Chapter1: {
 		Title: Need a Medic!
 		Contents:
 			'''
-			Have the Nurse move into one of your towns!
+			Have the Nurse [npc:Nurse] move into one of your towns!
 
 			She'll come around once you have more health and the Merchant has moved in as well.
 			'''
@@ -208,7 +183,7 @@ Chapter1: {
 
 	InteractNurse: {
 		Title: The Frequent Flyer
-		Contents: Spend at least 1 gold being treated by the Nurse.
+		Contents: Spend at least 1 gold [i:GoldCoin] being treated by the Nurse.
 		Tooltip: Spend 1 gold on healing from the Nurse
 	}
 
@@ -216,7 +191,7 @@ Chapter1: {
 		Title: Rope? Torches? Knives?
 		Contents:
 			'''
-			Have the Merchant move into one of your towns!
+			Have the Merchant [npc:Merchant] move into one of your towns!
 
 			He'll come around once you have enough savings to afford his wares.
 			'''
@@ -225,11 +200,7 @@ Chapter1: {
 
 	BuyBugNet: {
 		Title: I'm Ready! I'm Ready!
-		Contents:
-			'''
-			Purchase a Bug Net from the Merchant, with which you can catch plenty of critters and bugs to use as fishing bait.
-			It seems like it could be upgraded further...
-			'''
+		Contents: Purchase a Bug Net [i:BugNet] from the Merchant, with which you can catch plenty of critters and bugs to use as fishing bait.
 		Tooltip: Buy a Bug Net
 	}
 
@@ -237,7 +208,7 @@ Chapter1: {
 		Title: Miner's Favorites
 		Contents:
 			'''
-			Have the Demolitionist move into one of your towns!
+			Have the Demolitionist [npc:Demolitionist] move into one of your towns!
 
 			He'll move in once you've acquired any explosive tool.
 			'''
@@ -248,7 +219,7 @@ Chapter1: {
 		Title: How Colorful!
 		Contents:
 			'''
-			Have the Dye Trader move into one of your towns!
+			Have the Dye Trader [npc:DyeTrader] move into one of your towns!
 
 			He'll move in once you've acquired a Dye or dye-making item, and at least 3 other tenants have arrived.
 			'''
@@ -257,7 +228,7 @@ Chapter1: {
 
 	InteractDyeTrader: {
 		Title: Peculiar Pigments
-		Contents: Trade a Strange Plant to the Dye Trader in exchange for a random special dye.
+		Contents: Trade a Strange Plant [i:StrangePlant1] to the Dye Trader in exchange for a random special dye.
 		Tooltip: Trade a strange plant to the Dye Trader
 	}
 
@@ -265,7 +236,7 @@ Chapter1: {
 		Title: Fishing Fin-atic
 		Contents:
 			'''
-			Have the Angler move into one of your towns!
+			Have the Angler [npc:Angler] move into one of your towns!
 
 			Once found floating in the Ocean, they'll move into a vacant house.
 			'''
@@ -276,7 +247,7 @@ Chapter1: {
 		Title: Were-fox
 		Contents:
 			'''
-			Have the Zoologist move into one of your towns!
+			Have the Zoologist [npc:BestiaryGirl] move into one of your towns!
 
 			She'll arrive once at least 10% of your Bestiary has been unlocked.
 			'''
@@ -287,7 +258,7 @@ Chapter1: {
 		Title: Nature's Guardian
 		Contents:
 			'''
-			Have the Dryad move into one of your towns!
+			Have the Dryad [npc:Dryad] move into one of your towns!
 
 			She'll move in once a great evil force has been defeated.
 			'''
@@ -298,7 +269,7 @@ Chapter1: {
 		Title: Buckets of Paint
 		Contents:
 			'''
-			Have the Painter move into one of your towns!
+			Have the Painter [npc:Painter] move into one of your towns!
 
 			He'll move in when at least 8 other tenants have moved into your towns.
 			'''
@@ -309,7 +280,7 @@ Chapter1: {
 		Title: Four!
 		Contents:
 			'''
-			Have the Golfer move into one of your towns!
+			Have the Golfer [npc:Golfer] move into one of your towns!
 
 			Once found golfing in the Underground Desert, he'll move into a vacant house.
 			'''
@@ -320,7 +291,7 @@ Chapter1: {
 		Title: Guns Blazing
 		Contents:
 			'''
-			Have the Arms Dealer move into one of your towns!
+			Have the Arms Dealer [npc:ArmsDealer] move into one of your towns!
 
 			He'll move in once you acquire any firearm.
 			'''
@@ -331,7 +302,7 @@ Chapter1: {
 		Title: Another Round on the House!
 		Contents:
 			'''
-			Have the Tavernkeep move into one of your towns!
+			Have the Tavernkeep [npc:DD2Bartender] move into one of your towns!
 
 			Once found passed out somewhere in the world after the defeat of the [evil:Boss], he'll move into a vacant house.
 			'''
@@ -342,7 +313,7 @@ Chapter1: {
 		Title: Livin' With Style
 		Contents:
 			'''
-			Have the Stylist move into one of your towns!
+			Have the Stylist [npc:Stylist] move into one of your towns!
 
 			Once rescued from a Spider's Nest, she'll move into a vacant house.
 			'''
@@ -353,7 +324,7 @@ Chapter1: {
 		Title: shtinker.
 		Contents:
 			'''
-			Have the Goblin Tinkerer move into one of your towns!
+			Have the Goblin Tinkerer [npc:GoblinTinkerer] move into one of your towns!
 
 			After the defeat of the Goblin Army, you may find him tied down somewhere in the Caverns.
 			'''
@@ -364,9 +335,9 @@ Chapter1: {
 		Title: Rocket Science
 		Contents:
 			'''
-			Purchase the Rocket Boots, a great accessory allowing short flight.
+			Purchase the Rocket Boots [i:RocketBoots], a great accessory allowing short flight.
 
-			Could work as a great base for a legendary pair of boots...
+			The Goblin Tinkerer sells them.
 			'''
 		Tooltip: Buy Rocket Boots
 	}
@@ -375,7 +346,7 @@ Chapter1: {
 		Title: Unconventional Medicine
 		Contents:
 			'''
-			Have the Witch Doctor move into one of your towns!
+			Have the Witch Doctor [npc:WitchDoctor] move into one of your towns!
 
 			They'll move in after the defeat of the Jungle Matriarch.
 			'''
@@ -384,12 +355,7 @@ Chapter1: {
 
 	BuyImbuingStation: {
 		Title: Flask, and You Shall Receive
-		Contents:
-			'''
-			Purchase an Imbuing Station from the Witch Doctor.
-
-			The Imbuing Station can be used to craft special Flasks, which coat all Melee and Whip weapons with a specific debuff.
-			'''
+		Contents: Purchase an Imbuing Station [i:ImbuingStation] from the Witch Doctor.
 		Tooltip: Buy an Imbuing Station
 	}
 
@@ -397,7 +363,7 @@ Chapter1: {
 		Title: Chipping In With Style
 		Contents:
 			'''
-			Have the Clothier move into one of your towns!
+			Have the Clothier [npc:Clothier] move into one of your towns!
 
 			He'll move in after the Old Man's Curse at the Dungeon has been lifted.
 			'''
@@ -408,7 +374,7 @@ Chapter1: {
 		Title: Mechanical Mastermind
 		Contents:
 			'''
-			Have the Mechanic move into one of your towns!
+			Have the Mechanic [npc:Mechanic] move into one of your towns!
 
 			Once rescued from the Dungeon, she'll move into a vacant house.
 			'''
@@ -417,7 +383,7 @@ Chapter1: {
 
 	BuyTeleporter: {
 		Title: WAAAARRRPPZZOONNE!!!!
-		Contents: Purchase a pair of Teleporters from the Mechanic, and connect them together with wiring to teleport between them instantly!
+		Contents: Purchase a pair of Teleporters [i:Teleporter] from the Mechanic, and connect them together with wiring [i:Wire] to teleport between them instantly!
 		Tooltip: Buy a pair of Teleporters
 	}
 
@@ -425,7 +391,7 @@ Chapter1: {
 		Title: Let's Get This Party Started!
 		Contents:
 			'''
-			Have the Party Girl move into one of your towns!
+			Have the Party Girl [npc:PartyGirl] move into one of your towns!
 
 			She'll eventually move in once you have enough tenants to throw parties!
 			'''
@@ -434,18 +400,13 @@ Chapter1: {
 
 	ThrowParty: {
 		Title: Jolly Jamboree
-		Contents: What you're celebrating doesn't matter, just throw a party already!
+		Contents: What you're celebrating doesn't matter, just throw a party already! [i:PartyPresent]
 		Tooltip: Have a party
 	}
 
 	InteractPartyGirl: {
 		Title: The Cake Is a Truth
-		Contents:
-			'''
-			Talk with the Party Girl during a Party to get a sweet slice of cake!
-
-			Cake can be placed down and used as a short but potent movement and mining speed buff.
-			'''
+		Contents: Talk with the Party Girl during a Party to get a sweet slice of cake! [i:SliceOfCake]
 		Tooltip: Talk to the Party Girl during a party
 	}
 
@@ -453,7 +414,7 @@ Chapter1: {
 		Title: Hocus Pocus
 		Contents:
 			'''
-			Have the Wizard move into one of your towns!
+			Have the Wizard [npc:Wizard] move into one of your towns!
 
 			Once found in the Caverns, he'll move into a vacant house.
 			'''
@@ -464,7 +425,7 @@ Chapter1: {
 		Title: A Tenant's Greatest Nightmare
 		Contents:
 			'''
-			Have the Tax Collector move into one of your towns!
+			Have the Tax Collector [npc:TaxCollector] move into one of your towns!
 
 			After purifying the Tortured Soul in the Underworld, he'll move into a vacant house.
 			'''
@@ -475,7 +436,7 @@ Chapter1: {
 		Title: Rent Is Due
 		Contents:
 			'''
-			Have the Tax Collector accumulate 25 gold at once for you to collect.
+			Have the Tax Collector accumulate 25 gold [i/s25:GoldCoin] at once for you to collect.
 
 			Tip: His maximum capacity will increase or decrease based on his happiness, so make sure he's content!
 			'''
@@ -484,7 +445,7 @@ Chapter1: {
 
 	HouseTruffle: {
 		Title: It Can Talk?!
-		Contents: Build a house in a surface mushroom biome and have the Truffle move in.
+		Contents: Build a house in a surface mushroom biome [i:GlowingMushroom] and have the Truffle [npc:Truffle] move in.
 		Tooltip: House the Truffle
 	}
 
@@ -492,7 +453,7 @@ Chapter1: {
 		Title: All Aboard!
 		Contents:
 			'''
-			Have the Pirate move into one of your towns!
+			Have the Pirate [npc:Pirate] move into one of your towns!
 
 			After the defeat of the Pirate Invasion, this Pirate will move into a vacant house.
 			'''
@@ -503,7 +464,7 @@ Chapter1: {
 		Title: Cogworks and Steam
 		Contents:
 			'''
-			Have the Steampunker move into one of your towns!
+			Have the Steampunker [npc:Steampunker] move into one of your towns!
 
 			She'll move in after a great mechanical terror has been defeated.
 			'''
@@ -512,7 +473,7 @@ Chapter1: {
 
 	FlyKwadRacer: {
 		Title: Kwad Racing!
-		Contents: Fly a Kwad Racer into outer space.
+		Contents: Fly a Kwad Racer [i:JimsDrone] into outer space.
 		Tooltip: Fly a Kwad Racer to the top of the world
 	}
 
@@ -520,7 +481,7 @@ Chapter1: {
 		Title: Beep Boop
 		Contents:
 			'''
-			Have the Cyborg move into one of your towns!
+			Have the Cyborg [npc:Cyborg] move into one of your towns!
 
 			He'll move in once a giant floral menace has been defeated.
 			'''
@@ -531,10 +492,9 @@ Chapter1: {
 		Title: Welcome Home, Your Highness
 		Contents:
 			'''
-			Have the Princess move into one of your towns!
+			Have the Princess [npc:Princess] move into one of your towns!
 
 			She'll happily move in once you have housed every possible tenant.
-			She gets along with everyone!
 			'''
 		Tooltip: House the Princess
 	}
@@ -547,55 +507,55 @@ Chapter1: {
 
 	InteractTravellingMerchant: {
 		Title: Occasional Wares
-		Contents: Buy from the Traveling Merchant, who occasionally visits one of your towns with different items to buy each time!
+		Contents: Buy from the Traveling Merchant [npc:TravellingMerchant], who occasionally visits one of your towns with different items to buy each time!
 		Tooltip: Buy something from the Traveling Merchant
 	}
 
 	PlaceCavernsPylon: {
 		Title: Caverns Pylon
-		Contents: Establish a town in the Caverns and construct a functioning Pylon in it.
+		Contents: Establish a town in the Caverns and construct a functioning Pylon [i:TeleportationPylonUnderground] in it.
 		Tooltip: Place a Cavern Pylon
 	}
 
 	PlaceForestPylon: {
 		Title: Forest Pylon
-		Contents: Establish a town in the Forest and construct a functioning Pylon in it.
+		Contents: Establish a town in the Forest and construct a functioning Pylon [i:TeleportationPylonPurity] in it.
 		Tooltip: Place a Forest Pylon
 	}
 
 	PlaceJunglePylon: {
 		Title: Jungle Pylon
-		Contents: Establish a town in the Jungle and construct a functioning Pylon in it.
+		Contents: Establish a town in the Jungle and construct a functioning Pylon [i:TeleportationPylonJungle] in it.
 		Tooltip: Place a Jungle Pylon
 	}
 
 	PlaceTundraPylon: {
 		Title: Tundra Pylon
-		Contents: Establish a town in the Snow Biome and construct a functioning Pylon in it.
+		Contents: Establish a town in the Snow Biome and construct a functioning Pylon [i:TeleportationPylonSnow] in it.
 		Tooltip: Place a Snow Pylon
 	}
 
 	PlaceSurfaceMushroomPylon: {
 		Title: Surface Mushroom Pylon
-		Contents: Establish a town in a Mushroom Biome and construct a functioning Pylon in it.
+		Contents: Establish a town in a Mushroom Biome and construct a functioning Pylon [i:TeleportationPylonMushroom] in it.
 		Tooltip: Place a Mushroom Pylon
 	}
 
 	PlaceHallowedPylon: {
 		Title: Hallow Pylon
-		Contents: Establish a town in the Hallow and construct a functioning Pylon in it.
+		Contents: Establish a town in the Hallow and construct a functioning Pylon [i:TeleportationPylonHallow] in it.
 		Tooltip: Place a Hallow Pylon
 	}
 
 	PlaceOceanPylon: {
 		Title: Ocean Pylon
-		Contents: Establish a town in the Ocean and construct a functioning Pylon in it.
+		Contents: Establish a town in the Ocean and construct a functioning Pylon [i:TeleportationPylonOcean] in it.
 		Tooltip: Place an Ocean Pylon
 	}
 
 	PlaceDesertPylon: {
 		Title: Desert Pylon
-		Contents: Establish a town in the Desert and construct a functioning Pylon in it.
+		Contents: Establish a town in the Desert and construct a functioning Pylon [i:TeleportationPylonDesert] in it.
 		Tooltip: Place a Desert Pylon
 	}
 
@@ -613,7 +573,7 @@ Chapter1: {
 
 	PlaceUniversalPylon: {
 		Title: Universal Pylon
-		Contents: Purchase and construct the Universal Pylon, which can be placed anywhere and hook up to the Pylon network without any town requirement.
+		Contents: Purchase and construct the Universal Pylon [i:TeleportationPylonVictory], which can be placed anywhere and hook up to the Pylon network without any town requirement.
 		Tooltip: Place a Universal Pylon
 	}
 
@@ -621,9 +581,9 @@ Chapter1: {
 		Title: Quiet Neighborhood
 		Contents:
 			'''
-			Enter a misty graveyard filled with the surly dead.
+			Enter a misty graveyard [i:Tombstone] filled with the surly dead.
 
-			Graveyards can spawn night mobs and special enemies, and certain tenants may sell new items within them!
+			A graveyard forms wherever enough tombstones are gathered together.
 			'''
 		Tooltip: Enter a Graveyard
 	}
@@ -636,7 +596,7 @@ Chapter1: {
 
 	InteractTownPet: {
 		Title: Feeling Petty
-		Contents: Deliver headpats to the town pet.
+		Contents: Deliver headpats to the town pet. [npc:TownCat][npc:TownDog][npc:TownBunny]
 		Tooltip: Pet a Town Pet
 	}
 
@@ -648,7 +608,7 @@ Chapter1: {
 
 	CombatTownNPCs: {
 		Title: Training Day
-		Contents: Get your villagers fully combat ready.
+		Contents: Get your villagers fully combat ready. [i:CombatBook][i:CombatBookVolumeTwo]
 		Tooltip: Use both Advanced Combat Techniques books
 	}
 
@@ -656,7 +616,7 @@ Chapter1: {
 		Title: Bloody Adorable
 		Contents:
 			'''
-			Bring the Surly Slime into one of your towns!
+			Bring the Surly Slime [npc:TownSlimeRed] into one of your towns!
 
 			The Surly Slime can be fished up during a Blood Moon.
 			'''
@@ -667,11 +627,9 @@ Chapter1: {
 		Title: The Majesty and the Frog
 		Contents:
 			'''
-			Bring the Mystic Slime into one of your towns!
+			Bring the Mystic Slime [npc:TownSlimePurple] into one of your towns!
 
-			Using Purification Powder, find a Mystic Frog in the Jungle and cure the Mystic Slime of their unfortunate circumstance!
-
-			The process does not involve a kiss, however...
+			Using Purification Powder [i:PurificationPowder], find a Mystic Frog in the Jungle and cure the Mystic Slime of their unfortunate circumstance!
 			'''
 		Tooltip: House the Mystic Slime
 	}
@@ -680,9 +638,9 @@ Chapter1: {
 		Title: Adorable Recruit
 		Contents:
 			'''
-			Bring a Squire Slime into one of your towns!
+			Bring a Squire Slime [npc:TownSlimeCopper] into one of your towns!
 
-			Recruit a slime by dropping them a copper helmet or shortsword.
+			Recruit a slime by dropping them a copper helmet [i:CopperHelmet] or shortsword. [i:CopperShortsword]
 			'''
 		Tooltip: House the Squire Slime
 	}
@@ -691,9 +649,9 @@ Chapter1: {
 		Title: Party Gooper
 		Contents:
 			'''
-			Bring the Cool Slime into one of your towns!
+			Bring the Cool Slime [npc:TownSlimeGreen] into one of your towns!
 
-			The Cool Slime is drawn to parties, and can hop into your vacant houses when one is ongoing!
+			The Cool Slime is drawn to parties [i:PartyPresent], and can hop into your vacant houses when one is ongoing!
 			'''
 		Tooltip: House the Cool Slime
 	}
@@ -702,9 +660,9 @@ Chapter1: {
 		Title: Clumsily Drifting
 		Contents:
 			'''
-			Bring the Clumsy Slime into one of your towns!
+			Bring the Clumsy Slime [npc:TownSlimeYellow] into one of your towns!
 
-			The Clumsy Slime can be found drifting around the space layer, hanging from a balloon.
+			The Clumsy Slime can be found drifting around the space layer, hanging from a balloon. [i:ShinyRedBalloon]
 			'''
 		Tooltip: House the Clumsy Slime
 	}
@@ -713,9 +671,9 @@ Chapter1: {
 		Title: Nerd Alert
 		Contents:
 			'''
-			Bring the Nerdy Slime into one of your towns!
+			Bring the Nerdy Slime [npc:TownSlimeBlue] into one of your towns!
 
-			The Nerdy Slime can be rescued from the coalesced body of King Slime.
+			The Nerdy Slime can be rescued from the coalesced body of King Slime [npc:KingSlime].
 			'''
 		Tooltip: House the Nerdy Slime
 	}
@@ -724,7 +682,7 @@ Chapter1: {
 		Title: Diva Alert
 		Contents:
 			'''
-			Bring the Diva Slime into one of your towns!
+			Bring the Diva Slime [npc:TownSlimeRainbow] into one of your towns!
 
 			Acquire some Sparkly Slime Balloons from the Queen Slime and find a way to bring them to life.
 
@@ -737,28 +695,28 @@ Chapter1: {
 		Title: Respect Your Elders
 		Contents:
 			'''
-			Bring the Elder Slime into one of your towns!
+			Bring the Elder Slime [npc:TownSlimeOld] into one of your towns!
 
-			The Elder Slime can be found stuck in a locked chest somewhere in the Caverns, be sure to always have a Golden Key in hand!
+			The Elder Slime can be found stuck in a locked chest somewhere in the Caverns, be sure to always have a Golden Key [i:GoldenKey] in hand!
 			'''
 		Tooltip: House the Elder Slime
 	}
 
 	UseCombatBook: {
 		Title: Bloody Training
-		Contents: Rarely fished up during a Blood Moon, the Advanced Combat Techniques book will strengthen all of your tenants permanently!
+		Contents: Rarely fished up during a Blood Moon, the Advanced Combat Techniques book [i:CombatBook] will strengthen all of your tenants permanently!
 		Tooltip: Use Advanced Combat Techniques
 	}
 
 	UseCombatBookVolumeTwo: {
 		Title: Shimmering Training
-		Contents: Shimmer a Spell Tome into Advanced Combat Techniques: Volume Two, and strengthen all of your tenants even further!
+		Contents: Shimmer a Spell Tome [i:SpellTome] into Advanced Combat Techniques: Volume Two [i:CombatBookVolumeTwo], and strengthen all of your tenants even further!
 		Tooltip: Use Advanced Combat Techniques: Volume Two
 	}
 
 	EnterSurfaceMushroom: {
 		Title: Funkytown
-		Contents: Build or encounter a glowing mushroom field above the surface.
+		Contents: Build or encounter a glowing mushroom field [i:GlowingMushroom] above the surface.
 		Tooltip: Enter a surface Glowing Mushroom biome
 	}
 
@@ -774,7 +732,7 @@ Chapter1: {
 			'''
 			Townsfolk have preferences for where they live and who they live with; chat with them to check their current happiness.
 
-			Unhappy townsfolk will raise their prices, while happy ones will lower them and will even sell the Pylon of the biome they reside in!
+			Unhappy townsfolk will raise their prices, while happy ones will lower them and will even sell the Pylon [i:TeleportationPylonPurity] of the biome they reside in!
 
 			Tip: Check the Bestiary to see which tenants prefer which biomes!
 			'''
@@ -785,7 +743,7 @@ Chapter1: {
 		Title: Pylons
 		Contents:
 			'''
-			Pylons are a special town apparatus, allowing you to blink between constructed towns with ease.
+			Pylons [i:TeleportationPylonPurity] are a special town apparatus, allowing you to blink between constructed towns with ease.
 
 			For a Pylon to function, you must place it in the correct biome with 2 satisfied residents nearby.
 
@@ -810,7 +768,7 @@ Chapter2: {
 			'''
 			Some tiles and furniture have more use than just looking cool.
 
-			Campfires boost your life regeneration, Sunflowers can lower mob spawn rates and more!
+			Campfires [i:Campfire] boost your life regeneration, Sunflowers [i:Sunflower] can lower mob spawn rates and more!
 
 			Be sure to litter those around whenever you need some extra help!
 			'''
@@ -819,30 +777,25 @@ Chapter2: {
 
 	CraftCampfire: {
 		Title: Bonfire Lit
-		Contents:
-			'''
-			Construct a campfire, providing considerable light and improving life regeneration in the area around it.
-
-			Tip: check the buff icons right below your hotbar to see whether it's applied!
-			'''
+		Contents: Construct a campfire [i:Campfire], providing considerable light and improving life regeneration in the area around it.
 		Tooltip: Craft a Campfire
 	}
 
 	CraftStarinaBottle: {
 		Title: Starry Shine
-		Contents: Craft a Star in a Bottle, a makeshift magical ornament that will hasten your mana regeneration!
+		Contents: Craft a Star in a Bottle [i:StarinaBottle], a makeshift magical ornament that will hasten your mana regeneration!
 		Tooltip: Craft a Star in a Bottle
 	}
 
 	CraftHeartLantern: {
 		Title: Healing Glow
-		Contents: Craft a Heart Lantern, a magical light source that hastens your life regeneration!
+		Contents: Craft a Heart Lantern [i:HeartLantern], a magical light source that hastens your life regeneration!
 		Tooltip: Craft a Heart Lantern
 	}
 
 	GetBastStatue: {
 		Title: Bastion of Defense
-		Contents: Acquire a Bast Statue, found within underground cabins in the underground desert or their sandstone chests.
+		Contents: Acquire a Bast Statue [i:CatBast], found within underground cabins in the underground desert or their sandstone chests.
 		Tooltip: Obtain a Bast Statue
 	}
 
@@ -859,41 +812,25 @@ Chapter2: {
 
 	BuyCrystalBall: {
 		Title: Pondering It
-		Contents:
-			'''
-			Acquire a Crystal Ball, available for purchase from the Wizard.
-			When used, the crystal ball will slightly increase all your Mage stats!
-			'''
+		Contents: Acquire a Crystal Ball [i:CrystalBall], available for purchase from the Wizard.
 		Tooltip: Buy a Crystal Ball
 	}
 
 	BuyAmmoBox: {
 		Title: Need More Bullets
-		Contents:
-			'''
-			Acquire an Ammo Box, occasionally sold by the Traveling Merchant.
-			When used, the ammo box will lower the chances of your Ranged weapons using up ammo!
-			'''
+		Contents: Acquire an Ammo Box [i:AmmoBox], occasionally sold by the Traveling Merchant.
 		Tooltip: Buy an Ammo Box
 	}
 
 	GetBewitchingTable: {
 		Title: Conjuring Spell
-		Contents:
-			'''
-			Acquire a Bewitching Table, found somewhere within the Dungeon.
-			When used, the table will grant a buff that increases your Minion slots by 1!
-			'''
+		Contents: Acquire a Bewitching Table [i:BewitchingTable], found somewhere within the Dungeon.
 		Tooltip: Obtain a Bewitching Table
 	}
 
 	GetSharpeningStation: {
 		Title: Grindin' 'til It's Perfect
-		Contents:
-			'''
-			Acquire a Sharpening Station, occasionally found within underground cabins in the Underground Jungle.
-			When used, the station will grant you increased Armor Penetration on all Melee hits!
-			'''
+		Contents: Acquire a Sharpening Station [i:SharpeningStation], occasionally found within underground cabins in the Underground Jungle.
 		Tooltip: Obtain a Sharpening Station
 	}
 
@@ -905,38 +842,25 @@ Chapter2: {
 
 	GetSundial: {
 		Title: I Don't Have All Day!
-		Contents:
-			'''
-			Acquire an Enchanted Sundial, a rare reward from fishing crates in Hardmode capable of fast-forwarding to the next day once a week or skipping Blood Moons!
-			If only you could transmute it into an Enchanted Moondial, as well...
-			'''
+		Contents: Acquire an Enchanted Sundial [i:Sundial], a rare reward from fishing crates in Hardmode capable of fast-forwarding to the next day once a week or skipping Blood Moons!
 		Tooltip: Obtain an Enchanted Sundial
 	}
 
 	GetAnyBanner: {
 		Title: Your Kind Are Not Welcome Here
-		Contents:
-			'''
-			Receive a Mob Banner for defeating 50 enemies of the same type.
-			When placed, they increase your damage towards the specified enemy and lessen the damage from them in a given area!
-			'''
+		Contents: Receive a Mob Banner [i:ZombieBanner] for defeating 50 enemies of the same type.
 		Tooltip: Place an enemy banner
 	}
 
 	CraftAsphalt: {
 		Title: My Way or the Highway
-		Contents: Buy a Blend-o-matic from the Steampunker and use it to craft Asphalt Blocks, which allow you to accelerate as long as you're walking on them!
+		Contents: Buy a Blend-o-matic [i:BlendOMatic] from the Steampunker and use it to craft Asphalt Blocks [i:AsphaltBlock], which allow you to accelerate as long as you're walking on them!
 		Tooltip: Craft Asphalt Blocks
 	}
 
 	BuildPlatforms: {
 		Title: Is This a Platformer Now?
-		Contents:
-			'''
-			Place a few rows of platforms to act as a makeshift arena.
-			Platforms are unique in allowing players to phase through and descend through them with ease, making them great for combat!
-			Some encounters are biome specific, so you may need to construct a few arenas of varying sizes based on the fight.
-			'''
+		Contents: Place a few rows of platforms [i:WoodPlatform] to act as a makeshift arena.
 		Tooltip: Build two rows of 75 platforms
 	}
 }

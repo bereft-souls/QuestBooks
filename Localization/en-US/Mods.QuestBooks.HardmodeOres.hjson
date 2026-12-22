@@ -1,6 +1,7 @@
 // Terms for the "hardmodeore1", "hardmodeore2" and "hardmodeore3" dynamic keys (registered in QuestBooksMod).
 // Each tier follows the ore the world picked when its first altars were smashed; "Unknown" is used until then.
 // In quest text, [hardmodeore1:Ore] reads Tier1.Cobalt.Ore, Tier1.Palladium.Ore or Tier1.Unknown.Ore below.
+// OreIcon, BarIcon and AnvilIcon/ForgeIcon are item glyphs; the Unknown entries show both possible items.
 // Article is "a" or "an" to suit the name, e.g. "[hardmodeore3:Article] [hardmodeore3:Forge]".
 // In localization keys and texture paths, [hardmodeore1] becomes "Cobalt", "Palladium" or "Unknown".
 // See QuestBooks.Systems.DynamicKeys.
@@ -12,6 +13,8 @@ Tier1: {
 		Ore: Cobalt Ore
 		Bar: Cobalt Bar
 		Bars: Cobalt Bars
+		OreIcon: "[i:CobaltOre]"
+		BarIcon: "[i:CobaltBar]"
 	}
 
 	Palladium: {
@@ -20,6 +23,8 @@ Tier1: {
 		Ore: Palladium Ore
 		Bar: Palladium Bar
 		Bars: Palladium Bars
+		OreIcon: "[i:PalladiumOre]"
+		BarIcon: "[i:PalladiumBar]"
 	}
 
 	Unknown: {
@@ -28,6 +33,8 @@ Tier1: {
 		Ore: Cobalt or Palladium Ore
 		Bar: Cobalt or Palladium Bar
 		Bars: Cobalt or Palladium Bars
+		OreIcon: "[i:CobaltOre][i:PalladiumOre]"
+		BarIcon: "[i:CobaltBar][i:PalladiumBar]"
 	}
 }
 
@@ -39,6 +46,9 @@ Tier2: {
 		Bar: Mythril Bar
 		Bars: Mythril Bars
 		Anvil: Mythril Anvil
+		OreIcon: "[i:MythrilOre]"
+		BarIcon: "[i:MythrilBar]"
+		AnvilIcon: "[i:MythrilAnvil]"
 	}
 
 	Orichalcum: {
@@ -48,6 +58,9 @@ Tier2: {
 		Bar: Orichalcum Bar
 		Bars: Orichalcum Bars
 		Anvil: Orichalcum Anvil
+		OreIcon: "[i:OrichalcumOre]"
+		BarIcon: "[i:OrichalcumBar]"
+		AnvilIcon: "[i:OrichalcumAnvil]"
 	}
 
 	Unknown: {
@@ -57,6 +70,9 @@ Tier2: {
 		Bar: Mythril or Orichalcum Bar
 		Bars: Mythril or Orichalcum Bars
 		Anvil: Mythril or Orichalcum Anvil
+		OreIcon: "[i:MythrilOre][i:OrichalcumOre]"
+		BarIcon: "[i:MythrilBar][i:OrichalcumBar]"
+		AnvilIcon: "[i:MythrilAnvil][i:OrichalcumAnvil]"
 	}
 }
 
@@ -68,6 +84,9 @@ Tier3: {
 		Bar: Adamantite Bar
 		Bars: Adamantite Bars
 		Forge: Adamantite Forge
+		OreIcon: "[i:AdamantiteOre]"
+		BarIcon: "[i:AdamantiteBar]"
+		ForgeIcon: "[i:AdamantiteForge]"
 	}
 
 	Titanium: {
@@ -77,6 +96,9 @@ Tier3: {
 		Bar: Titanium Bar
 		Bars: Titanium Bars
 		Forge: Titanium Forge
+		OreIcon: "[i:TitaniumOre]"
+		BarIcon: "[i:TitaniumBar]"
+		ForgeIcon: "[i:TitaniumForge]"
 	}
 
 	Unknown: {
@@ -86,5 +108,8 @@ Tier3: {
 		Bar: Adamantite or Titanium Bar
 		Bars: Adamantite or Titanium Bars
 		Forge: Adamantite or Titanium Forge
+		OreIcon: "[i:AdamantiteOre][i:TitaniumOre]"
+		BarIcon: "[i:AdamantiteBar][i:TitaniumBar]"
+		ForgeIcon: "[i:AdamantiteForge][i:TitaniumForge]"
 	}
 }

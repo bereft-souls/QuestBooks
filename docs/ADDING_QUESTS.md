@@ -147,11 +147,11 @@ You can also override `PostTextureDraw` to add some more draw logic on top of th
 
 ### Dynamic keys
 
-Quests can switch their icon and text with the world, such as the Corruption or Crimson, or the hardmode ores, using dynamic keys. A dynamic key is a named choice between several values; QuestBooks registers `evil` (`Corruption`, `Crimson`) and `hardmodeore1`-`3` (e.g. `Cobalt`, `Palladium`, `Unknown`), and other mods can register their own (see `RegisterDynamicKey` in [Other Uses](OTHER_USES.md)).
+Quests can switch their icon and text with the world, such as the Corruption or Crimson, or the hardmode ores, using dynamic keys. A dynamic key is a named choice between several values; QuestBooks registers `evil` (`Corruption`, `Crimson`), the world's pre-hardmode ores `copper`, `iron`, `silver` and `gold` (e.g. `Iron`, `Lead`), and `hardmodeore1`-`3` (e.g. `Cobalt`, `Palladium`, `Unknown`), and other mods can register their own (see `RegisterDynamicKey` in [Other Uses](OTHER_USES.md)).
 
 **Icons:** write `[key]` in a node's texture path and it is replaced with the active value. `Quests/Book1/Chapter0/CraftEvilBar_[evil]` loads `CraftEvilBar_Corruption` or `CraftEvilBar_Crimson`. Every value needs its own texture; if a variant has no art of its own, write the plain file name instead of using the token. This works for every texture of every element.
 
-**Text:** write `[key:Term]` in quest text (title, contents, tooltips, and jump tooltips) and it is replaced with that key's term for the active value. `Tooltip: Craft using [evil:Bars]` reads "Craft using Demonite Bars" or "Craft using Crimtane Bars". The terms for QuestBooks' keys are in `Mods.QuestBooks.WorldEvil.hjson` and `Mods.QuestBooks.HardmodeOres.hjson`; add new ones there for every value.
+**Text:** write `[key:Term]` in quest text (title, contents, tooltips, and jump tooltips) and it is replaced with that key's term for the active value. `Tooltip: Craft using [evil:Bars]` reads "Craft using Demonite Bars" or "Craft using Crimtane Bars". The terms for QuestBooks' keys are in `Mods.QuestBooks.WorldEvil.hjson`, `Mods.QuestBooks.WorldOres.hjson` and `Mods.QuestBooks.HardmodeOres.hjson`; add new ones there for every value.
 
 **Whole-line variants:** when a whole line differs, override the quest's key and use `[key]` in it:
 ```cs

@@ -57,6 +57,9 @@ public abstract class KillTileHook : GlobalTile
         if (fail || effectOnly)
             return;
 
+        if (WorldGen.generatingWorld)
+            return;
+
         var matches = Predicate?.Invoke(i, j, type) ?? true;
 
         if (!matches)

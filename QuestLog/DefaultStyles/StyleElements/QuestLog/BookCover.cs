@@ -33,6 +33,11 @@ namespace QuestBooks.QuestLog.DefaultStyles
                 LockMouse();
                 coverRectangleHovered = true;
 
+                // Completion across every book in the log, each quest counted once, like a book's banner
+                var logQuests = QuestManager.QuestBooks.SelectMany(b => b.QuestList).ToArray();
+                if (Utilities.Utils.CountCompletion(logQuests).total > 0)
+                    MouseTooltip = Utilities.Utils.ProgressBannerTooltip(logQuests);
+
                 if (LeftMouseJustReleased)
                 {
                     pageFlippingTimer = 45;

@@ -79,6 +79,9 @@ namespace QuestBooks.QuestLog.DefaultStyles
                 rectangle.Offset(0, (int)realBooksScrollOffset);
                 bool hovered = hoveringBooks && rectangle.Contains(mouseBooks) && SelectedElement is null;
 
+                if (hoveringBooks && SelectedElement is null && questBook.ProgressBannerArea(rectangle, TargetScale) is Rectangle banner && banner.Contains(mouseBooks))
+                    MouseTooltip = questBook.ProgressTooltip;
+
                 if (hovered && LeftMouseJustReleased && (questBook.IsUnlocked() || UseDesigner) && previousBookSwipeOffset == 0f)
                 {
                     QuestBook selectedBook = (SelectedBook == questBook) ? null : questBook;

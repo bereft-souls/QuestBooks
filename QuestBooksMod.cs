@@ -30,6 +30,35 @@ namespace QuestBooks
         {
             RegisterDynamicKey("evil", "Mods.QuestBooks.WorldEvil", () => WorldGen.crimson ? 1 : 0, "Corruption", "Crimson");
 
+            // The world's pre-hardmode ores, picked when it was generated, each named by its default metal
+            RegisterDynamicKey("copper", "Mods.QuestBooks.WorldOres.Copper", () => WorldGen.SavedOreTiers.Copper switch
+            {
+                TileID.Copper => 0,
+                TileID.Tin => 1,
+                _ => 2
+            }, "Copper", "Tin", "Unknown");
+
+            RegisterDynamicKey("iron", "Mods.QuestBooks.WorldOres.Iron", () => WorldGen.SavedOreTiers.Iron switch
+            {
+                TileID.Iron => 0,
+                TileID.Lead => 1,
+                _ => 2
+            }, "Iron", "Lead", "Unknown");
+
+            RegisterDynamicKey("silver", "Mods.QuestBooks.WorldOres.Silver", () => WorldGen.SavedOreTiers.Silver switch
+            {
+                TileID.Silver => 0,
+                TileID.Tungsten => 1,
+                _ => 2
+            }, "Silver", "Tungsten", "Unknown");
+
+            RegisterDynamicKey("gold", "Mods.QuestBooks.WorldOres.Gold", () => WorldGen.SavedOreTiers.Gold switch
+            {
+                TileID.Gold => 0,
+                TileID.Platinum => 1,
+                _ => 2
+            }, "Gold", "Platinum", "Unknown");
+
             RegisterDynamicKey("hardmodeore1", "Mods.QuestBooks.HardmodeOres.Tier1", () => WorldGen.SavedOreTiers.Cobalt switch
             {
                 TileID.Cobalt => 0,
@@ -220,7 +249,7 @@ namespace QuestBooks
         /// e.g. <c>[evil:Core]</c> reads <c>Mods.QuestBooks.WorldEvil.Corruption.Core</c> or <c>Mods.QuestBooks.WorldEvil.Crimson.Core</c>.<br/>
         /// <br/>
         /// Pass any text through <see cref="DynamicKeys.Apply(string)"/> to replace both kinds of token.
-        /// QuestBooks registers <c>evil</c>, <c>hardmodeore1</c>, <c>hardmodeore2</c> and <c>hardmodeore3</c>. You should call this inside of <see cref="Mod.Load"/>.
+        /// QuestBooks registers <c>evil</c>, <c>copper</c>, <c>iron</c>, <c>silver</c>, <c>gold</c>, <c>hardmodeore1</c>, <c>hardmodeore2</c> and <c>hardmodeore3</c>. You should call this inside of <see cref="Mod.Load"/>.
         /// </summary>
         /// <param name="name">The name used in tokens. Avoid chat tag names such as <c>i</c> or <c>c</c>, which would stop those tags working.</param>
         /// <param name="baseLocalizationPath">Where <c>[name:Term]</c> looks for terms.</param>

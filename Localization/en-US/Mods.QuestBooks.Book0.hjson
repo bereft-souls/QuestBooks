@@ -131,7 +131,7 @@ Chapter0: {
 			'''
 			From rain to starfalls to eclipses to snowman invasions, numerous events can take place in the world of Terraria.
 
-			[i:UmbrellaHat] Weather events: may occur randomly based on things like the current wind speed and can alter the types of mobs that spawn or states of things in the world.
+			[i:UmbrellaHat] Weather events: may occur randomly based on things like the wind speed, and can alter the types of mobs that spawn or states of things in the world.
 			[i:GoblinBattleStandard] Invasion events: may occur randomly or be invoked by the player, spawning legions of enemies the player must defeat to progress. Invasions only happen in certain locations (usually the world spawn) and don't affect the rest of the world.
 			[i:PartyBundleOfBalloonTile] Special events: certain events have special requirements to occur, like town parties!
 			'''
@@ -256,13 +256,13 @@ Chapter0: {
 			'''
 			The day and night cycle of the Terraria world refers to the rising and setting of the sun and moon, and the ways this can affect the world.
 
-			Some herbs [i:Daybloom] only bloom in the morning, some townsfolk only sell certain items at night, certain enemies only spawn during certain times, and so on.
+			Some herbs [i:Daybloom] only bloom in the morning, some townsfolk sell certain items only at night, certain enemies only spawn during certain times, so on.
 
 			Additionally, certain things only happen on specific moon phases!
 
 			Day begins at 4:30 AM, while night begins at 7:30 PM.
 
-			You can tell the time by crafting any kind of clock! [i:CopperWatch] [i:GrandfatherClock]
+			You can tell the time by crafting any kind of clock! [copper:WatchIcon] [i:GrandfatherClock]
 			'''
 		Tooltip: Info: Day/Night Cycle
 	}
@@ -275,7 +275,8 @@ Chapter0: {
 
 			Make sure to keep a close watch on your NPCs to ensure they aren't being overrun by the horde.
 
-			Keep an eye out for... eyes? And zombies!
+			Keep an eye out for... eyes? [npc:DemonEye]
+			And zombies! [npc:Zombie]
 			'''
 		Tooltip: Survive a full night
 	}
@@ -314,7 +315,7 @@ Chapter2: {
 		Title: Hard Mode
 		Contents:
 			'''
-			With the defeat of the Wall of Flesh, the ancient spirits of light and dark are now roaming free.
+			With the defeat of the Wall of Flesh, the ancient spirits of light and dark are now roaming free. [i:SoulofLight][i:SoulofNight]
 
 			It appears you're attracting more ominous and malevolent foes...
 

@@ -31,24 +31,12 @@ namespace QuestBooks.QuestLog
 
         /// <summary>
         /// The completion progress of this quest line.<br/>
-        /// 0f is no quests completed, and 1f is all quests completed.<br/>
+        /// 0f is no quests completed, and 1f is all quests completed. Each quest counts once however many displays it has.<br/>
         /// <c>float.NaN</c> is returned for quest lines with no quests in their elements.<br/>
         /// Pulls from <see cref="QuestList"/>.
         /// </summary>
         [JsonIgnore]
-        public virtual float Progress
-        {
-            get
-            {
-                int applicableCount = 0;
-                float totalComplete = QuestList
-                    .Select(x => { applicableCount++; return x; })
-                    .Where(x => x.Completed)
-                    .Count();
-
-                return applicableCount > 0 ? totalComplete / applicableCount : float.NaN;
-            }
-        }
+        public virtual float Progress => Utilities.Utils.CompletionRatio(QuestList);
 
         /// <summary>
         /// Whether or not all quests in this questline are complete.<br/>
@@ -128,8 +116,27 @@ namespace QuestBooks.QuestLog
             if (!IsUnlocked())
                 return;
 
-            spriteBatch.DrawProgressBanner(designatedArea.Center() + new Vector2(54f, -26f) * scale, Progress, scale);
+            spriteBatch.DrawProgressBanner(ProgressBannerPosition(designatedArea, scale), Progress, scale);
         }
+
+        /// <summary>
+        /// The top-left corner of this chapter's progress banner on its entry in the library. Used by <see cref="DrawProgress"/> and <see cref="ProgressBannerArea"/>.
+        /// </summary>
+        public virtual Vector2 ProgressBannerPosition(Rectangle designatedArea, float scale) => designatedArea.Center() + new Vector2(54f, -26f) * scale;
+
+        /// <summary>
+        /// The area of this chapter's progress banner, for hovering it, or <see langword="null"/> while no banner is shown.
+        /// Override this alongside <see cref="DrawProgress"/> if you draw the banner somewhere else.
+        /// </summary>
+        public virtual Rectangle? ProgressBannerArea(Rectangle designatedArea, float scale) =>
+            IsUnlocked() && !float.IsNaN(Progress) ? Utilities.Utils.ProgressBannerBounds(ProgressBannerPosition(designatedArea, scale), scale) : null;
+
+        /// <summary>
+        /// The hover text of this chapter's progress banner: how many of its quests are complete, out of how many.
+        /// Each quest counts once however many displays it has, and hidden quests don't count.
+        /// </summary>
+        [JsonIgnore]
+        public virtual string ProgressTooltip => Utilities.Utils.ProgressBannerTooltip(QuestList);
 
         /// <summary>
         /// Performs the default drawing behavior of for this <see cref="ScrollChapter"/>. Assigns colors and calls <see cref="DrawBasicChapter(SpriteBatch, string, Color, Color, Color, Rectangle, float)(SpriteBatch, string, Color, Color, Color, Rectangle, float)"/>.

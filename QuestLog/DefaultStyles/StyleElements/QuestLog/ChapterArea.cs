@@ -110,6 +110,9 @@ namespace QuestBooks.QuestLog.DefaultStyles
                 rectangle.Offset((int)xOffset, (int)realChaptersScrollOffset);
                 bool hovered = hoveringChapters && rectangle.Contains(mouseChapters) && SelectedElement is null;
 
+                if (hoveringChapters && SelectedElement is null && questLine.ProgressBannerArea(rectangle, TargetScale) is Rectangle banner && banner.Contains(mouseChapters))
+                    MouseTooltip = questLine.ProgressTooltip;
+
                 if (hovered && LeftMouseJustReleased && (questLine.IsUnlocked() || UseDesigner))// && questElementSwipeOffset == 0f)
                 {
                     QuestChapter selectedChapter = (questLine == SelectedChapter) ? null : questLine;

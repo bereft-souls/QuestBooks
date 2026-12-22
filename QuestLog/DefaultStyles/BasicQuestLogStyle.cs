@@ -128,6 +128,7 @@ namespace QuestBooks.QuestLog.DefaultStyles
 
             SetupTargets();
             QuestAssets.FadedEdges.Asset.Parameters["FadeDesignation"].SetValue(FadeDesignation);
+            QuestAssets.StraightEdges.Asset.Parameters["FadeDesignation"].SetValue(FadeDesignation);
         }
 
         public override void OnDeselect()
@@ -289,6 +290,20 @@ namespace QuestBooks.QuestLog.DefaultStyles
                 fadedEdges.Parameters["FadeLeft"].SetValue(false);
                 fadedEdges.Parameters["FadeRight"].SetValue(false);
 
+                // The info page is drawn premultiplied, but the library is blended as straight alpha,
+                // so the info page is converted as it's copied in. Otherwise anything semi-transparent
+                // on it (item glyphs especially) comes out far too dark, or not at all.
+                void BeginInfoPageCopy(bool fadeTop, bool fadeBottom)
+                {
+                    sb.End();
+                    var straightEdges = QuestAssets.StraightEdges.Asset;
+                    straightEdges.Parameters["FadeLeft"].SetValue(false);
+                    straightEdges.Parameters["FadeRight"].SetValue(false);
+                    straightEdges.Parameters["FadeTop"].SetValue(fadeTop);
+                    straightEdges.Parameters["FadeBottom"].SetValue(fadeBottom);
+                    sb.Begin(SpriteSortMode.Deferred, TargetCopying, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, straightEdges);
+                }
+
                 var targets = sb.GraphicsDevice.GetRenderTargets();
                 sb.GraphicsDevice.SetRenderTarget(libraryTarget);
                 sb.GraphicsDevice.Clear(Color.Transparent);
@@ -314,6 +329,7 @@ namespace QuestBooks.QuestLog.DefaultStyles
 
                     if (swipingBetweenInfoPages)
                     {
+                        BeginInfoPageCopy(false, farFromEdge);
                         sb.Draw(previousQuestInfoTarget, libraryTarget.Bounds.Center() + new Vector2(0f, libraryOffset), null, Color.White, 0f, previousQuestInfoTarget.Size() * 0.5f, 1f, SpriteEffects.None, 0f);
                     }
 
@@ -324,11 +340,7 @@ namespace QuestBooks.QuestLog.DefaultStyles
                         sb.Draw(chaptersTarget, chapters.Center() + offset, null, Color.White, 0f, chaptersTarget.Size() * 0.5f, 1f, SpriteEffects.None, 0f);
                     }
 
-                    sb.End();
-                    fadedEdges.Parameters["FadeTop"].SetValue(farFromEdge);
-                    fadedEdges.Parameters["FadeBottom"].SetValue(false);
-                    sb.Begin(SpriteSortMode.Deferred, LayerBlending, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, fadedEdges);
-
+                    BeginInfoPageCopy(farFromEdge, false);
                     sb.Draw(questInfoTarget, libraryTarget.Bounds.Center() + new Vector2(0f, questInfoOffset), null, Color.White, 0f, questInfoTarget.Size() * 0.5f, 1f, SpriteEffects.None, 0f);
 
                     if (Math.Abs(questInfoSwipeOffset) < 0.05f)
@@ -337,8 +349,7 @@ namespace QuestBooks.QuestLog.DefaultStyles
 
                 else if (infoPage)
                 {
-                    fadedEdges.Parameters["FadeTop"].SetValue(false);
-                    fadedEdges.Parameters["FadeBottom"].SetValue(false);
+                    BeginInfoPageCopy(false, false);
                     sb.Draw(questInfoTarget, libraryTarget.Bounds.Center(), null, Color.White, 0f, questInfoTarget.Size() * 0.5f, 1f, SpriteEffects.None, 0f);
                 }
 

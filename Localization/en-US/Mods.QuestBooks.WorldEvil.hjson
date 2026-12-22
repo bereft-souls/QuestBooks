@@ -1,5 +1,6 @@
 // Terms for the "evil" dynamic key (registered in QuestBooksMod). In quest text, [evil:Term] reads
 // Corruption.Term or Crimson.Term below, matching the world: "Craft using [evil:Bars]" reads "Demonite Bars" or "Crimtane Bars".
+// The ...Icon terms are glyphs for the same things, e.g. "[evil:BarIcon]" draws a Demonite or Crimtane Bar icon, and "[evil:MimicIcon]" the biome mimic.
 // In localization keys and texture paths, [evil] becomes "Corruption" or "Crimson", e.g. Title_[evil] or CraftEvilBar_[evil].
 // See QuestBooks.Systems.DynamicKeys.
 
@@ -17,6 +18,18 @@ Corruption: {
 	Pickaxe: Nightmare Pickaxe
 	Essence: Cursed Flames
 	HardmodeFlyers: Corruptors
+	BiomeIcon: "[i:EbonstoneBlock]"
+	WoodIcon: "[i:Ebonwood]"
+	BossSummonIcon: "[i:WormFood]"
+	CoreIcon: "[i:ShadowOrb]"
+	OreIcon: "[i:DemoniteOre]"
+	BarIcon: "[i:DemoniteBar]"
+	MaterialIcon: "[i:ShadowScale]"
+	ArmorIcon: "[i:ShadowHelmet]"
+	PickaxeIcon: "[i:NightmarePickaxe]"
+	EssenceIcon: "[i:CursedFlame]"
+	BiomeKeyIcon: "[i:CorruptionKey]"
+	MimicIcon: "[npc:BigMimicCorruption]"
 }
 
 Crimson: {
@@ -33,4 +46,16 @@ Crimson: {
 	Pickaxe: Deathbringer Pickaxe
 	Essence: Ichor
 	HardmodeFlyers: Floaty Grosses
+	BiomeIcon: "[i:CrimstoneBlock]"
+	WoodIcon: "[i:Shadewood]"
+	BossSummonIcon: "[i:BloodySpine]"
+	CoreIcon: "[i:CrimsonHeart]"
+	OreIcon: "[i:CrimtaneOre]"
+	BarIcon: "[i:CrimtaneBar]"
+	MaterialIcon: "[i:TissueSample]"
+	ArmorIcon: "[i:CrimsonHelmet]"
+	PickaxeIcon: "[i:DeathbringerPickaxe]"
+	EssenceIcon: "[i:Ichor]"
+	BiomeKeyIcon: "[i:CrimsonKey]"
+	MimicIcon: "[npc:BigMimicCrimson]"
 }

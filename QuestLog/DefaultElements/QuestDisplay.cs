@@ -295,10 +295,8 @@ namespace QuestBooks.QuestLog.DefaultElements
             if (contents is null)
                 goto Texture;
 
-            const float scale = 0.5f;
-
             //spriteBatch.DrawOutlinedStringInRectangle(contentArea, FontAssets.DeathText.Value, Color.White, Color.Black, contents, stroke: 1.5f, maxScale: 0.5f, alignment: Utilities.TextAlignment.Left);
-            spriteBatch.DrawParagraphText(FontAssets.DeathText.Value, contentArea.Location.ToVector2(), contents, scale, (int)(contentArea.Width / scale), 50f, mousePosition, out snippet, stroke: 1.8f);
+            spriteBatch.DrawParagraphText(FontAssets.DeathText.Value, contentArea.Location.ToVector2(), contents, 0.5f, (int)(contentArea.Width * 1.84f), 50f, mousePosition, out snippet, stroke: 1.8f);
 
         Texture:
 

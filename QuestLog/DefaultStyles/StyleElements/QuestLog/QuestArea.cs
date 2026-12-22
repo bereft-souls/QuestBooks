@@ -175,14 +175,19 @@ namespace QuestBooks.QuestLog.DefaultStyles
 
             // Get the top-most element that is being hovered
             // .ToArray() here so that the Where query doesn't loop all elements multiple times
-            var hoveredElements = SortedElements?.Where(x => x.IsHovered(placementPosition, QuestAreaOffset, Zoom, ref MouseTooltip)).ToArray() ?? [];
-            QuestLogElement lastHoveredElement = mouseInBounds ? hoveredElements.LastOrDefault(x =>
-                SelectedElement is null ||                    // No element selected -----------------> top element
-                !UseDesigner ||                               // Out of designer ---------------------> top element
-                !hoveredElements.Contains(SelectedElement) || // Previous element no longer hovered --> top element
-                // ------------------------------------------ // If none of the above, get the next highest element
-                Array.FindIndex(SortedElements, e => e == x) < Array.FindIndex(SortedElements, e => e == SelectedElement),
-                null) : null; // If there are no elements left after the above steps, deselect
+            // Only while the mouse is in the quest area: an element drawn past its edge mustn't set hover text over the library
+            var hoveredElements = mouseInBounds ? SortedElements?.Where(x => x.IsHovered(placementPosition, QuestAreaOffset, Zoom, ref MouseTooltip)).ToArray() ?? [] : [];
+            QuestLogElement lastHoveredElement = !mouseInBounds ? null :
+                // A connector attaches to the hovered element, so while placing one, hover the top element it can attach to,
+                // whether or not it's selected, and skip anything it can't (lines, decorations) to reach what's beneath
+                UseDesigner && placingElement is Connector ? hoveredElements.LastOrDefault(x => x is IConnectable) :
+                hoveredElements.LastOrDefault(x =>
+                    SelectedElement is null ||                    // No element selected -----------------> top element
+                    !UseDesigner ||                               // Out of designer ---------------------> top element
+                    !hoveredElements.Contains(SelectedElement) || // Previous element no longer hovered --> top element
+                    // ------------------------------------------ // If none of the above, get the next highest element
+                    Array.FindIndex(SortedElements, e => e == x) < Array.FindIndex(SortedElements, e => e == SelectedElement),
+                    null); // If there are no elements left after the above steps, deselect
 
             HoveredElement = lastHoveredElement;
 

@@ -49,6 +49,7 @@ namespace QuestBooks.Assets
         public static LazyTexture ChapterScrollBorder { get; } = new("QuestLog/ChapterScrollBorder");
 
         public static LazyShader FadedEdges { get; } = new("FadedEdges");
+        public static LazyShader StraightEdges { get; } = new("StraightEdges");
         public static LazyShader Grayscale { get; } = new("Grayscale");
 
         #endregion

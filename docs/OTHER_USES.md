@@ -105,15 +105,19 @@ Once registered, a key is used in two ways:
 
 Both are replaced by `DynamicKeys.Apply(string text)`, which you can pass any text through. QuestBooks already applies it to element texture paths, jump tooltips, book and chapter names, and quest text.
 
-QuestBooks registers four keys:
+QuestBooks registers eight keys:
 | Key | Values | Terms |
 |---|---|---|
 | `evil` | `Corruption`, `Crimson` | `Mods.QuestBooks.WorldEvil` |
+| `copper` | `Copper`, `Tin`, `Unknown` | `Mods.QuestBooks.WorldOres.Copper` |
+| `iron` | `Iron`, `Lead`, `Unknown` | `Mods.QuestBooks.WorldOres.Iron` |
+| `silver` | `Silver`, `Tungsten`, `Unknown` | `Mods.QuestBooks.WorldOres.Silver` |
+| `gold` | `Gold`, `Platinum`, `Unknown` | `Mods.QuestBooks.WorldOres.Gold` |
 | `hardmodeore1` | `Cobalt`, `Palladium`, `Unknown` | `Mods.QuestBooks.HardmodeOres.Tier1` |
 | `hardmodeore2` | `Mythril`, `Orichalcum`, `Unknown` | `Mods.QuestBooks.HardmodeOres.Tier2` |
 | `hardmodeore3` | `Adamantite`, `Titanium`, `Unknown` | `Mods.QuestBooks.HardmodeOres.Tier3` |
 
-The hardmode ore keys follow the ores the world picked when its first altars were smashed, and are `Unknown` until then.
+The `copper`, `iron`, `silver` and `gold` keys follow the ores the world picked when it was generated, and fall back to `Unknown` for a world that never saved them. The hardmode ore keys follow the ores the world picked when its first altars were smashed, and are `Unknown` until then.
 
 `QuestBooksMod.GetDynamicKeyValue(string name)` returns a key's active value, or `null` if no key has that name.
 

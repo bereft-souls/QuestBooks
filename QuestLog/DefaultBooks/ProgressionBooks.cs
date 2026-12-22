@@ -10,7 +10,14 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
     public class NewJourneyBook : TabBook
     {
         public override Color TabColor => new(255, 207, 64);
-        public override bool IsUnlocked() => QuestManager.GetQuest<BasicsCompleteInfo>().Completed;
+        public override bool IsUnlocked() => InfoAvailable;
+
+        public static bool InfoAvailable => QuestManager.GetQuest<CraftHammer>().Completed &&
+            QuestManager.GetQuest<EnterForest>().Completed &&
+            QuestManager.GetQuest<TalkToGuide>().Completed &&
+            QuestManager.GetQuest<ChopTree>().Completed &&
+            QuestManager.GetQuest<CraftWorkbench>().Completed &&
+            QuestManager.GetQuest<EstablishHouse>().Completed;
     }
 
     /// <summary>
@@ -20,7 +27,7 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
     {
         public override Color TabColor => new(185, 255, 70);
         public override Color AccentColor => new(60, 165, 45);
-        public override bool IsUnlocked() => QuestManager.GetQuest<DefeatWallOfFlesh>().Completed;
+        public override bool IsUnlocked() => Main.hardMode;
     }
 
     /// <summary>
@@ -30,7 +37,7 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
     {
         public override Color TabColor => new(95, 200, 255);
         public override Color AccentColor => new(50, 85, 195);
-        public override bool IsUnlocked() => QuestManager.GetQuest<BasicsCompleteInfo>().Completed;
+        public override bool IsUnlocked() => NewJourneyBook.InfoAvailable;
     }
 
     /// <summary>
@@ -40,6 +47,6 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
     {
         public override Color TabColor => new(255, 95, 230);
         public override Color AccentColor => new(145, 70, 230);
-        public override bool IsUnlocked() => QuestManager.GetQuest<BasicsCompleteInfo>().Completed;
+        public override bool IsUnlocked() => NewJourneyBook.InfoAvailable;
     }
 }

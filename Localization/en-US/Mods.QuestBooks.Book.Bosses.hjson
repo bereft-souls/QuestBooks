@@ -4,7 +4,9 @@ DefeatKingSlime: {
 		'''
 		Defeat King Slime, the lord of all things slimy.
 
-		King Slime can be found after surviving through the Slime Rain, or summoned using a gel-based item called the Slime Crown [i:SlimeCrown].
+		King Slime will congeal following the viscous Slime Rain, or can be summoned using the gel-based Slime Crown [i:SlimeCrown].
+
+		Try not to get stuck!
 		'''
 	Tooltip: Defeat King Slime
 }
@@ -15,7 +17,7 @@ DefeatEyeOfCthulhu: {
 		'''
 		Defeat the Eye of Cthulhu, an ocular menace who only appears at night.
 
-		The Eye of Cthulhu can occasionally arrive during the night, or can be summoned with a lens-based idol known as the Suspicious Looking Eye [i:SuspiciousLookingEye] at night.
+		The Eye of Cthulhu will occasionally arrive during the night, or can be summoned with the lens-based idol known as the Suspicious Looking Eye [i:SuspiciousLookingEye] at night.
 		'''
 	Tooltip: Defeat the Eye of Cthulhu
 }
@@ -27,13 +29,13 @@ DefeatEvilBoss: {
 		'''
 		Defeat the Eater of Worlds, a massive worm who dwells in the Corruption.
 
-		The Eater of Worlds will appear after the shattering of 3 Shadow Orbs [i:ShadowOrb], or lured in using rotten Worm Food [i:WormFood].
+		The Eater of Worlds will appear after the shattering of 3 Shadow Orbs [i:ShadowOrb], or can be lured in using rotten Worm Food [i:WormFood].
 		'''
 	Contents_Crimson:
 		'''
 		Defeat the Brain of Cthulhu, an enormous demon brain which haunts the creeping Crimson.
 
-		The Brain of Cthulhu will manifest after the destruction of 3 Crimson Hearts [i:CrimsonHeart], or summoned using a Bloody Spine [i:BloodySpine].
+		The Brain of Cthulhu will manifest after the destruction of 3 Crimson Hearts [i:CrimsonHeart], or can be summoned using a Bloody Spine [i:BloodySpine].
 		'''
 	Tooltip: Defeat the [evil:Boss]
 }
@@ -66,7 +68,9 @@ DefeatSkeletron: {
 		'''
 		Defeat Skeletron, the cursed guardian of the dungeon.
 
-		Skeletron will manifest when you take on the Old Man's Curse at the Dungeon, or by killing the Clothier using a Clothier Voodoo Doll [i:ClothierVoodooDoll].
+		Skeletron will manifest when you take on the Old Man's Curse at the Dungeon, or can be summoned by killing the Clothier using a Clothier Voodoo Doll [i:ClothierVoodooDoll].
+
+		It's said that lifting the curse would finally lay the dungeon's ferocious guardians to rest...
 		'''
 	Tooltip: Defeat Skeletron
 }

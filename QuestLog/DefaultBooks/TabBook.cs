@@ -36,8 +36,13 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
             else if (hovered)
                 outlineColor = Color.Lerp(outlineColor, Color.White, 0.4f);
 
-            Color textOutlineColor = new(40, 40, 40, 255);
-            DrawBasicBook(spriteBatch, DisplayName, TabColor, AccentColor with { A = 50 }, Color.White, outlineColor, textOutlineColor, designatedArea, scale);
+            bool unlocked = IsUnlocked();
+            Color tabColor = unlocked ? TabColor : Color.Lerp(Color.Lerp(TabColor, Color.Black, 0.55f), Color.DarkGray, 0.15f);
+            Color accentColor = unlocked ? AccentColor : Color.Gray;
+            Color textColor = unlocked ? Color.White : Color.Gray;
+            Color textOutlineColor = unlocked ? new(69, 69, 69, 255) : new(40, 40, 40, 255);
+
+            DrawBasicBook(spriteBatch, DisplayName, tabColor, accentColor with { A = 50 }, textColor, outlineColor, textOutlineColor, designatedArea, scale);
         }
 
         /// <summary>
