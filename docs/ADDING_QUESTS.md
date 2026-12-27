@@ -159,7 +159,7 @@ public override string TitleKey => this.GetLocalizationKey("Title_[evil]");
 ```
 Then write `Title_Corruption` and `Title_Crimson` in the localization file. `TitleKey`, `ContentsKey`, `TooltipKey` and `LockedTooltipKey` can all be overridden.
 
-`DefeatEvilBoss` uses all three: the `EvilBoss_[evil]` icon, `Title_[evil]` and `Contents_[evil]` keys, and `[evil:Boss]` in its tooltip. All of this is done by passing the path, key or text through `DynamicKeys.Apply`.
+`DefeatEvilBoss` uses all three: the `DefeatEvilBoss_[evil]` icon, `Title_[evil]` and `Contents_[evil]` keys, and `[evil:Boss]` in its tooltip. All of this is done by passing the path, key or text through `DynamicKeys.Apply`.
 
 Lastly, you can override `DrawNotification` to change how a notification is drawn on your quest. A notification appears whenever the quest unlocks or completes, and clears when the player clicks it. The default behavior draws a simple exclamation mark in the bottom right-hand corner of the quest icon.
 
