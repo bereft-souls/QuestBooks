@@ -45,8 +45,8 @@ Chapter0: {
 		Tooltip: Craft a Sink
 	}
 
-	CraftCauldron: {
-		Title: On Today's Menu: Cauldron Surprise
+	CraftCookingPot: {
+		Title: On Today's Menu: Cooking Pot Surprise
 		Contents: Construct a Cooking Pot [i:CookingPot], with which you can make plenty of food recipes!
 		Tooltip: Craft a Cooking Pot
 	}
