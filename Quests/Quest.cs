@@ -53,13 +53,13 @@ namespace QuestBooks.Quests
         /// The text that should display in the mouse tooltip whenever this quest is hovered over in the quest log.<br/>
         /// This value is not required.
         /// </summary>
-        public virtual string HoverTooltip => Language.Exists(DynamicKeys.Apply(TooltipKey)) ? DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(TooltipKey)).Format(LocalizationArgs)) : null;
+        public virtual string HoverTooltip => Language.Exists(DynamicKeys.Find(TooltipKey, Language.Exists)) ? DynamicKeys.Apply(Language.GetText(DynamicKeys.Find(TooltipKey, Language.Exists)).Format(LocalizationArgs)) : null;
 
         /// <summary>
         /// The text that should display in the mouse tooltip whenever this quest is both locked and being hovered over in the quest log.<br/>
         /// This value is not required.
         /// </summary>
-        public virtual string LockedTooltip => Language.Exists(DynamicKeys.Apply(LockedTooltipKey)) ? DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(LockedTooltipKey)).Format(LocalizationArgs)) : Language.GetTextValue("Mods.QuestBooks.Tooltips.Library.LockedTooltip");
+        public virtual string LockedTooltip => Language.Exists(DynamicKeys.Find(LockedTooltipKey, Language.Exists)) ? DynamicKeys.Apply(Language.GetText(DynamicKeys.Find(LockedTooltipKey, Language.Exists)).Format(LocalizationArgs)) : Language.GetTextValue("Mods.QuestBooks.Tooltips.Library.LockedTooltip");
 
         /// <summary>
         /// Override this method to implement your own custom drawing for info pages in the quest log.<br/>
@@ -89,8 +89,8 @@ namespace QuestBooks.Quests
         /// 
         public virtual void MakeSimpleInfoPage(out string title, out string contents, out Texture2D texture)
         {
-            title = DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(TitleKey)).Format(LocalizationArgs));
-            contents = DynamicKeys.Apply(Language.GetText(DynamicKeys.Apply(ContentsKey)).Format(LocalizationArgs));
+            title = DynamicKeys.Apply(Language.GetText(DynamicKeys.Find(TitleKey, Language.Exists)).Format(LocalizationArgs));
+            contents = DynamicKeys.Apply(Language.GetText(DynamicKeys.Find(ContentsKey, Language.Exists)).Format(LocalizationArgs));
             texture = ModContent.RequestIfExists<Texture2D>($"{TextureCategory}/{Name}", out var asset, ReLogic.Content.AssetRequestMode.ImmediateLoad) ? asset.Value : null;
         }
 

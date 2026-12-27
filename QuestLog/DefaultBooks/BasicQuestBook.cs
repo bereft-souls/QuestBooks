@@ -10,7 +10,7 @@ namespace QuestBooks.QuestLog.DefaultQuestBooks
     /// </summary>
     public abstract class BasicQuestBook : QuestBook
     {
-        public override string DisplayName { get => DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(NameKey)).Value); }
+        public override string DisplayName { get => DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Find(NameKey, Language.Exists)).Value); }
 
         public string NameKey;
 

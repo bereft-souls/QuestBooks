@@ -95,11 +95,11 @@ namespace QuestBooks.QuestLog.DefaultElements
 
         [JsonIgnore]
         [HideInDesigner]
-        public string Tooltip { get => string.IsNullOrWhiteSpace(TooltipLocalization) ? null : DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(TooltipLocalization)).Value); }
+        public string Tooltip { get => string.IsNullOrWhiteSpace(TooltipLocalization) ? null : DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Find(TooltipLocalization, Language.Exists)).Value); }
 
         [JsonIgnore]
         [HideInDesigner]
-        public string LockedTooltip { get => string.IsNullOrWhiteSpace(LockedTooltipLocalization) ? null : DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(LockedTooltipLocalization)).Value); }
+        public string LockedTooltip { get => string.IsNullOrWhiteSpace(LockedTooltipLocalization) ? null : DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Find(LockedTooltipLocalization, Language.Exists)).Value); }
 
         public Vector2 CanvasPosition { get; set; }
 

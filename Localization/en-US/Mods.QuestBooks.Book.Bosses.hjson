@@ -25,6 +25,7 @@ DefeatEyeOfCthulhu: {
 DefeatEvilBoss: {
 	Title_Corruption: Worm Fodder
 	Title_Crimson: Mastermind
+	Title_Other: Lesser of Two Evils
 	Contents_Corruption:
 		'''
 		Defeat the Eater of Worlds, a massive worm who dwells in the Corruption.
@@ -36,6 +37,12 @@ DefeatEvilBoss: {
 		Defeat the Brain of Cthulhu, an enormous demon brain which haunts the creeping Crimson.
 
 		The Brain of Cthulhu will manifest after the destruction of 3 Crimson Hearts [i:CrimsonHeart], or can be summoned using a Bloody Spine [i:BloodySpine].
+		'''
+	Contents_Other:
+		'''
+		Defeat the [evil:Boss], the monstrous guardian of your world's [evil:Biome].
+
+		The [evil:Boss] will appear after the destruction of 3 [evil:Cores] [evil:CoreIcon], or can be summoned using the vile [evil:BossSummon] [evil:BossSummonIcon].
 		'''
 	Tooltip: Defeat the [evil:Boss]
 }

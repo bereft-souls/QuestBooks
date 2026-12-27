@@ -28,7 +28,8 @@ namespace QuestBooks
 
         private static void RegisterDefaultDynamicKeys()
         {
-            RegisterDynamicKey("evil", "Mods.QuestBooks.WorldEvil", () => WorldGen.crimson ? 1 : 0, "Corruption", "Crimson");
+            // "Other" is never active, but holds icons and text that suit any evil
+            RegisterDynamicKey("evil", "Mods.QuestBooks.WorldEvil", () => WorldGen.crimson ? 1 : 0, "Corruption", "Crimson", "Other");
 
             // The world's pre-hardmode ores, picked when it was generated, each named by its default metal
             RegisterDynamicKey("copper", "Mods.QuestBooks.WorldOres.Copper", () => WorldGen.SavedOreTiers.Copper switch
@@ -247,6 +248,8 @@ namespace QuestBooks
         /// <br/>
         /// <c>[name:Term]</c> inside localized text is replaced with the text at <c>{baseLocalizationPath}.{values[selector()]}.Term</c>,
         /// e.g. <c>[evil:Core]</c> reads <c>Mods.QuestBooks.WorldEvil.Corruption.Core</c> or <c>Mods.QuestBooks.WorldEvil.Crimson.Core</c>.<br/>
+        /// <br/>
+        /// If the active value has no text or texture, the others are tried from last to first, so put the most general value last.<br/>
         /// <br/>
         /// Pass any text through <see cref="DynamicKeys.Apply(string)"/> to replace both kinds of token.
         /// QuestBooks registers <c>evil</c>, <c>copper</c>, <c>iron</c>, <c>silver</c>, <c>gold</c>, <c>hardmodeore1</c>, <c>hardmodeore2</c> and <c>hardmodeore3</c>. You should call this inside of <see cref="Mod.Load"/>.

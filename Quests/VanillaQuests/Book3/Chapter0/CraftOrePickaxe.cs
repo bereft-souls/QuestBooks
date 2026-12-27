@@ -10,7 +10,6 @@ public class CraftOrePickaxe : VanillaQuest
         OrePickaxes = ItemID.Sets.Factory.CreateNamedSet("OrePickaxes")
             .Description("Pickaxes that are crafted from ores")
             .RegisterBoolSet(
-                ItemID.TinPickaxe,
                 ItemID.IronPickaxe,
                 ItemID.LeadPickaxe,
                 ItemID.SilverPickaxe,

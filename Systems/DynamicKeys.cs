@@ -9,7 +9,7 @@ namespace QuestBooks.Systems
     /// Register one with <see cref="QuestBooksMod.RegisterDynamicKey(string, string, Func{int}, string[])"/>, then pass text through <see cref="Apply"/>:
     /// <list type="bullet">
     /// <item><c>[name]</c> becomes the key's active value, e.g. <c>CraftEvilBar_[evil]</c> becomes <c>CraftEvilBar_Crimson</c>.
-    /// Use this in localization keys and texture paths.</item>
+    /// Use this in localization keys and texture paths. If the active value has none, <see cref="Find"/> looks through the others.</item>
     /// <item><c>[name:Term]</c> becomes the text at <c>{BaseLocalizationPath}.{ActiveValue}.Term</c>, e.g. <c>[evil:Core]</c> becomes "Crimson Heart".
     /// Use this in localized text.</item>
     /// </list>
@@ -50,8 +50,37 @@ namespace QuestBooks.Systems
                 if (!match.Groups[2].Success)
                     return key.CurrentValue;
 
-                return Language.GetTextValue($"{key.BaseLocalizationPath}.{key.CurrentValue}.{match.Groups[2].Value}");
+                return Language.GetTextValue(Find($"{key.BaseLocalizationPath}.[{match.Groups[1].Value}].{match.Groups[2].Value}", Language.Exists));
             });
+        }
+
+        /// <summary>
+        /// Replaces the tokens in a localization key or texture path like <see cref="Apply"/>, but only with values that exist.<br/>
+        /// If the active value doesn't, the key's values are tried from last to first, so a general value such as <c>Other</c> should be registered last.<br/>
+        /// If none exist, the active value is used anyway.
+        /// </summary>
+        public static string Find(string path, Func<string, bool> exists)
+        {
+            string active = Apply(path);
+
+            if (active == path || exists(active))
+                return active;
+
+            foreach (Match match in token.Matches(path))
+            {
+                if (!keys.TryGetValue(match.Groups[1].Value, out var key))
+                    continue;
+
+                for (int i = key.Values.Length - 1; i >= 0; i--)
+                {
+                    string variant = Apply(path.Replace(match.Value, key.Values[i]));
+
+                    if (exists(variant))
+                        return variant;
+                }
+            }
+
+            return active;
         }
 
         internal static void Unload() => keys.Clear();

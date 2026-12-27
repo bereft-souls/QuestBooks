@@ -2,13 +2,16 @@
 // Corruption.Term or Crimson.Term below, matching the world: "Craft using [evil:Bars]" reads "Demonite Bars" or "Crimtane Bars".
 // The ...Icon terms are glyphs for the same things, e.g. "[evil:BarIcon]" draws a Demonite or Crimtane Bar icon, and "[evil:MimicIcon]" the biome mimic.
 // In localization keys and texture paths, [evil] becomes "Corruption" or "Crimson", e.g. Title_[evil] or CraftEvilBar_[evil].
+// "Other" covers either evil, for icons and text that suit both. It is never the active value.
 // See QuestBooks.Systems.DynamicKeys.
 
 Corruption: {
 	Biome: Corruption
 	Adjective: Corrupt
 	Boss: Eater of Worlds
+	BossSummon: Worm Food
 	Core: Shadow Orb
+	Cores: Shadow Orbs
 	Altar: Demon Altar
 	Altars: Demon Altars
 	Ore: Demonite Ore
@@ -36,7 +39,9 @@ Crimson: {
 	Biome: Crimson
 	Adjective: Crimson
 	Boss: Brain of Cthulhu
+	BossSummon: Bloody Spine
 	Core: Crimson Heart
+	Cores: Crimson Hearts
 	Altar: Crimson Altar
 	Altars: Crimson Altars
 	Ore: Crimtane Ore
@@ -58,4 +63,34 @@ Crimson: {
 	EssenceIcon: "[i:Ichor]"
 	BiomeKeyIcon: "[i:CrimsonKey]"
 	MimicIcon: "[npc:BigMimicCrimson]"
+}
+
+Other: {
+	Biome: Corruption or Crimson
+	Adjective: Corrupt or Crimson
+	Boss: Eater of Worlds or Brain of Cthulhu
+	BossSummon: Worm Food or Bloody Spine
+	Core: Shadow Orb or Crimson Heart
+	Cores: Shadow Orbs or Crimson Hearts
+	Altar: Demon or Crimson Altar
+	Altars: Demon or Crimson Altars
+	Ore: Demonite or Crimtane Ore
+	Bars: Demonite or Crimtane Bars
+	Material: Shadow Scales or Tissue Samples
+	Armor: Shadow or Crimson
+	Pickaxe: Nightmare or Deathbringer Pickaxe
+	Essence: Cursed Flames or Ichor
+	HardmodeFlyers: Corruptors or Floaty Grosses
+	BiomeIcon: "[i:EbonstoneBlock][i:CrimstoneBlock]"
+	WoodIcon: "[i:Ebonwood][i:Shadewood]"
+	BossSummonIcon: "[i:WormFood][i:BloodySpine]"
+	CoreIcon: "[i:ShadowOrb][i:CrimsonHeart]"
+	OreIcon: "[i:DemoniteOre][i:CrimtaneOre]"
+	BarIcon: "[i:DemoniteBar][i:CrimtaneBar]"
+	MaterialIcon: "[i:ShadowScale][i:TissueSample]"
+	ArmorIcon: "[i:ShadowHelmet][i:CrimsonHelmet]"
+	PickaxeIcon: "[i:NightmarePickaxe][i:DeathbringerPickaxe]"
+	EssenceIcon: "[i:CursedFlame][i:Ichor]"
+	BiomeKeyIcon: "[i:CorruptionKey][i:CrimsonKey]"
+	MimicIcon: "[npc:BigMimicCorruption][npc:BigMimicCrimson]"
 }

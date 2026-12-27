@@ -69,10 +69,10 @@ namespace QuestBooks.Assets
         public static LazyTexture QuestJump { get; } = new("Quests/Diamond");
 
         /// <summary>
-        /// Requests a quest element texture, passing the path through <see cref="DynamicKeys.Apply(string)"/> so tokens such as <c>[evil]</c> are replaced.<br/>
+        /// Requests a quest element texture, passing the path through <see cref="DynamicKeys.Find"/> so tokens such as <c>[evil]</c> are replaced.<br/>
         /// Call this each time the texture is needed rather than caching the result, so the texture follows its keys.
         /// </summary>
-        public static Asset<Texture2D> RequestQuestTexture(string path) => ModContent.Request<Texture2D>(DynamicKeys.Apply(path));
+        public static Asset<Texture2D> RequestQuestTexture(string path) => ModContent.Request<Texture2D>(DynamicKeys.Find(path, ModContent.HasAsset));
 
         #endregion
 

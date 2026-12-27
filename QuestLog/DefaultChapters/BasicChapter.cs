@@ -6,7 +6,7 @@ namespace QuestBooks.QuestLog.DefaultChapters
 {
     public abstract class BasicChapter : QuestChapter
     {
-        public override string DisplayName => DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Apply(NameKey)).Value);
+        public override string DisplayName => DynamicKeys.Apply(Language.GetOrRegister(DynamicKeys.Find(NameKey, Language.Exists)).Value);
 
         /// <summary>
         /// The localization key used to display this line's title.

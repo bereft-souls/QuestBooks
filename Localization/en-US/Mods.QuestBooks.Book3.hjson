@@ -213,13 +213,14 @@ Chapter0: {
 	CraftOrePickaxe: {
 		Title: Getting an Upgrade
 		Contents: Craft yourself a shinier pickaxe [iron:PickaxeIcon][gold:PickaxeIcon] using any ore you may have found.
-		Tooltip: Craft an ore pickaxe stronger than Copper
+		Tooltip: Craft a pickaxe from [iron:Ore] or better
 	}
 
 	CraftEvilPickaxe: {
 		Title: Macabre Miner
 		Contents_Corruption: Craft a wretched pickaxe [i:NightmarePickaxe] using the darkest of scales. [i:ShadowScale]
 		Contents_Crimson: Craft a wretched pickaxe [i:DeathbringerPickaxe] using the freshest tissue samples. [i:TissueSample]
+		Contents_Other: Craft a wretched pickaxe [evil:PickaxeIcon] using the vilest [evil:Material]. [evil:MaterialIcon]
 		Tooltip: Craft a [evil:Pickaxe]
 	}
 
@@ -232,7 +233,7 @@ Chapter0: {
 	CraftHardmodeOrePickaxes: {
 		Title: Back-to-Back, Pick-to-Axe
 		Contents: Progress through the newly generated Hardmode ores and acquire a mining tool from each. [hardmodeore1:BarIcon][hardmodeore2:BarIcon][hardmodeore3:BarIcon]
-		Tooltip: Craft a pickaxe from Hardmode ore
+		Tooltip: Craft a pickaxe from [hardmodeore1:Ore] or better
 	}
 
 	CraftShroomiteDiggingClaws: {
