@@ -331,22 +331,39 @@ Chapter1: {
 		Tooltip: Obtain a War Table
 	}
 
-	DefeatDarkMage: {
-		Title: Etherian Soldier
-		Contents: Stop the Old One's Army's first invasion by defeating the Dark Mage, (PLACEHOLDER: flavour).
-		Tooltip: Defeat the Dark Mage
+	// <!> None of these explain "how to", thats in a base quest before them <!>
+	
+	DefeatOOAT1: {
+		Title: Old One's Army
+		Contents:
+			'''
+			Delay the invasion of the Old One's Army by defeating the Dark Mage, a master conjurer leading a horde of skeletal servants.
+
+			The Old One's Army can be summoned by placing an Eternia Crystal [i:DD2ElderCrystal] onto an Eternia Crystal Stand [i:DD2ElderCrystalStand]. Both can be purchased from the Tavernkeep.
+			'''
+		Tooltip: Defeat the Old One's Army - 1
 	}
 
-	DefeatOgre: {
-		Title: Etheria's Defender
-		Contents: Stop the Old One's Army once more by defeating the Ogre [npc:DD2OgreT2], a nasty brute who appears after the defeat of any Mechanical Boss.
-		Tooltip: Defeat the Ogre
+	DefeatOOAT2: {
+		Title: Old One's Army (Rematch)
+		Contents:
+			'''
+			Repel the second invasion of the Old One's Army by defeating the Ogre [npc:DD2OgreT2], a nasty brute with a fondness for clubbing.
+
+			The Ogre will only start marching with the army after the defeat of a Mechanical Boss. [npc:Retinazer][npc:Spazmatism][npc:TheDestroyer][npc:SkeletronPrime]
+			'''
+		Tooltip: Defeat the Old One's Army - 2
 	}
 
-	DefeatBetsy: {
-		Title: Hero of Etheria
-		Contents: Repel the strongest forces the Old One's Army can muster by felling the great Betsy [npc:DD2Betsy], which arrives after the defeat of Golem.
-		Tooltip: Defeat Betsy
+	DefeatOOAT3: {
+		Title: Old One's Army (Final Stand)
+		Contents:
+			'''
+			Defeat the strongest forces the Old One's Army can muster by felling the great Betsy [npc:DD2Betsy].
+
+			Betsy will only take flight with the army after the defeat of Golem [npc:Golem].
+			'''
+		Tooltip: Defeat the Old One's Army - 3
 	}
 
 	// ---------------

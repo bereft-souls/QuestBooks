@@ -92,6 +92,19 @@ Chapter0: {
 		Tooltip: Survive the slime rain
 	}
 
+	DefeatKingSlime: {
+		Title: Slippery Shinobi
+		Contents:
+			'''
+			Defeat King Slime, the lord of all things slimy.
+
+			King Slime will congeal following the viscous Slime Rain, or can be summoned using the gel-based Slime Crown [i:SlimeCrown].
+
+			Try not to get stuck!
+			'''
+		Tooltip: Defeat King Slime
+	}
+
 	GetEoCSummon: {
 		Title: Eye on Me
 		Contents:
@@ -101,6 +114,17 @@ Chapter0: {
 			Collect some Lenses [i:Lens] from the Demon Eyes of the night, and craft one at a [evil:Altar].
 			'''
 		Tooltip: Obtain a Suspicious Looking Eye
+	}
+
+	DefeatEyeOfCthulhu: {
+		Title: Eye on You
+		Contents:
+			'''
+			Defeat the Eye of Cthulhu, an ocular menace who only appears at night.
+
+			The Eye of Cthulhu will occasionally arrive during the night, or can be summoned with the lens-based idol known as the Suspicious Looking Eye [i:SuspiciousLookingEye] at night.
+			'''
+		Tooltip: Defeat the Eye of Cthulhu
 	}
 
 	GetNinjaSet: {
@@ -113,6 +137,17 @@ Chapter0: {
 		Title: I Spy With My Binocular Eyes
 		Contents: Get the Binoculars [i:Binoculars], a rare drop from the Eye of Cthulhu, and use them to see further than normal.
 		Tooltip: Hold the Binoculars
+	}
+
+	DefeatGoblinArmy: {
+		Title: Goblin Punter
+		Contents:
+			'''
+			Triumph over a goblin invasion, a ragtag regiment of crude, barbaric, pointy-eared warriors and their shadowflame sorcerers.
+
+			The goblin army may come to wreak havoc and dismay at any point, but will immediately approach if invoked using a Goblin Battle Standard [i:GoblinBattleStandard].
+			'''
+		Tooltip: Defeat the Goblin Army
 	}
 
 	CraftEvilBars: {
@@ -193,6 +228,17 @@ Chapter0: {
 		Tooltip: Loot a Frozen Chest
 	}
 
+	DefeatDeerclops: {
+		Title: An Eye for an Eye
+		Contents:
+			'''
+			Defeat Deerclops, the chilly one-eyed monstrosity from a foreign land.
+
+			Deerclops will rummage through the cold blizzards of the tundra at night, or can be summoned using a Deer Thing [i:DeerThing].
+			'''
+		Tooltip: Defeat Deerclops
+	}
+
 	EquipEyeBone: {
 		Title: Oculus Mysterium
 		Contents: Acquire the Eye Bone [i:ChesterPetItem], an uncommon drop from Deerclops capable of summoning a pet Otto von Chesterfield, Esq.
@@ -212,6 +258,31 @@ Chapter0: {
 		Title: Smashing Poppet
 		Contents: Using explosives [i:Bomb] or your trusty hammer [i:WoodenHammer], smash a [evil:Core] [evil:CoreIcon] in the evil parts of your world.
 		Tooltip: Break a [evil:Core]
+	}
+
+	DefeatEvilBoss: {
+		Title_Corruption: Worm Fodder
+		Title_Crimson: Mastermind
+		Title_Other: Lesser of Two Evils
+		Contents_Corruption:
+			'''
+			Defeat the Eater of Worlds, a massive worm who dwells in the Corruption.
+
+			The Eater of Worlds will appear after the shattering of 3 Shadow Orbs [i:ShadowOrb], or can be lured in using rotten Worm Food [i:WormFood].
+			'''
+		Contents_Crimson:
+			'''
+			Defeat the Brain of Cthulhu, an enormous demon brain which haunts the creeping Crimson.
+
+			The Brain of Cthulhu will manifest after the destruction of 3 Crimson Hearts [i:CrimsonHeart], or can be summoned using a Bloody Spine [i:BloodySpine].
+			'''
+		Contents_Other:
+			'''
+			Defeat the [evil:Boss], the monstrous guardian of your world's [evil:Biome].
+
+			The [evil:Boss] will appear after the destruction of 3 [evil:Cores] [evil:CoreIcon], or can be summoned using the vile [evil:BossSummon] [evil:BossSummonIcon].
+			'''
+		Tooltip: Defeat the [evil:Boss]
 	}
 
 	CraftAtEvilAltar: {
@@ -287,6 +358,17 @@ Chapter0: {
 		Tooltip: Cast your fishing line into honey
 	}
 
+	DefeatQueenBee: {
+		Title: Sting Operation
+		Contents:
+			'''
+			Defeat the Queen Bee, the matriarch of the jungle hives.
+
+			The Queen Bee will defend her hive if you hurt one of her larvae, or can be called upon using an Abeemination [i:Abeemination].
+			'''
+		Tooltip: Defeat the Queen Bee
+	}
+
 	GetBeeSet: {
 		Title: Not the Bees!
 		Contents: Fire a Bee Gun [i:BeeGun] while wearing a full set of Bee Armor. [i:BeeHeadgear][i:BeeBreastplate][i:BeeGreaves]
@@ -300,6 +382,19 @@ Chapter0: {
 		Title: The Dungeon
 		Contents: Once protected by the Old Man's Curse, the Dungeon [i:BlueBrick] is a sprawling catacomb of the necrotic and undead with great treasures stashed within...
 		Tooltip: Venture into the Dungeon
+	}
+
+	DefeatSkeletron: {
+		Title: Boned
+		Contents:
+			'''
+			Defeat Skeletron, the cursed guardian of the dungeon.
+
+			Skeletron will manifest when you take on the Old Man's Curse at the Dungeon, or can be summoned by killing the Clothier using a Clothier Voodoo Doll [i:ClothierVoodooDoll].
+
+			It's said that lifting the curse would finally lay the dungeon's ferocious guardians to rest...
+			'''
+		Tooltip: Defeat Skeletron
 	}
 
 	CrumbleDungeonBricks: {
@@ -377,6 +472,19 @@ Chapter0: {
 	// ------------------
 	// <-> Blood Moon <->
 	
+	DefeatBloodMoon: {
+		Title: Bloodbath
+		Contents:
+			'''
+			Survive a blood moon, a nocturnal event where the rivers run red and monsters swarm aplenty.
+
+			Blood moons can now occur randomly each night, or be forcefully conjured using a Bloody Tear [i:BloodMoonStarter].
+
+			(Tip: Bloody Tears [i:BloodMoonStarter] are rarely dropped by Grooms and Brides, which rarely spawn in Graveyards!)
+			'''
+		Tooltip: Survive a Blood Moon
+	}
+
 	GetMoneyTrough: {
 		Title: When Piggy Banks Float
 		Contents:
@@ -646,5 +754,18 @@ Chapter1: {
 		Title: Terrible Omen
 		Contents: Fight a Voodoo Doll Demon and secure the Guide Voodoo Doll [i:GuideVoodooDoll] before any harm is done to it.
 		Tooltip: Obtain a Guide Voodoo Doll
+	}
+
+	DefeatWallOfFlesh: {
+		Title: Still Hungry
+		Contents:
+			'''
+			Defeat the Wall of Flesh, the master and core of the world who arises after a great, burning sacrifice.
+
+			The Wall of Flesh will emerge after the sacrifice of a tenant in the deep lava pools of the underworld.
+
+			Perhaps a Voodoo Doll [i:GuideVoodooDoll] would suffice?
+			'''
+		Tooltip: Defeat the Wall of Flesh
 	}
 }

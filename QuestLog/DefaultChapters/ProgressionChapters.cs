@@ -1,8 +1,10 @@
 ﻿using QuestBooks.QuestLog.DefaultElements;
 using QuestBooks.Quests.VanillaQuests.Book0.Chapter0;
+using QuestBooks.Quests.VanillaQuests.Book1.Chapter1;
 using QuestBooks.Quests.VanillaQuests.Book2.Chapter0;
+using QuestBooks.Quests.VanillaQuests.Book2.Chapter1;
+using QuestBooks.Quests.VanillaQuests.Book2.Chapter2;
 using QuestBooks.Quests.VanillaQuests.Book4.Chapter1;
-using QuestBooks.Quests.VanillaQuests.OtherBook.Bosses;
 using QuestBooks.Systems;
 using System.Linq;
 
