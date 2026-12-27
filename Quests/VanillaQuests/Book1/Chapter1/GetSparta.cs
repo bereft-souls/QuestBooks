@@ -15,10 +15,10 @@ public class GetSparta : VanillaQuest
 
         public override bool? UseItem(Item item, Player player)
         {
-            if (player.HasArmorSet(ItemID.GladiatorHelmet, ItemID.GladiatorBreastplate, ItemID.GladiatorLeggings))
-                QuestBooksMod.MarkComplete<GetSparta>();
+            if (player.whoAmI == Main.myPlayer && player.HasArmorSet(ItemID.GladiatorHelmet, ItemID.GladiatorBreastplate, ItemID.GladiatorLeggings))
+                QuestBooksMod.CompleteQuest<GetSparta>();
 
-            return true;
+            return null;
         }
     }
 }

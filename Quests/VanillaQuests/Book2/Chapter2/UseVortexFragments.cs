@@ -17,7 +17,7 @@ public class UseVortexFragments : VanillaQuest
             if (!context.Recipe.HasTile(TileID.LunarCraftingStation) || !context.Recipe.HasIngredient(ItemID.FragmentVortex))
                 return;
 
-            QuestBooksMod.MarkComplete<UseVortexFragments>();
+            QuestBooksMod.CompleteQuest<UseVortexFragments>();
         }
     }
 }

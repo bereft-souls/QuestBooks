@@ -18,5 +18,5 @@ public class CraftEvilBars : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class CraftEvilBarsCheck() : CraftItemHook<CraftEvilBars>(EvilBars);
+    public class CraftEvilBarsCheck() : CraftItemHook<CraftEvilBars>(static () => EvilBars);
 }

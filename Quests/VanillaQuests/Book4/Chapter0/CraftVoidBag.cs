@@ -8,5 +8,5 @@ public class CraftVoidBag : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class CraftVoidBagCheck() : CraftItemHook<CraftVoidBag>(ItemID.ClosedVoidBag);
+    public class CraftVoidBagCheck() : CraftItemHook<CraftVoidBag>(ItemID.VoidLens);
 }

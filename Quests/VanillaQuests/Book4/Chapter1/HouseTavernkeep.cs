@@ -2,5 +2,5 @@
 
 public class HouseTavernkeep : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.DD2Bartender);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.DD2Bartender);
 }

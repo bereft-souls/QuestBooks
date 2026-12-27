@@ -188,23 +188,26 @@ namespace QuestBooks.Systems
 
         internal static void CompleteQuest(Quest quest)
         {
-            // Always attempt to sync world quests across server and client.
-            // If a quest is already completed, this packet will be ignored.
+            if (quest.Completed || !CanTrack(quest))
+                return;
+
+            // Sync world quests across server and client.
+            // If the receiver has already completed the quest, this packet will be ignored.
             if (quest.QuestType == QuestType.World && Main.netMode != NetmodeID.SinglePlayer)
                 QuestPacket.Send<QuestCompletionPacket>(packet => packet.WriteNullTerminatedString(quest.Key));
-
-            if (quest.Completed)
-                return;
 
             quest.OnCompletion();
             MarkComplete(quest);
         }
 
+        // Player quests belong to the clients. A server completing one would hand it to every player that joins.
+        private static bool CanTrack(Quest quest) => !Main.dedServ || quest.QuestType == QuestType.World;
+
         internal static void MarkComplete(Quest quest)
         {
             // This is not redundant because MarkComplete() can be called separately
             // from CompleteQuest().
-            if (quest.Completed)
+            if (quest.Completed || !CanTrack(quest))
                 return;
 
             var newIncomplete = new List<string>(IncompleteQuests);

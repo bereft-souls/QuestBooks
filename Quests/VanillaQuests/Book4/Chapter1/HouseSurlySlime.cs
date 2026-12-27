@@ -2,5 +2,5 @@
 
 public class HouseSurlySlime : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.TownSlimeRed);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.TownSlimeRed);
 }

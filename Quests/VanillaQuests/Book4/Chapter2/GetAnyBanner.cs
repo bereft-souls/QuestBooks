@@ -8,5 +8,7 @@ public class GetAnyBanner : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class GetAnyBannerCheck() : PlaceTileHook<GetAnyBanner>(static (_, _, _, item) => NPCLoader.BannerItemToNPC(item.type) != -1);
+    public class GetAnyBannerCheck() : PlaceTileHook<GetAnyBanner>(static (_, _, _, item) =>
+        // The first 22 banner styles are decorative. Only modded banners are known to NPCLoader.
+        item is not null && ((item.createTile == TileID.Banners && item.placeStyle >= 22) || NPCLoader.BannerItemToNPC(item.type) != -1));
 }

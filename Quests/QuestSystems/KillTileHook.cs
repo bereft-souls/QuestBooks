@@ -57,7 +57,11 @@ public abstract class KillTileHook : GlobalTile
         if (fail || effectOnly)
             return;
 
-        if (WorldGen.generatingWorld)
+        if (WorldGen.generatingWorld || !QuestLoader.QuestsLoaded)
+            return;
+
+        // Clients also run this for tiles that other players broke.
+        if (ReceivedTileEdits.Active)
             return;
 
         var matches = Predicate?.Invoke(i, j, type) ?? true;
@@ -66,6 +70,28 @@ public abstract class KillTileHook : GlobalTile
             return;
 
         Callback.Invoke(i, j, type);
+    }
+}
+
+// Tracks whether a multiplayer client is currently applying changes sent by the server.
+internal sealed class ReceivedTileEdits : ModSystem
+{
+    public static bool Active { get; private set; }
+
+    public override void Load() => On_MessageBuffer.GetData += Track;
+
+    private static void Track(On_MessageBuffer.orig_GetData orig, MessageBuffer self, int start, int length, out int messageType)
+    {
+        Active = Main.netMode == NetmodeID.MultiplayerClient;
+
+        try
+        {
+            orig(self, start, length, out messageType);
+        }
+        finally
+        {
+            Active = false;
+        }
     }
 }
 
@@ -163,7 +189,7 @@ public abstract class KillTileHook<TQuest> : KillTileHook
         Predicate = (_, _, type) => Match(type, getTileTypes);
     }
 
-    protected static void Complete(int x, int y, int type) => QuestBooksMod.MarkComplete<TQuest>();
+    protected static void Complete(int x, int y, int type) => QuestBooksMod.CompleteQuest<TQuest>();
 }
 
 public abstract class KillTileHook<TQuest, TModTile> : KillTileHook<TQuest>

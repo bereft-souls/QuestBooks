@@ -2,7 +2,7 @@
 
 public class HouseAllTownNPCs : VanillaQuest
 {
-    public override bool CheckCompletion() => AllNPCs(
+    public override bool CheckCompletion() => AllHousedNPCs(
         NPCID.Guide,
         NPCID.Merchant,
         NPCID.Nurse,

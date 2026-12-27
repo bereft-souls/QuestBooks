@@ -2,6 +2,8 @@
 
 public class EnterSpiders : VanillaQuest
 {
+    public override QuestType QuestType => QuestType.Player;
+
     public override bool CheckCompletion() => Main.LocalPlayer.InModBiome<SpiderNestBiome>();
 
     public sealed class SpiderNestBiome : ModBiome

@@ -99,7 +99,7 @@ public abstract class PlaceTileHook<TQuest> : PlaceTileHook
         Predicate = (_, _, tile, _) => Match(tile, type);
     }
 
-    public PlaceTileHook(bool[] set) : base(Complete)
+    public PlaceTileHook(Func<bool[]> set) : base(Complete)
     {
         ArgumentNullException.ThrowIfNull(set);
         Predicate = (_, _, tile, _) => Match(tile, set);

@@ -34,7 +34,26 @@ public class CraftSink : VanillaQuest
                 ItemID.LihzahrdSink,
                 ItemID.MartianSink,
                 ItemID.GlassSink,
-                ItemID.SpookySink
+                ItemID.SpookySink,
+                ItemID.BlueDungeonSink,
+                ItemID.GreenDungeonSink,
+                ItemID.PinkDungeonSink,
+                ItemID.MetalSink,
+                ItemID.GoldenSink,
+                ItemID.SteampunkSink,
+                ItemID.FrozenSink,
+                ItemID.MushroomSink,
+                ItemID.SlimeSink,
+                ItemID.CrystalSink,
+                ItemID.SpiderSinkSpiderSinkDoesWhateverASpiderSinkDoes,
+                ItemID.LesionSink,
+                ItemID.SolarSink,
+                ItemID.VortexSink,
+                ItemID.NebulaSink,
+                ItemID.StardustSink,
+                ItemID.SandstoneSink,
+                ItemID.CoralSink,
+                ItemID.BalloonSink
             );
     }
 
@@ -42,5 +61,5 @@ public class CraftSink : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class CraftSinkCheck() : CraftItemHook<CraftSink>(Sinks);
+    public class CraftSinkCheck() : CraftItemHook<CraftSink>(static () => Sinks);
 }

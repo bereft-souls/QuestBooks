@@ -1,28 +1,30 @@
-﻿using QuestBooks.Systems;
-
-namespace QuestBooks.Quests.VanillaQuests.Book4.Chapter1;
+﻿namespace QuestBooks.Quests.VanillaQuests.Book4.Chapter1;
 
 public class InteractTaxCollector : VanillaQuest
 {
     /// <summary>
-    ///     The amount of gold coins the player must have accumulated from taxes in order to complete the
+    ///     The amount of gold coins the player must collect from taxes at once in order to complete the
     ///     quest.
     /// </summary>
     public static readonly int Coins = Item.buyPrice(0, 25);
 
     public override QuestType QuestType => QuestType.Player;
 
-    public override void Load() => On_Player.CollectTaxes += Check;
-
     public override bool CheckCompletion() => false;
 
-    private static void Check(On_Player.orig_CollectTaxes orig, Player self)
+    public class InteractTaxCollectorCheck : GlobalNPC
     {
-        orig(self);
+        public override bool AppliesToEntity(NPC entity, bool lateInstantiation) => entity.type == NPCID.TaxCollector;
 
-        if (self.taxMoney < Coins)
-            return;
+        // This runs right before the coins are handed out. Their amount is adjusted by happiness.
+        public override void OnChatButtonClicked(NPC npc, bool firstButton)
+        {
+            var player = Main.LocalPlayer;
 
-        QuestBooksMod.MarkComplete<InteractTaxCollector>();
+            if (!firstButton || (int)(player.taxMoney / player.currentShoppingSettings.PriceAdjustment) < Coins)
+                return;
+
+            QuestBooksMod.CompleteQuest<InteractTaxCollector>();
+        }
     }
 }

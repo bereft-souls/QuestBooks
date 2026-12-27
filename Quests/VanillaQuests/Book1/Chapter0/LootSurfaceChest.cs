@@ -6,5 +6,6 @@ public class LootSurfaceChest : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class LootSurfaceChestCheck() : LootChestHook<LootSurfaceChest>(TileID.Containers, ChestFrames.Wood, ChestFrames.Gold);
+    public class LootSurfaceChestCheck() : LootChestHook<LootSurfaceChest>(
+        static (x, y, _) => Match(x, y, TileID.Containers, ChestFrames.Wood, ChestFrames.Gold) && ChestSystem.IsOnSurface(y) && !ChestSystem.IsInDungeon(x, y));
 }

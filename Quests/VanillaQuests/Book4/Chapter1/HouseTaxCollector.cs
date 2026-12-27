@@ -2,5 +2,5 @@
 
 public class HouseTaxCollector : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.TaxCollector);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.TaxCollector);
 }

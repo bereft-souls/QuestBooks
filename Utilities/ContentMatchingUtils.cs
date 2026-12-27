@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using Terraria.DataStructures;
 
 namespace QuestBooks.Utilities;
 
@@ -10,6 +9,8 @@ public static partial class Utils
     public static bool Match(Item item, int type) => item.type == type;
 
     public static bool Match(Item item, bool[] set) => set[item.type];
+
+    public static bool Match(Item item, Func<bool[]> getSet) => getSet()[item.type];
 
     public static bool Match(Item item, params int[] types) => types.Contains(item.type);
 
@@ -26,6 +27,8 @@ public static partial class Utils
     public static bool Match(NPC npc, int match) => npc.type == match || (match < 0 && npc.netID == match);
 
     public static bool Match(NPC npc, bool[] set) => set[npc.type];
+
+    public static bool Match(NPC npc, Func<bool[]> getSet) => getSet()[npc.type];
 
     public static bool Match(NPC npc, params int[] matches) => matches.Contains(npc.type);
 
@@ -50,11 +53,6 @@ public static partial class Utils
     public static bool Match(int type, Func<int[]> matches) => matches().Contains(type);
 
     public static bool Match<T>(int type) where T : ModItem => type == ModContent.ItemType<T>();
-
-    /// <summary>
-    /// Allows shorthand delegate matching access to <see cref="Match{T}(int)"/>
-    /// </summary>
-    public static bool Match<T>(FishingAttempt attempt, int drop, int npc, AdvancedPopupRequest sonar, Vector2 position) where T : ModItem => Match<T>(drop);
 
     public static bool Match(int type, Func<int> getContentType) => type == getContentType();
 

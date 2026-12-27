@@ -17,7 +17,7 @@ public class CraftAtEvilAltar : VanillaQuest
             if (!context.Recipe.HasTile(TileID.DemonAltar))
                 return;
 
-            QuestBooksMod.MarkComplete<CraftAtEvilAltar>();
+            QuestBooksMod.CompleteQuest<CraftAtEvilAltar>();
         }
     }
 }

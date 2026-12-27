@@ -17,7 +17,7 @@ public class UseNebulaFragments : VanillaQuest
             if (!context.Recipe.HasTile(TileID.LunarCraftingStation) || !context.Recipe.HasIngredient(ItemID.FragmentNebula))
                 return;
 
-            QuestBooksMod.MarkComplete<UseNebulaFragments>();
+            QuestBooksMod.CompleteQuest<UseNebulaFragments>();
         }
     }
 }

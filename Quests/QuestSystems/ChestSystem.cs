@@ -8,31 +8,11 @@ public sealed class ChestSystem : ModSystem
 {
     private sealed class ChestSystemGlobalTile : GlobalTile
     {
-        public override void RightClick(int i, int j, int type)
-        {
-            var index = Chest.FindChest(i, j);
-
-            if (index == -1)
-                return;
-
-            var chest = Main.chest[index];
-
-            flags[(chest.x, chest.y)] = true;
-        }
-
         public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
         {
-            if (fail)
-                return;
-
-            var index = Chest.FindChest(i, j);
-
-            if (index == -1)
-                return;
-
-            var chest = Main.chest[index];
-
-            flags.Remove((chest.x, chest.y));
+            // Every tile of a chest is killed when it breaks, including the top left one that it is stored under.
+            if (!fail && !effectOnly)
+                flags.Remove((i, j));
         }
     }
 
@@ -46,9 +26,54 @@ public sealed class ChestSystem : ModSystem
 
     private static readonly Dictionary<(int X, int Y), bool> flags = [];
 
+    // The chest that each player had open last update.
+    private static readonly int[] openChests = new int[Main.maxPlayers];
+
+    private static bool populated;
+
     public override void PostWorldGen() => Populate();
 
-    public override void ClearWorld() => flags.Clear();
+    public override void ClearWorld()
+    {
+        flags.Clear();
+        Array.Fill(openChests, -1);
+        populated = false;
+    }
+
+    // Open chests are known to the server, so this covers both singleplayer and multiplayer
+    // and only counts chests that were actually opened, not locked ones that were clicked.
+    public override void PostUpdatePlayers()
+    {
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+            return;
+
+        // Worlds generated without the mod have no chest data, so treat their existing chests as natural.
+        if (!populated)
+        {
+            populated = true;
+
+            if (flags.Count == 0)
+                Populate();
+        }
+
+        foreach (var player in Main.ActivePlayers)
+        {
+            var index = player.chest;
+
+            if (index == openChests[player.whoAmI])
+                continue;
+
+            openChests[player.whoAmI] = index;
+
+            if (index < 0 || Main.chest[index] is not { } chest || !IsNatural(chest.x, chest.y))
+                continue;
+
+            flags[(chest.x, chest.y)] = true;
+
+            foreach (var hook in ModContent.GetContent<LootChestHook>())
+                hook.OpenChest(chest.x, chest.y, Framing.GetTileSafely(chest.x, chest.y).TileType);
+        }
+    }
 
     public override void SaveWorldData(TagCompound tag) => Save(tag);
 
@@ -102,6 +127,10 @@ public sealed class ChestSystem : ModSystem
         return flags.TryGetValue((x, y), out var data) && data;
     }
 
+    public static bool IsInDungeon(int x, int y) => Main.wallDungeon[Framing.GetTileSafely(x, y).WallType];
+
+    public static bool IsOnSurface(int y) => y <= Main.worldSurface;
+
     private static void Populate()
     {
         for (var i = 0; i < Main.maxChests; i++)
@@ -111,7 +140,7 @@ public sealed class ChestSystem : ModSystem
             if (chest == null)
                 continue;
 
-            flags.Add((chest.x, chest.y), false);
+            flags[(chest.x, chest.y)] = false;
         }
     }
 
@@ -144,6 +173,6 @@ public sealed class ChestSystem : ModSystem
         var values = tag.GetList<bool>(ValuesTag);
 
         for (var i = 0; i < count; i++)
-            flags.Add(keys[i], values[i]);
+            flags[keys[i]] = values[i];
     }
 }

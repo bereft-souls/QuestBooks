@@ -7,8 +7,5 @@ public class CraftHardmodeAnvil : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class CraftHardmodeAnvilCheck() : CraftItemHook<CraftHardmodeAnvil>(MatchItem)
-    {
-        public static bool MatchItem(Item item) => item.createTile == TileID.MythrilAnvil || (ModContent.GetModTile(item.createTile)?.AdjTiles?.Contains(TileID.MythrilAnvil) ?? false);
-    }
+    public class CraftHardmodeAnvilCheck() : CraftItemHook<CraftHardmodeAnvil>(static item => item.createTile == TileID.MythrilAnvil || (ModContent.GetModTile(item.createTile)?.AdjTiles?.Contains(TileID.MythrilAnvil) ?? false));
 }

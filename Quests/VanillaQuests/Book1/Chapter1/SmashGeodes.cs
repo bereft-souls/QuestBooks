@@ -17,6 +17,8 @@ public class SmashGeodes : VanillaQuest
     /// </summary>
     public int GeodesSmashed { get; private set; }
 
+    public override QuestType QuestType => QuestType.Player;
+
     public override bool CheckCompletion() => GeodesSmashed >= GeodesTarget;
 
     public override void SaveProgress(TagCompound tag) => tag[Tag] = GeodesSmashed;

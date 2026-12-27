@@ -6,5 +6,5 @@ public class LootTempleChest : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class LootTempleChestCheck() : LootChestHook<LootTempleChest>(ChestFrames.Lihzahrd);
+    public class LootTempleChestCheck() : LootChestHook<LootTempleChest>(TileID.Containers, ChestFrames.Lihzahrd);
 }

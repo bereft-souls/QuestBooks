@@ -2,5 +2,5 @@
 
 public class HouseDryad : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Dryad);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Dryad);
 }

@@ -15,6 +15,6 @@ public class AlertMartiansProbe : VanillaQuest
         if (type != InvasionID.MartianMadness)
             return;
 
-        QuestBooksMod.MarkComplete<AlertMartiansProbe>();
+        QuestBooksMod.CompleteQuest<AlertMartiansProbe>();
     }
 }

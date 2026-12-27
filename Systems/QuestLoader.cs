@@ -110,15 +110,15 @@ namespace QuestBooks.Systems
                     QuestManager.UnloadedCompletedWorldQuests.Add(quest);
             }
 
+            foreach (var quest in QuestManager.WorldQuests.Values)
+                quest.LoadProgress(tag);
+
             // Immediately mark any quests that should have previously been completed
             foreach (var quest in QuestManager.IncompleteWorldQuests.Select(QuestManager.GetQuest).ToArray())
             {
                 if (quest.CheckCompletion())
                     QuestManager.MarkComplete(quest);
             }
-
-            foreach (var quest in QuestManager.WorldQuests.Values)
-                quest.LoadProgress(tag);
 
             QuestLogDrawer.ActiveStyle.LoadWorldData(tag);
         }
@@ -147,14 +147,14 @@ namespace QuestBooks.Systems
                         QuestManager.UnloadedCompletedPlayerQuests.Add(quest);
                 }
 
+                foreach (var quest in QuestManager.PlayerQuests.Values)
+                    quest.LoadProgress(tagCompound);
+
                 foreach (var quest in QuestManager.IncompletePlayerQuests.Select(QuestManager.GetQuest).ToArray())
                 {
                     if (quest.CheckCompletion())
                         QuestManager.MarkComplete(quest);
                 }
-
-                foreach (var quest in QuestManager.PlayerQuests.Values)
-                    quest.LoadProgress(tagCompound);
 
                 QuestLogDrawer.ActiveStyle.LoadPlayerData(tagCompound);
 
@@ -186,6 +186,10 @@ namespace QuestBooks.Systems
             // Only a world that has actually been loaded for play is "visited": the save right after world generation comes before any session.
             if (worldVisited)
                 tag[VisitedKey] = true;
+
+            foreach (var quest in QuestManager.WorldQuests?.Values ?? [])
+                quest.SaveProgress(tag);
+
             QuestLogDrawer.ActiveStyle.SaveWorldData(tag);
         }
 
@@ -193,8 +197,22 @@ namespace QuestBooks.Systems
         {
             public override void SaveData(TagCompound tag)
             {
+                // Players are also saved from the menu (e.g. when renaming), where no quests are active.
+                // Write back what was loaded so that their progress isn't wiped.
+                if (!QuestsLoaded || QuestManager.PlayerQuests is null)
+                {
+                    foreach (var (key, value) in tagCompound)
+                        tag[key] = value;
+
+                    return;
+                }
+
                 var playerQuests = QuestManager.CompletedPlayerQuests?.Concat(QuestManager.UnloadedCompletedPlayerQuests) ?? QuestManager.UnloadedCompletedPlayerQuests;
                 tag[TagKey] = playerQuests.ToArray();
+
+                foreach (var quest in QuestManager.PlayerQuests.Values)
+                    quest.SaveProgress(tag);
+
                 QuestLogDrawer.ActiveStyle.SavePlayerData(tag);
             }
         }
@@ -203,7 +221,17 @@ namespace QuestBooks.Systems
 
         // This is the first loading related method called on world entry.
         // We use it to reset which quests are considered "complete".
-        public override void OnWorldLoad() => QuestManager.ResetActiveQuests();
+        public override void OnWorldLoad()
+        {
+            QuestManager.ResetActiveQuests();
+
+            // OnEnterWorld never runs on a dedicated server, so its quests are ready from here.
+            if (Main.dedServ)
+            {
+                worldVisited = true;
+                QuestsLoaded = true;
+            }
+        }
 
         public override void OnWorldUnload() => QuestManager.UnloadActiveQuests();
 

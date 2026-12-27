@@ -27,5 +27,5 @@ public class CraftLunarPickaxe : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class CraftLunarPickaxeCheck() : CraftItemHook<CraftLunarPickaxe>(LunarPickaxes);
+    public class CraftLunarPickaxeCheck() : CraftItemHook<CraftLunarPickaxe>(static () => LunarPickaxes);
 }

@@ -1,11 +1,10 @@
 ﻿using QuestBooks.Systems;
-using Terraria.DataStructures;
 
 namespace QuestBooks.Quests.QuestSystems;
 
-public delegate bool CatchFishPredicate(FishingAttempt attempt, int drop, int npc, AdvancedPopupRequest sonar, Vector2 position);
+public delegate bool CatchFishPredicate(Item fish);
 
-public delegate void CatchFishCallback(FishingAttempt attempt, int drop, int npc, AdvancedPopupRequest sonar, Vector2 position);
+public delegate void CatchFishCallback(Item fish);
 
 public abstract class CatchFishHook : ModPlayer
 {
@@ -53,17 +52,16 @@ public abstract class CatchFishHook : ModPlayer
     /// </remarks>
     public CatchFishHook(CatchFishCallback callback) : this(null, callback) { }
 
-    public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+    // CatchFish runs as soon as something bites, and the player can still fail to reel it in.
+    // ModifyCaughtFish only runs once the catch is being handed to the player.
+    public override void ModifyCaughtFish(Item fish)
     {
-        if (itemDrop <= ItemID.None)
-            return;
-
-        var matches = Predicate?.Invoke(attempt, itemDrop, npcSpawn, sonar, sonarPosition) ?? true;
+        var matches = Predicate?.Invoke(fish) ?? true;
 
         if (!matches)
             return;
 
-        Callback.Invoke(attempt, itemDrop, npcSpawn, sonar, sonarPosition);
+        Callback.Invoke(fish);
     }
 }
 
@@ -98,7 +96,7 @@ public abstract class CatchFishHook<TQuest> : CatchFishHook
     public CatchFishHook(int type) : base(Complete)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(type);
-        Predicate = (_, drop, _, _, _) => Match(drop, type);
+        Predicate = fish => Match(fish, type);
     }
 
     /// <summary>
@@ -110,10 +108,10 @@ public abstract class CatchFishHook<TQuest> : CatchFishHook
     /// <exception cref="ArgumentNullException">
     ///     <paramref name="set"/> is null.
     /// </exception>
-    public CatchFishHook(bool[] set) : base(Complete)
+    public CatchFishHook(Func<bool[]> set) : base(Complete)
     {
         ArgumentNullException.ThrowIfNull(set);
-        Predicate = (_, drop, _, _, _) => Match(drop, set);
+        Predicate = fish => Match(fish, set);
     }
 
     /// <summary>
@@ -128,10 +126,10 @@ public abstract class CatchFishHook<TQuest> : CatchFishHook
     public CatchFishHook(params int[] types) : base(Complete)
     {
         ArgumentNullException.ThrowIfNull(types);
-        Predicate = (_, drop, _, _, _) => Match(drop, types);
+        Predicate = fish => Match(fish, types);
     }
 
-    private static void Complete(FishingAttempt attempt, int drop, int npc, AdvancedPopupRequest sonar, Vector2 position) => QuestBooksMod.MarkComplete<TQuest>();
+    private static void Complete(Item fish) => QuestBooksMod.CompleteQuest<TQuest>();
 }
 
 public abstract class CatchFishHook<TQuest, TModItem> : CatchFishHook<TQuest>

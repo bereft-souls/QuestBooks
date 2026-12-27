@@ -14,10 +14,10 @@ public class FishInLava : VanillaQuest
 
         public override void AI(Projectile projectile)
         {
-            if (!projectile.lavaWet)
+            if (projectile.owner != Main.myPlayer || !projectile.lavaWet)
                 return;
 
-            QuestBooksMod.MarkComplete<FishInLava>();
+            QuestBooksMod.CompleteQuest<FishInLava>();
         }
     }
 }

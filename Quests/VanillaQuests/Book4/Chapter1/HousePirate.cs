@@ -2,5 +2,5 @@
 
 public class HousePirate : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Pirate);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Pirate);
 }

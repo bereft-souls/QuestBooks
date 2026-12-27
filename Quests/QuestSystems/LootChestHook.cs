@@ -1,4 +1,5 @@
 ﻿using QuestBooks.Systems;
+using System.Linq;
 
 namespace QuestBooks.Quests.QuestSystems;
 
@@ -6,10 +7,13 @@ public delegate bool LootChestPredicate(int x, int y, int type);
 
 public delegate void LootChestCallback(int x, int y, int type);
 
-public abstract class LootChestHook : GlobalTile
+/// <summary>
+///     Invoked by <see cref="ChestSystem"/> whenever a player opens a naturally generated chest.
+/// </summary>
+public abstract class LootChestHook : ModType
 {
     /// <summary>
-    ///     Gets the predicate that determines whether this hook should be invoked when a tile is right-clicked.
+    ///     Gets the predicate that determines whether this hook should be invoked when a natural chest is opened.
     /// </summary>
     /// <remarks>
     ///     If <see langword="null"/>, evaluates as <see langword="true"/>.
@@ -17,7 +21,7 @@ public abstract class LootChestHook : GlobalTile
     public LootChestPredicate Predicate { get; init; }
 
     /// <summary>
-    ///     Gets the callback that is invoked when a tile is right-clicked and the predicate matches.
+    ///     Gets the callback that is invoked when a natural chest is opened and the predicate matches.
     /// </summary>
     public LootChestCallback Callback { get; init; }
 
@@ -25,10 +29,10 @@ public abstract class LootChestHook : GlobalTile
     ///     Initializes a new instance of the <see cref="LootChestHook"/> class with the specified predicate and callback.
     /// </summary>
     /// <param name="predicate">
-    ///     The predicate that determines whether this hook should be invoked when a tile is right-clicked.
+    ///     The predicate that determines whether this hook should be invoked when a natural chest is opened.
     /// </param>
     /// <param name="callback">
-    ///     The callback that is invoked when a tile is right-clicked and the predicate matches.
+    ///     The callback that is invoked when a natural chest is opened and the predicate matches.
     /// </param>
     /// <exception cref="ArgumentNullException">
     ///     <paramref name="callback"/> is <see langword="null"/>.
@@ -45,18 +49,23 @@ public abstract class LootChestHook : GlobalTile
     ///     Initializes a new instance of the <see cref="LootChestHook"/> class with the specified callback.
     /// </summary>
     /// <param name="callback">
-    ///     The callback that is invoked when a tile is right-clicked and the predicate matches.
+    ///     The callback that is invoked when a natural chest is opened and the predicate matches.
     /// </param>
     public LootChestHook(LootChestCallback callback) : this(null, callback) { }
 
-    public override void RightClick(int i, int j, int type)
+    protected sealed override void Register() => ModTypeLookup<LootChestHook>.Register(this);
+
+    /// <param name="x">The X coordinate of the chest's top left tile.</param>
+    /// <param name="y">The Y coordinate of the chest's top left tile.</param>
+    /// <param name="type">The type of the chest tile.</param>
+    internal void OpenChest(int x, int y, int type)
     {
-        var matches = Predicate?.Invoke(i, j, type) ?? true;
+        var matches = Predicate?.Invoke(x, y, type) ?? true;
 
         if (!matches)
             return;
 
-        Callback.Invoke(i, j, type);
+        Callback.Invoke(x, y, type);
     }
 }
 
@@ -67,7 +76,7 @@ public abstract class LootChestHook<TQuest> : LootChestHook
     ///     Initializes a new instance of the <see cref="LootChestHook{TQuest}"/> class with the specified predicate.
     /// </summary>
     /// <param name="predicate">
-    ///     The predicate that determines whether this hook should be invoked when a tile is right-clicked.
+    ///     The predicate that determines whether this hook should be invoked when a natural chest is opened.
     /// </param>
     public LootChestHook(LootChestPredicate predicate) : base(predicate, Complete) { }
 
@@ -121,21 +130,9 @@ public abstract class LootChestHook<TQuest> : LootChestHook
 
     protected static bool Match(int x, int y, int type, params int[] frames)
     {
-        if (!ChestSystem.IsNatural(x, y) || ChestSystem.IsExplored(x, y))
-        {
-            return false;
-        }
-
         var tile = Framing.GetTileSafely(x, y);
 
-        var match = false;
-
-        foreach (var frame in frames)
-        {
-            match |= tile.TileFrameX == frame * 36;
-        }
-
-        return match;
+        return tile.TileType == type && frames.Contains(tile.TileFrameX / 36);
     }
 
     protected static void Complete(int x, int y, int type) => QuestBooksMod.CompleteQuest<TQuest>();

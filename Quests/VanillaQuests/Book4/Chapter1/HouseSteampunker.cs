@@ -2,5 +2,5 @@
 
 public class HouseSteampunker : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Steampunker);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Steampunker);
 }

@@ -6,13 +6,15 @@ public class LootBiomeChest : VanillaQuest
 {
     public override bool CheckCompletion() => false;
 
-    public class LootBiomeChestCheck() : LootChestHook<LootBiomeChest>
-    (
-        TileID.Containers,
-        ChestFrames.DungeonCorruption,
-        ChestFrames.DungeonCrimson,
-        ChestFrames.DungeonHallow,
-        ChestFrames.DungeonJungle,
-        ChestFrames.DungeonTundra
-    );
+    public class LootBiomeChestCheck() : LootChestHook<LootBiomeChest>(static (x, y, _) =>
+        Match(x, y,
+            TileID.Containers,
+            ChestFrames.DungeonCorruption,
+            ChestFrames.DungeonCrimson,
+            ChestFrames.DungeonHallow,
+            ChestFrames.DungeonJungle,
+            ChestFrames.DungeonTundra
+        ) || Match(x, y,
+            TileID.Containers2,
+            ChestFrames.DungeonDesert));
 }

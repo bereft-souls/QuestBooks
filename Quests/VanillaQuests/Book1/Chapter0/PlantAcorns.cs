@@ -18,6 +18,8 @@ public class PlantAcorns : VanillaQuest
     /// </summary>
     public int AcornsPlanted { get; private set; }
 
+    public override QuestType QuestType => QuestType.Player;
+
     public override bool CheckCompletion() => AcornsPlanted >= AcornsTarget;
 
     public override void SaveProgress(TagCompound tag) => tag[Tag] = AcornsPlanted;

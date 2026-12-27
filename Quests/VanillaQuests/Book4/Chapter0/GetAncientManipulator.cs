@@ -2,5 +2,5 @@
 
 public class GetAncientManipulator : VanillaQuest
 {
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.LunarCraftingStation);
+    public override bool CheckCompletion() => AnyPlayer(static player => player.HasItem(ItemID.LunarCraftingStation));
 }

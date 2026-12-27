@@ -13,8 +13,8 @@ public class SurviveLongFall : VanillaQuest
 
     private static void Check(On_AchievementsHelper.orig_HandleSpecialEvent orig, Player player, int eventId)
     {
-        if (eventId == AchievementHelperID.Special.SurviveHugeFall)
-            QuestBooksMod.MarkComplete<SurviveLongFall>();
+        if (player.whoAmI == Main.myPlayer && eventId == AchievementHelperID.Special.SurviveHugeFall)
+            QuestBooksMod.CompleteQuest<SurviveLongFall>();
 
         orig(player, eventId);
     }

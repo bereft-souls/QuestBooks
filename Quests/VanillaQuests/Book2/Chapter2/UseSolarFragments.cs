@@ -17,7 +17,7 @@ public class UseSolarFragments : VanillaQuest
             if (!context.Recipe.HasTile(TileID.LunarCraftingStation) || !context.Recipe.HasIngredient(ItemID.FragmentSolar))
                 return;
 
-            QuestBooksMod.MarkComplete<UseSolarFragments>();
+            QuestBooksMod.CompleteQuest<UseSolarFragments>();
         }
     }
 }

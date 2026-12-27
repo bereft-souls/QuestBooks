@@ -12,10 +12,10 @@ public class CraftHallowedPickaxe : VanillaQuest
     {
         private static void Complete(Item item, RecipeItemCreationContext context)
         {
-            if (item.pick < 0 || !context.Recipe.HasIngredient(ItemID.HallowedBar))
+            if (item.pick <= 0 || !context.Recipe.HasIngredient(ItemID.HallowedBar))
                 return;
 
-            QuestBooksMod.MarkComplete<CraftHallowedPickaxe>();
+            QuestBooksMod.CompleteQuest<CraftHallowedPickaxe>();
         }
     }
 }

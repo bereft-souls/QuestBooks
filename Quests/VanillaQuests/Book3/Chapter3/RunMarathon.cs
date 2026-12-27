@@ -44,7 +44,10 @@ public class RunMarathon : VanillaQuest
 
         position ??= Main.LocalPlayer.position;
         var distance = Vector2.Distance(position.Value, Main.LocalPlayer.position);
-        PixelsTravelled += distance;
+
+        // Longer jumps than this are teleports or respawns. Riding a mount isn't travelling on foot either.
+        if (distance < 100f && !Main.LocalPlayer.mount.Active)
+            PixelsTravelled += distance;
         position = Main.LocalPlayer.position;
     }
 

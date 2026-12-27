@@ -13,8 +13,8 @@ public class KillWithMinecart : VanillaQuest
 
     private static void Check(On_AchievementsHelper.orig_HandleSpecialEvent orig, Player player, int eventId)
     {
-        if (eventId == AchievementHelperID.Special.Roadkill)
-            QuestBooksMod.MarkComplete<KillWithMinecart>();
+        if (player.whoAmI == Main.myPlayer && eventId == AchievementHelperID.Special.Roadkill)
+            QuestBooksMod.CompleteQuest<KillWithMinecart>();
 
         orig(player, eventId);
     }

@@ -2,5 +2,5 @@
 
 public class HousePainter : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Painter);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Painter);
 }

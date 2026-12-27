@@ -2,5 +2,5 @@
 
 public class HouseMerchant : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Merchant);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Merchant);
 }

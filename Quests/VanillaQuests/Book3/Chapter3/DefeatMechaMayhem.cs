@@ -1,19 +1,18 @@
-﻿using QuestBooks.Systems;
-using Terraria.GameContent.Achievements;
+﻿using Terraria.GameContent.Achievements;
 
 namespace QuestBooks.Quests.VanillaQuests.Book3.Chapter3;
 
 public class DefeatMechaMayhem : VanillaQuest
 {
-    public override void Load() => AchievementsHelper.OnProgressionEvent += Check;
+    public override void Load() => On_AchievementsHelper.NotifyProgressionEvent += Check;
 
     public override bool CheckCompletion() => false;
 
-    private static void Check(int eventId)
+    private static void Check(On_AchievementsHelper.orig_NotifyProgressionEvent orig, int eventId)
     {
-        if (eventId != AchievementHelperID.Events.DefeatedMechaMayhem)
-            return;
+        if (eventId == AchievementHelperID.Events.DefeatedMechaMayhem)
+            QuestBooksMod.CompleteQuest<DefeatMechaMayhem>();
 
-        QuestBooksMod.MarkComplete<DefeatMechaMayhem>();
+        orig(eventId);
     }
 }

@@ -10,12 +10,15 @@ public class DefeatBloodMoon : VanillaQuest
     {
         private bool cachedBloodMoon = false;
 
+        public override void ClearWorld() => cachedBloodMoon = false;
+
         public override void PostUpdateTime()
         {
             if (Main.netMode == NetmodeID.MultiplayerClient)
                 return;
 
-            if (!Main.bloodMoon && cachedBloodMoon)
+            // Starting another event can also cut this one short.
+            if (!Main.bloodMoon && cachedBloodMoon && Main.dayTime)
                 QuestBooksMod.CompleteQuest<DefeatBloodMoon>();
 
             cachedBloodMoon = Main.bloodMoon;

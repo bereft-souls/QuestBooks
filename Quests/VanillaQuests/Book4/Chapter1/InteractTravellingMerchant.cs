@@ -11,10 +11,10 @@ public class InteractTravellingMerchant : VanillaQuest
     {
         public override void OnCreated(Item item, ItemCreationContext context)
         {
-            if (context is not BuyItemCreationContext buy || buy.VendorNPC.type != NPCID.TravellingMerchant)
+            if (context is not BuyItemCreationContext buy || buy.VendorNPC?.type != NPCID.TravellingMerchant)
                 return;
 
-            QuestBooksMod.MarkComplete<InteractTravellingMerchant>();
+            QuestBooksMod.CompleteQuest<InteractTravellingMerchant>();
         }
     }
 }

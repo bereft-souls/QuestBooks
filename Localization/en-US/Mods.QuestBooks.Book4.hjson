@@ -48,7 +48,7 @@ Chapter0: {
 	CraftCauldron: {
 		Title: On Today's Menu: Cauldron Surprise
 		Contents: Construct a Cooking Pot [i:CookingPot], with which you can make plenty of food recipes!
-		Tooltip: Craft a Cauldron
+		Tooltip: Craft a Cooking Pot
 	}
 
 	GetHellforge: {

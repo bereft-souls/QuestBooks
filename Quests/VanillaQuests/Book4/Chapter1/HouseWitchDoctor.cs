@@ -2,5 +2,5 @@
 
 public class HouseWitchDoctor : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.WitchDoctor);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.WitchDoctor);
 }

@@ -5,7 +5,7 @@ namespace QuestBooks.Quests.QuestSystems;
 
 public delegate bool ChatNPCHookPredicate(NPC npc);
 
-public delegate void ChatNPCHookCallback(NPC npc, bool firstButton);
+public delegate void ChatNPCHookCallback(NPC npc);
 
 public abstract class ChatNPCHook : GlobalNPC
 {
@@ -25,14 +25,15 @@ public abstract class ChatNPCHook : GlobalNPC
 
     public override bool InstancePerEntity => true;
 
-    public override void OnChatButtonClicked(NPC npc, bool firstButton)
+    // Runs on the talking client when the dialogue opens, without needing any button to be clicked.
+    public override void GetChat(NPC npc, ref string chat)
     {
         var matches = Predicate?.Invoke(npc) ?? true;
 
         if (!matches)
             return;
 
-        Callback.Invoke(npc, firstButton);
+        Callback.Invoke(npc);
     }
 }
 
@@ -49,7 +50,7 @@ public abstract class ChatNPCHook<TQuest> : ChatNPCHook
         Predicate = npc => Match(npc, type);
     }
 
-    public ChatNPCHook(bool[] set) : base(Complete)
+    public ChatNPCHook(Func<bool[]> set) : base(Complete)
     {
         ArgumentNullException.ThrowIfNull(set);
         Predicate = npc => Match(npc, set);
@@ -73,7 +74,7 @@ public abstract class ChatNPCHook<TQuest> : ChatNPCHook
         Predicate = npc => Match(npc, getNpcTypes);
     }
 
-    protected static void Complete(NPC npc, bool firstButton) => QuestBooksMod.CompleteQuest<TQuest>();
+    protected static void Complete(NPC npc) => QuestBooksMod.CompleteQuest<TQuest>();
 }
 
 public abstract class ChatNPCHook<TQuest, TModNPC> : ChatNPCHook<TQuest>

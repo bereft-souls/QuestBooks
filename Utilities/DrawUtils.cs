@@ -235,8 +235,10 @@ namespace QuestBooks.Utilities
                             for (int i = 0; i < list3[l].Text.Length; i++)
                             {
                                 // TODO: hypen?, more efficient, binary search?, use ChatManager.GetStringSize to support other tags better.
-                                if (font.MeasureString(list3[l].Text.Substring(0, i)).X * list3[l].Scale < num2)
-                                    num3 = i;
+                                if (font.MeasureString(list3[l].Text.Substring(0, i)).X * list3[l].Scale >= num2)
+                                    break;
+
+                                num3 = i;
                             }
 
                             if (num3 < 0)
@@ -354,13 +356,11 @@ namespace QuestBooks.Utilities
                     continue;
                 }
 
-                string[] array = textSnippet.Text.Split('\n');
-                array = Regex.Split(textSnippet.Text, "(\n)");
+                string[] array = Regex.Split(textSnippet.Text, "(\n)");
                 bool flag = true;
                 foreach (string text in array)
                 {
-                    string[] array2 = Regex.Split(text, "( )");
-                    array2 = text.Split(' ');
+                    string[] array2 = text.Split(' ');
                     if (text == "\n")
                     {
                         vector.Y += (float)font.LineSpacing * num3 * baseScale.Y;
@@ -674,7 +674,7 @@ namespace QuestBooks.Utilities
             // Draw edges in clockwise order
             if (patchRectangle.RepeatEdges)
             {
-                for (int i = 0; i < targetTop.Width; i += patchTop.Height)
+                for (int i = 0; i < targetTop.Width; i += patchTop.Width)
                 {
                     int drawPos = targetTop.Left + i;
                     int targetWidth = targetTop.Right - drawPos;
@@ -689,13 +689,13 @@ namespace QuestBooks.Utilities
                     int targetHeight = targetRight.Bottom - drawPos;
 
                     patchRight.Height = Math.Min(patchRight.Height, targetHeight);
-                    spriteBatch.Draw(patchRectangle, new Vector2(targetLeft.Left, drawPos), patchRight, drawColor);
+                    spriteBatch.Draw(patchRectangle, new Vector2(targetRight.Left, drawPos), patchRight, drawColor);
                 }
 
                 for (int i = targetBottom.Width - patchBottom.Width; i > -patchBottom.Width; i -= patchBottom.Width)
                 {
                     int drawPos = targetBottom.Left + i;
-                    int targetWidth = drawPos + patchBottom.Width;
+                    int targetWidth = i + patchBottom.Width;
 
                     if (targetWidth < patchBottom.Width)
                     {
@@ -710,7 +710,7 @@ namespace QuestBooks.Utilities
                 for (int i = targetLeft.Height - patchLeft.Height; i > -patchLeft.Height; i -= patchLeft.Height)
                 {
                     int drawPos = targetLeft.Top + i;
-                    int targetHeight = drawPos + patchLeft.Height;
+                    int targetHeight = i + patchLeft.Height;
 
                     if (targetHeight < patchLeft.Height)
                     {

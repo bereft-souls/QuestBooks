@@ -292,7 +292,7 @@ namespace QuestBooks
             return ((string)args[0]).ToLower() switch
             {
                 "getquest" => DynamicDict.Wrap(GetQuest(args[1] as string)),
-                "trygetquest" => (TryGetQuest(args[1] as string, out var quest), DynamicDict.Wrap(quest)),
+                "trygetquest" => (TryGetQuest(args[1] as string, out var quest), quest is null ? null : DynamicDict.Wrap(quest)),
                 "completequest" => Void(() => CompleteQuest(args[1] as string)),
                 "markcomplete" => Void(() => MarkComplete(args[1] as string)),
                 "markincomplete" => Void(() => MarkIncomplete(args[1] as string)),

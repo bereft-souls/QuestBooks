@@ -2,5 +2,7 @@
 
 public class EnterHive : VanillaQuest
 {
+    public override QuestType QuestType => QuestType.Player;
+
     public override bool CheckCompletion() => Main.LocalPlayer.ZoneHive;
 }

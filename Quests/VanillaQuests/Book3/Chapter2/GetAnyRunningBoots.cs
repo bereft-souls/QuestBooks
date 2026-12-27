@@ -1,6 +1,4 @@
-﻿
-using QuestBooks.Utilities;
-using System.Linq;
+﻿using QuestBooks.Utilities;
 
 namespace QuestBooks.Quests.VanillaQuests.Book3.Chapter2;
 
@@ -19,7 +17,11 @@ public class GetAnyRunningBoots : VanillaQuest
                 ItemID.HermesBoots,
                 ItemID.FlurryBoots,
                 ItemID.LightningBoots,
-                ItemID.TerrasparkBoots
+                ItemID.TerrasparkBoots,
+                ItemID.SandBoots,
+                ItemID.AmphibianBoots,
+                ItemID.FairyBoots,
+                ItemID.HellfireTreads
             );
     }
 
@@ -27,5 +29,5 @@ public class GetAnyRunningBoots : VanillaQuest
 
     public override QuestType QuestType => QuestType.Player;
 
-    public override bool CheckCompletion() => Main.LocalPlayer.EnumerateInventory().Any(slot => Boots[slot.Item.type]);
+    public override bool CheckCompletion() => Main.LocalPlayer.HasAnyItem(Boots);
 }

@@ -17,7 +17,7 @@ public class CraftMeteorGear : VanillaQuest
             if (!context.Recipe.HasIngredient(ItemID.MeteoriteBar))
                 return;
 
-            QuestBooksMod.MarkComplete<CraftMeteorGear>();
+            QuestBooksMod.CompleteQuest<CraftMeteorGear>();
         }
     }
 }

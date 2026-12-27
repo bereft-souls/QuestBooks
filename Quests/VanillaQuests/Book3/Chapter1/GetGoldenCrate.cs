@@ -8,5 +8,5 @@ public class GetGoldenCrate : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class GetGoldenCrateCheck() : CatchFishHook<GetGoldenCrate>(ItemID.GoldenCrate);
+    public class GetGoldenCrateCheck() : CatchFishHook<GetGoldenCrate>(ItemID.GoldenCrate, ItemID.GoldenCrateHard);
 }

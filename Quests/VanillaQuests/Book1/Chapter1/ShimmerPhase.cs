@@ -10,32 +10,32 @@ public class ShimmerPhase : VanillaQuest
     /// </summary>
     public const int Target = 200;
 
-    private int start;
-    private int end;
-
     public override QuestType QuestType => QuestType.Player;
 
-    public override bool CheckCompletion() => Math.Abs(end - start) >= Target;
-
-    public void Start(Player player) => start = player.Center.ToTileCoordinates().Y;
-
-    public void End(Player player) => end = player.Center.ToTileCoordinates().Y;
+    public override bool CheckCompletion() => false;
 
     public sealed class ShimmerPhaseCheck : ModPlayer
     {
-        private bool flag;
+        private int? start;
+
+        public override void OnEnterWorld() => start = null;
 
         public override void PostUpdate()
         {
-            var shimmering = Player.shimmering;
+            if (Player.whoAmI != Main.myPlayer)
+                return;
 
-            if (shimmering && !flag)
-                QuestManager.GetQuest<ShimmerPhase>().Start(Player);
+            if (!Player.shimmering)
+            {
+                start = null;
+                return;
+            }
 
-            if (!shimmering && flag)
-                QuestManager.GetQuest<ShimmerPhase>().End(Player);
+            var depth = Player.Center.ToTileCoordinates().Y;
+            start ??= depth;
 
-            flag = shimmering;
+            if (Math.Abs(depth - start.Value) >= Target)
+                QuestBooksMod.CompleteQuest<ShimmerPhase>();
         }
     }
 }

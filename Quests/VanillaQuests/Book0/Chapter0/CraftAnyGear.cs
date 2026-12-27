@@ -15,7 +15,11 @@ public class CraftAnyGear : VanillaQuest
             if (item.pick > 0 || item.hammer > 0 || item.axe > 0)
                 return false;
 
-            if (item.defense <= 0 && item.damage <= 0)
+            // Ammo deals damage, but is not gear
+            if (item.ammo != AmmoID.None)
+                return false;
+
+            if (item.defense <= 0 && item.damage <= 0 && (!item.accessory || item.vanity))
                 return false;
 
             return true;

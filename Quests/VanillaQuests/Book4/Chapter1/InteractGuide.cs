@@ -49,7 +49,8 @@ public class InteractGuide : VanillaQuest
         if (!guide)
             return;
 
-        var item = Main.guideItem;
+        // Main.guideItem is only updated once the click has been fully handled.
+        var item = inv[slot];
         var cache = quest.MaterialsCache;
 
         if (item.IsAir || cache.Contains(item.type))

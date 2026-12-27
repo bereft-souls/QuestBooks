@@ -13,6 +13,6 @@ public class InteractDyeTrader : VanillaQuest
     private static void Check(On_Player.orig_GetDyeTraderReward orig, Player self, NPC dyeTrader)
     {
         orig(self, dyeTrader);
-        QuestBooksMod.MarkComplete<InteractDyeTrader>();
+        QuestBooksMod.CompleteQuest<InteractDyeTrader>();
     }
 }

@@ -2,5 +2,5 @@
 
 public class GetHellforge : VanillaQuest
 {
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.Hellforge);
+    public override bool CheckCompletion() => AnyPlayer(static player => player.HasItem(ItemID.Hellforge));
 }

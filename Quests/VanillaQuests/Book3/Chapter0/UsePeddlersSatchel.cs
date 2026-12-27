@@ -2,7 +2,8 @@
 
 public class UsePeddlersSatchel : VanillaQuest
 {
-    public override QuestType QuestType => QuestType.Player;
+    // The effect of the item applies to the whole world.
+    public override QuestType QuestType => QuestType.World;
 
     public override bool CheckCompletion() => NPC.peddlersSatchelWasUsed;
 }

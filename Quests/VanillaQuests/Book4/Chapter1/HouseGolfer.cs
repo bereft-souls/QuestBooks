@@ -2,5 +2,5 @@
 
 public class HouseGolfer : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Golfer);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Golfer);
 }

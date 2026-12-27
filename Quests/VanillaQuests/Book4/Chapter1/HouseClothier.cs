@@ -2,5 +2,5 @@
 
 public class HouseClothier : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Clothier);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Clothier);
 }

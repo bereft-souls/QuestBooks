@@ -15,7 +15,13 @@ public class CraftHardmodeOrePickaxes : VanillaQuest
                 ItemID.MythrilPickaxe,
                 ItemID.OrichalcumPickaxe,
                 ItemID.AdamantitePickaxe,
-                ItemID.TitaniumPickaxe
+                ItemID.TitaniumPickaxe,
+                ItemID.CobaltDrill,
+                ItemID.PalladiumDrill,
+                ItemID.MythrilDrill,
+                ItemID.OrichalcumDrill,
+                ItemID.AdamantiteDrill,
+                ItemID.TitaniumDrill
             );
     }
 

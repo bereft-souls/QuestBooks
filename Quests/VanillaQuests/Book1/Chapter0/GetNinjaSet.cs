@@ -15,10 +15,10 @@ public class GetNinjaSet : VanillaQuest
 
         public override bool? UseItem(Item item, Player player)
         {
-            if (player.HasArmorSet(ItemID.NinjaHood, ItemID.NinjaShirt, ItemID.NinjaPants))
-                QuestBooksMod.MarkComplete<GetNinjaSet>();
+            if (player.whoAmI == Main.myPlayer && player.HasArmorSet(ItemID.NinjaHood, ItemID.NinjaShirt, ItemID.NinjaPants))
+                QuestBooksMod.CompleteQuest<GetNinjaSet>();
 
-            return true;
+            return null;
         }
     }
 }

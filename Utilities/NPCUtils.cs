@@ -72,4 +72,32 @@ public static partial class Utils
 
         return true;
     }
+
+    /// <summary>
+    ///     Determines whether a town NPC has moved into a house.
+    /// </summary>
+    public static bool IsHoused(this NPC npc)
+    {
+        if (!npc.townNPC || npc.type == NPCID.OldMan || npc.homeless)
+            return false;
+
+        // NPCs that were just spawned or rescued aren't flagged as homeless until the game has looked for a room,
+        // so make sure that their home has the background wall every valid room needs.
+        for (var i = 1; i <= 3; i++)
+            if (Main.wallHouse[Framing.GetTileSafely(npc.homeTileX, npc.homeTileY - i).WallType])
+                return true;
+
+        return false;
+    }
+
+    public static bool AnyHousedNPC(int type) => AnyNPCs(npc => npc.type == type && npc.IsHoused());
+
+    public static bool AllHousedNPCs(params int[] types)
+    {
+        foreach (var type in types)
+            if (!AnyHousedNPC(type))
+                return false;
+
+        return true;
+    }
 }

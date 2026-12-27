@@ -17,7 +17,7 @@ public class UseStardustFragments : VanillaQuest
             if (!context.Recipe.HasTile(TileID.LunarCraftingStation) || !context.Recipe.HasIngredient(ItemID.FragmentStardust))
                 return;
 
-            QuestBooksMod.MarkComplete<UseStardustFragments>();
+            QuestBooksMod.CompleteQuest<UseStardustFragments>();
         }
     }
 }

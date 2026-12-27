@@ -2,5 +2,5 @@
 
 public class GetAlchemyStation : VanillaQuest
 {
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.AlchemyTable);
+    public override bool CheckCompletion() => AnyPlayer(static player => player.HasItem(ItemID.AlchemyTable));
 }

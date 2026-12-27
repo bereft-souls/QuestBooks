@@ -25,10 +25,12 @@ public class GetEveryTrophy : VanillaQuest
         ItemID.PlanteraTrophy,
         ItemID.GolemTrophy,
         ItemID.DukeFishronTrophy,
+        ItemID.FairyQueenTrophy,
         ItemID.AncientCultistTrophy,
-        ItemID.BetsyMasterTrophy,
+        ItemID.BossTrophyBetsy,
         ItemID.MoonLordTrophy,
-        ItemID.OgreMasterTrophy,
+        ItemID.BossTrophyDarkmage,
+        ItemID.BossTrophyOgre,
         ItemID.FlyingDutchmanTrophy,
         ItemID.MourningWoodTrophy,
         ItemID.PumpkingTrophy,
@@ -55,7 +57,7 @@ public class GetEveryTrophy : VanillaQuest
     }
 
     public override void SaveProgress(TagCompound tag) => tag[TagKey] = CollectedTrophies.ToArray();
-    public override void LoadProgress(TagCompound tag) { foreach (int trophyType in tag.GetIntArray(TagKey)) CollectedTrophies.Add(trophyType); }
+    public override void LoadProgress(TagCompound tag) => CollectedTrophies.UnionWith(tag.GetIntArray(TagKey));
 
     public override bool CheckCompletion() => AllTrophies.All(CollectedTrophies.Contains);
 }

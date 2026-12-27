@@ -31,10 +31,10 @@ namespace QuestBooks.Systems
         public override void WritePacket(ModPacket modPacket)
         {
             // Write the number of completed quests.
-            modPacket.Write(QuestManager.CompletedQuests.Length);
+            modPacket.Write(QuestManager.CompletedWorldQuests.Length);
 
             // Write each completed quest.
-            foreach (var quest in QuestManager.CompletedQuests)
+            foreach (var quest in QuestManager.CompletedWorldQuests)
                 modPacket.WriteNullTerminatedString(quest);
 
             // Whether the world is brand new, for the starting notifications.

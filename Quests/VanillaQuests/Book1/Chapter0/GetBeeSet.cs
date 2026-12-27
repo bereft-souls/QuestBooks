@@ -15,10 +15,10 @@ public class GetBeeSet : VanillaQuest
 
         public override bool? UseItem(Item item, Player player)
         {
-            if (player.HasArmorSet(ItemID.BeeHat, ItemID.BeeBreastplate, ItemID.BeeGreaves))
-                QuestBooksMod.MarkComplete<GetBeeSet>();
+            if (player.whoAmI == Main.myPlayer && player.HasArmorSet(ItemID.BeeHat, ItemID.BeeBreastplate, ItemID.BeeGreaves))
+                QuestBooksMod.CompleteQuest<GetBeeSet>();
 
-            return true;
+            return null;
         }
     }
 }

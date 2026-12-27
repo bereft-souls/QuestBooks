@@ -3,6 +3,8 @@ namespace QuestBooks.Quests.VanillaQuests.Book1.Chapter1;
 
 public class EnterAbandonedTrack : VanillaQuest
 {
+    public override QuestType QuestType => QuestType.Player;
+
     public override bool CheckCompletion() => Main.LocalPlayer.InModBiome<AbandonedTrackBiome>();
 
     public sealed class AbandonedTrackBiome : ModBiome

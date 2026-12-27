@@ -14,10 +14,10 @@ public class FishInHoney : VanillaQuest
 
         public override void AI(Projectile projectile)
         {
-            if (!projectile.honeyWet)
+            if (projectile.owner != Main.myPlayer || !projectile.honeyWet)
                 return;
 
-            QuestBooksMod.MarkComplete<FishInHoney>();
+            QuestBooksMod.CompleteQuest<FishInHoney>();
         }
     }
 }

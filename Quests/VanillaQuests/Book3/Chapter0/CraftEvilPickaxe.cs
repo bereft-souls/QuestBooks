@@ -20,5 +20,5 @@ public class CraftEvilPickaxe : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class CraftEvilPickaxeCheck() : CraftItemHook<CraftEvilPickaxe>(EvilPickaxes);
+    public class CraftEvilPickaxeCheck() : CraftItemHook<CraftEvilPickaxe>(static () => EvilPickaxes);
 }

@@ -112,7 +112,7 @@ public abstract class CraftItemHook<TQuest> : CraftItemHook
     /// <exception cref="ArgumentNullException">
     ///     <paramref name="set"/> is <see langword="null"/>.
     /// </exception>
-    public CraftItemHook(bool[] set) : base(Complete)
+    public CraftItemHook(Func<bool[]> set) : base(Complete)
     {
         ArgumentNullException.ThrowIfNull(set);
         Predicate = item => Match(item, set);
@@ -133,7 +133,7 @@ public abstract class CraftItemHook<TQuest> : CraftItemHook
         Predicate = item => Match(item, types);
     }
 
-    protected static void Complete(Item item, RecipeItemCreationContext context) => QuestBooksMod.MarkComplete<TQuest>();
+    protected static void Complete(Item item, RecipeItemCreationContext context) => QuestBooksMod.CompleteQuest<TQuest>();
 }
 
 public abstract class CraftItemHook<TQuest, TModItem> : CraftItemHook<TQuest>

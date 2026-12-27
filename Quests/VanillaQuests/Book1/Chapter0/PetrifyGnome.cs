@@ -14,7 +14,7 @@ public class PetrifyGnome : VanillaQuest
     private static void Check(On_AchievementsHelper.orig_NotifyProgressionEvent orig, int eventId)
     {
         if (eventId == AchievementHelperID.Events.TurnGnomeToStatue)
-            QuestBooksMod.MarkComplete<PetrifyGnome>();
+            QuestBooksMod.CompleteQuest<PetrifyGnome>();
 
         orig(eventId);
     }

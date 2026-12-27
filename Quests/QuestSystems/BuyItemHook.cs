@@ -113,7 +113,7 @@ public abstract class BuyItemHook<TQuest> : BuyItemHook
     /// <exception cref="ArgumentNullException">
     ///     <paramref name="set"/> is null.
     /// </exception>
-    public BuyItemHook(bool[] set) : base(Complete)
+    public BuyItemHook(Func<bool[]> set) : base(Complete)
     {
         ArgumentNullException.ThrowIfNull(set);
         Predicate = item => Match(item, set);
@@ -134,7 +134,7 @@ public abstract class BuyItemHook<TQuest> : BuyItemHook
         Predicate = item => Match(item, matches);
     }
 
-    protected static void Complete(Item item, BuyItemCreationContext context) => QuestBooksMod.MarkComplete<TQuest>();
+    protected static void Complete(Item item, BuyItemCreationContext context) => QuestBooksMod.CompleteQuest<TQuest>();
 }
 
 public abstract class BuyItemHook<TQuest, TModItem> : BuyItemHook<TQuest>

@@ -15,7 +15,7 @@ public class FlyKwadRacer : VanillaQuest
             if (projectile.position.Y - projectile.height > 16f * Main.offScreenRange / 2f)
                 return;
 
-            QuestBooksMod.MarkComplete<FlyKwadRacer>();
+            QuestBooksMod.CompleteQuest<FlyKwadRacer>();
         }
     }
 }

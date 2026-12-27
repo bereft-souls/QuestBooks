@@ -2,5 +2,5 @@
 
 public class GetBastStatue : VanillaQuest
 {
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.CatBast);
+    public override bool CheckCompletion() => AnyPlayer(static player => player.HasItem(ItemID.CatBast));
 }

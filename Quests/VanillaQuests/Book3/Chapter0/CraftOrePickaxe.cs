@@ -26,5 +26,5 @@ public class CraftOrePickaxe : VanillaQuest
 
     public override bool CheckCompletion() => false;
 
-    public class CraftOrePickaxeCheck() : CraftItemHook<CraftOrePickaxe>(OrePickaxes);
+    public class CraftOrePickaxeCheck() : CraftItemHook<CraftOrePickaxe>(static () => OrePickaxes);
 }

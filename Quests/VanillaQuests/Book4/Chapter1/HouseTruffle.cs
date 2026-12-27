@@ -2,5 +2,5 @@
 
 public class HouseTruffle : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Truffle);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Truffle);
 }

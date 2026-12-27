@@ -17,7 +17,7 @@ public class UnlockShadowChest : VanillaQuest
         var unlocked = orig(x, y);
 
         if (locked && unlocked)
-            QuestBooksMod.MarkComplete<UnlockShadowChest>();
+            QuestBooksMod.CompleteQuest<UnlockShadowChest>();
 
         return unlocked;
     }

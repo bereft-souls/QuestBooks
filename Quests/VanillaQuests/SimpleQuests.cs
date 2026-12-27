@@ -1,4 +1,6 @@
-﻿namespace QuestBooks.Quests.VanillaQuests;
+﻿using Terraria.ModLoader.IO;
+
+namespace QuestBooks.Quests.VanillaQuests;
 
 /// <summary>
 /// Intended for internal QuestBooks use.<br/>
@@ -29,6 +31,7 @@ public abstract class InfoQuest : VanillaQuest
 {
     public override QuestType QuestType => QuestType.Player;
 
+    // Only the last viewed quest is tracked, so that quests can be marked incomplete without instantly completing again.
     public static Type InfoType = null!;
 
     public override void MakeSimpleInfoPage(out string title, out string contents, out Texture2D texture)
@@ -38,6 +41,9 @@ public abstract class InfoQuest : VanillaQuest
     }
 
     public override bool CheckCompletion() => InfoType == this.GetType();
+
+    // Players are saved when leaving a world, so this keeps the last viewed quest from completing for the next character.
+    public override void SaveProgress(TagCompound tag) => InfoType = null;
 }
 
 internal class Placeholder : Quest

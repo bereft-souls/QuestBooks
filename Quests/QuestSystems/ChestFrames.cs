@@ -186,5 +186,13 @@ public static class ChestFrames
     /// </remarks>
     public const int Sandstone = 10;
 
+    /// <summary>
+    ///     The frame number of a dungeon chest tile.
+    /// </summary>
+    /// <remarks>
+    ///     Belongs to the <see cref="TileID.Containers2"/> tile type.
+    /// </remarks>
+    public const int DungeonDesert = 12;
+
     // TODO: Complete the rest of the chest frames.
 }

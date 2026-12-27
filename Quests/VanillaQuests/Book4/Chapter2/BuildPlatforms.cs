@@ -23,15 +23,16 @@ public class BuildPlatforms : VanillaQuest
             if (!TileID.Sets.Platforms[type])
                 return;
 
+            if (CountRow(i, j) < Target)
+                return;
+
             for (var k = 1; k <= Tolerance; k++)
             {
-                var above = CountRow(i, j + k);
-                var below = CountRow(i, j - k);
-
-                if (above < Target || below < Target)
+                if (CountRow(i, j + k) < Target && CountRow(i, j - k) < Target)
                     continue;
 
-                QuestBooksMod.MarkComplete<BuildPlatforms>();
+                QuestBooksMod.CompleteQuest<BuildPlatforms>();
+                return;
             }
         }
 
@@ -43,7 +44,7 @@ public class BuildPlatforms : VanillaQuest
             {
                 var tile = Framing.GetTileSafely(x + direction * i, y);
 
-                if (TileID.Sets.Platforms[tile.TileType])
+                if (tile.HasTile && TileID.Sets.Platforms[tile.TileType])
                     count++;
                 else
                     break;
@@ -52,6 +53,6 @@ public class BuildPlatforms : VanillaQuest
             return count;
         }
 
-        private static int CountRow(int x, int y) => CountPlatforms(x, y, 1) + CountPlatforms(x, y, -1);
+        private static int CountRow(int x, int y) => CountPlatforms(x, y, 1) + CountPlatforms(x - 1, y, -1);
     }
 }

@@ -2,5 +2,5 @@
 
 public class HouseDyeTrader : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.DyeTrader);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.DyeTrader);
 }

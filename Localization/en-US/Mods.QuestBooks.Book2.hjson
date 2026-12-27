@@ -99,7 +99,7 @@ Chapter0: {
 	KillHardmodeBloodMoonReel: {
 		Title: It Came From the Blood Lake
 		Contents: Fish up a Hardmode Blood Moon monster [npc:BloodEelHead][npc:GoblinShark] and defeat it for special loot.
-		Tooltip: Get a rare drop from a Blood Eel or Hemogoblin Shark
+		Tooltip: Defeat a Blood Eel or Hemogoblin Shark
 	}
 
 	GetHardmodeWingMaterial: {

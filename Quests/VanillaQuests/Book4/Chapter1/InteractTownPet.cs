@@ -14,6 +14,6 @@ public class InteractTownPet : VanillaQuest
     {
         orig(self, index);
 
-        QuestBooksMod.MarkComplete<InteractTownPet>();
+        QuestBooksMod.CompleteQuest<InteractTownPet>();
     }
 }

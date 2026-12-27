@@ -17,7 +17,7 @@ public class CraftHellstoneGear : VanillaQuest
             if (!context.Recipe.HasIngredient(ItemID.HellstoneBar))
                 return;
 
-            QuestBooksMod.MarkComplete<CraftHellstoneGear>();
+            QuestBooksMod.CompleteQuest<CraftHellstoneGear>();
         }
     }
 }

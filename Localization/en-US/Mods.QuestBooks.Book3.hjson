@@ -451,13 +451,150 @@ Chapter1: {
 		Tooltip: Complete 200 Angler quests
 	}
 
+	// --------------------
+	// <-> Food & Herbs <->
+	
+	GetHerbs: {
+		Title: Flora of the World
+		Contents: Collect the special herbs [i:Daybloom] that grow across the world's many biomes. Keep any seeds you find; they can be planted in clay pots or planter boxes to grow your own!
+		Tooltip: Carry 3 different types of herbs
+	}
+
+	BuyPlanterBoxes: {
+		Title: Herb Agriculture
+		Contents: Purchase Planter Boxes from the Dryad [npc:Dryad], the perfect home for growing herbs. She will sell more kinds as you progress!
+		Tooltip: Buy 5 Planter Boxes
+	}
+
+	BuildHerbGarden: {
+		Title: Gardener Supreme
+		Contents: Set up a row of Planter Boxes for every type of herb, each planted with its matching seeds, and never run out of ingredients again!
+		Tooltip: Plant a row of 30 matching herbs and planter boxes for each type of herb
+	}
+
+	CookAnyFood: {
+		Title: Bon Appetite!
+		Contents:
+			'''
+			Cook, roast or bake something to eat! Food makes you Well Fed, giving a minor boost to all of your stats.
+
+			Fruit shaken from trees will do in a pinch, but a proper recipe keeps you full for longer.
+			'''
+		Tooltip: Make any food
+	}
+
+	CookGourmetFood: {
+		Title: Truly Gourmet
+		Contents: Prepare a great meal that leaves you Plenty Satisfied, moderately increasing your stats.
+		Tooltip: Make any food that grants Plenty Satisfied
+	}
+
+	GetGoldenDelight: {
+		Title: Feast of Midas
+		Contents: Obtain a Golden Delight [i:GoldenDelight], a meal of the highest quality! It leaves you Exquisitely Stuffed, giving a major boost to your stats.
+		Tooltip: Obtain a Golden Delight
+	}
+
 	// -----------------------
 	// <-> Potions & Buffs <->
 	
-	PotionsTBD: {
-		Title: ---
-		Contents: ""
-		Tooltip: ---
+	CraftAnyPotion: {
+		Title: Bottoms Up!
+		Contents:
+			'''
+			Brew a potion at a placed Bottle [i:Bottle] using herbs and other special ingredients.
+
+			Potions grant temporary buffs that can increase your stats, affect enemy spawns, or do something else entirely!
+			'''
+		Tooltip: Brew any potion using herbs
+	}
+
+	CraftDefensivePotion: {
+		Title: Liquid Armor
+		Contents: Brew a potion that keeps you standing, whether by toughening your skin, speeding up your recovery or punishing those who strike you.
+		Tooltip: Brew an Ironskin, Regeneration, Endurance, Lifeforce, Heartreach, Warmth or Thorns Potion
+	}
+
+	CraftUtilityPotion: {
+		Title: Tricks of the Trade
+		Contents: Brew a potion that makes life easier, whether you're mining, building or finding your way in the dark.
+		Tooltip: Brew a Night Owl, Shine, Builder, Mining, Obsidian Skin, Hunter, Dangersense, Battle, Calming or Biome Sight Potion
+	}
+
+	CraftFishingPotion: {
+		Title: Drink, Fish, Brew, Repeat
+		Contents: Brew a potion to give yourself an edge at the water's edge.
+		Tooltip: Brew a Fishing, Crate or Sonar Potion
+	}
+
+	CraftClassPotion: {
+		Title: Going Even Further Beyond!!
+		Contents: Brew a drink that suits your fighting style. There's something for every class!
+		Tooltip: Brew an Ammo Reservation, Archery, Mana Regeneration, Magic Power or Summoning Potion, or some Ale
+	}
+
+	CraftCombatPotion: {
+		Title: Wrath of the Glug
+		Contents: Brew a potion that makes you hit harder, whatever your weapon of choice.
+		Tooltip: Brew a Wrath, Rage, Inferno or Titan Potion
+	}
+
+	CraftMovementPotion: {
+		Title: Don't Use Speed, Drink Speed Instead!
+		Contents: Brew a potion that changes how you get around, be it by land, sea or sky.
+		Tooltip: Brew a Swiftness, Featherfall, Gravitation, Water Walking or Flipper Potion
+	}
+
+	CraftHealingPotion: {
+		Title: You've Got a Prescription for That?
+		Contents: Using Glowing Mushrooms [i:GlowingMushroom], turn your Lesser Healing Potions into something a little stronger.
+		Tooltip: Brew a Healing Potion
+	}
+
+	CraftGreaterHealingPotion: {
+		Title: Fairy Healing
+		Contents: Using new materials found within the Hallow, brew a Greater Healing Potion. [i:GreaterHealingPotion]
+		Tooltip: Brew a Greater Healing Potion
+	}
+
+	CraftSuperHealingPotion: {
+		Title: Astronomical Recovery
+		Contents: Using all four Lunar Fragments, brew a Super Healing Potion [i:SuperHealingPotion], blessed by the cosmos itself.
+		Tooltip: Brew a Super Healing Potion
+	}
+
+	CraftRestorationPotion: {
+		Title: Restorative Measures
+		Contents:
+			'''
+			Using a rare gel, brew a Restoration Potion. [i:RestorationPotion]
+
+			It causes less Potion Sickness than other healing potions, so you can drink again sooner.
+			'''
+		Tooltip: Brew a Restoration Potion
+	}
+
+	GetRecallPotion: {
+		Title: Deja Vu
+		Contents: Acquire a Recall Potion [i:RecallPotion], a quick trip home in a bottle. Brewing one yourself is optional!
+		Tooltip: Obtain a Recall Potion
+	}
+
+	CraftReturnPotion: {
+		Title: Back and Forth
+		Contents:
+			'''
+			Infuse a Recall Potion to brew a Potion of Return. [i:PotionOfReturn]
+
+			It takes you home and leaves a portal behind, which can bring you back to where you drank it once.
+			'''
+		Tooltip: Brew a Potion of Return
+	}
+
+	CraftWormholePotion: {
+		Title: Better with Friends
+		Contents: Brew a Wormhole Potion [i:WormholePotion], which lets you teleport to a teammate by clicking them on the map.
+		Tooltip: Brew a Wormhole Potion
 	}
 }
 
@@ -775,7 +912,7 @@ Chapter3: {
 
 			A Clentaminator [i:Clentaminator] and some Green Solution [i:GreenSolution] will make quick work of it.
 			'''
-		Tooltip: Cleanse all [evil:Biome] from the world
+		Tooltip: Cleanse all [evil:Biome] and Hallow from the world
 	}
 
 	ObtainHighDefense: {

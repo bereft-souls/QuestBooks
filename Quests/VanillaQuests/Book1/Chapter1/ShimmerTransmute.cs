@@ -1,5 +1,4 @@
-﻿using QuestBooks.Systems;
-using Terraria.DataStructures;
+﻿using Terraria.GameContent.Achievements;
 
 namespace QuestBooks.Quests.VanillaQuests.Book1.Chapter1;
 
@@ -7,16 +6,15 @@ public class ShimmerTransmute : VanillaQuest
 {
     public override QuestType QuestType => QuestType.Player;
 
+    public override void Load() => On_AchievementsHelper.NotifyProgressionEvent += Check;
+
     public override bool CheckCompletion() => false;
 
-    public class ShimmerTransmuteCheck : GlobalItem
+    private static void Check(On_AchievementsHelper.orig_NotifyProgressionEvent orig, int eventId)
     {
-        public override void OnSpawn(Item item, IEntitySource source)
-        {
-            if (source is not EntitySource_Misc misc || misc.Context != "Shimmer")
-                return;
+        if (eventId == AchievementHelperID.Events.TransmuteItem)
+            QuestBooksMod.CompleteQuest<ShimmerTransmute>();
 
-            QuestBooksMod.MarkComplete<ShimmerTransmute>();
-        }
+        orig(eventId);
     }
 }

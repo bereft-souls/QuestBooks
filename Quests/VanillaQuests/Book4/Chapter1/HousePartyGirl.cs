@@ -2,5 +2,5 @@
 
 public class HousePartyGirl : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.PartyGirl);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.PartyGirl);
 }

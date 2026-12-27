@@ -2,5 +2,5 @@
 
 public class HouseAngler : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Angler);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Angler);
 }

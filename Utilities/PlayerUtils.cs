@@ -9,6 +9,28 @@ namespace QuestBooks.Utilities;
 public static partial class Utils
 {
     /// <summary>
+    ///     Determines whether any player in the world matches a condition.
+    /// </summary>
+    /// <remarks>
+    ///     World quests are checked by the server, which has no local player. They should use this rather than
+    ///     <see cref="Main.LocalPlayer"/>.
+    /// </remarks>
+    public static bool AnyPlayer(Func<Player, bool> predicate)
+    {
+        if (Main.netMode == NetmodeID.SinglePlayer)
+            return predicate(Main.LocalPlayer);
+
+        foreach (var player in Main.ActivePlayers)
+            if (predicate(player))
+                return true;
+
+        return false;
+    }
+
+    // Pieces of a set are often equipped as they are found, so equipment counts as well.
+    private static bool HasItemOrEquipment(this Player player, int type) => player.HasItem(type) || player.HasItem(type, player.armor) || player.HasItem(type, player.miscEquips);
+
+    /// <summary>
     ///     Determines whether the player has an item of all of the specified types in their inventory.
     /// </summary>
     /// <param name="player">
@@ -30,7 +52,7 @@ public static partial class Utils
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(type);
 
-            if (!player.HasItem(type))
+            if (!player.HasItemOrEquipment(type))
                 return false;
         }
 
@@ -57,8 +79,13 @@ public static partial class Utils
     {
         ArgumentNullException.ThrowIfNull(set);
 
-        for (var i = 0; i < set.Length; i++)
-            if (set[i] && player.HasItem(i))
+        return player.HasItem(set) || AnyInSet(player.armor, set) || AnyInSet(player.miscEquips, set);
+    }
+
+    private static bool AnyInSet(Item[] items, bool[] set)
+    {
+        foreach (var item in items)
+            if (set[item.type] && item.stack > 0)
                 return true;
 
         return false;
@@ -86,7 +113,7 @@ public static partial class Utils
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(type);
 
-            if (player.HasItem(type))
+            if (player.HasItemOrEquipment(type))
                 return true;
         }
 
@@ -135,7 +162,8 @@ public static partial class Utils
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(type);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
 
-        return player.HasItem(type) && player.CountItem(type) >= amount;
+        // Without a limit to stop at, CountItem only counts the first stack it finds.
+        return player.CountItem(type, amount) >= amount;
     }
 
     /// <summary>
@@ -457,11 +485,11 @@ public static partial class Utils
     /// </returns>
     public static IEnumerable<(Item Item, int Index)> EnumerateAccessories(this Player player)
     {
-        for (var i = 3; i < 8 + player.extraAccessorySlots; i++)
+        for (var i = 3; i < 10; i++)
         {
             var item = player.armor[i];
 
-            if (item.IsAir)
+            if (item.IsAir || !player.IsItemSlotUnlockedAndUsable(i))
                 continue;
 
             yield return (item, i);
@@ -469,7 +497,7 @@ public static partial class Utils
     }
 
     /// <summary>
-    ///     Enumerates the accessory dyes the player is wearing along with their respective indices.
+    ///     Enumerates the player's usable accessory dye slots, including empty ones, along with their respective indices.
     /// </summary>
     /// <param name="player">
     ///     The player whose accessory dyes to enumerate.
@@ -480,11 +508,11 @@ public static partial class Utils
     /// </returns>
     public static IEnumerable<(Item Item, int Index)> EnumerateAccessoryDyes(this Player player)
     {
-        for (var i = 3; i < 8 + player.extraAccessorySlots; i++)
+        for (var i = 3; i < 10; i++)
         {
             var item = player.dye[i];
 
-            if (item.IsAir)
+            if (!player.IsItemSlotUnlockedAndUsable(i))
                 continue;
 
             yield return (item, i);
@@ -574,7 +602,7 @@ public static partial class Utils
     /// </returns>
     public static IEnumerable<(Item Item, int Index)> EnumerateEquipments(this Player player)
     {
-        for (var i = 0; i < 4; i++)
+        for (var i = 0; i < player.miscEquips.Length; i++)
         {
             var item = player.miscEquips[i];
 
@@ -586,7 +614,7 @@ public static partial class Utils
     }
 
     /// <summary>
-    ///     Enumerates the equipment dyes the player is wearing along with their respective indices.
+    ///     Enumerates the player's usable equipment dye slots, including empty ones, along with their respective indices.
     /// </summary>
     /// <param name="player">
     ///     The player whose equipment dyes to enumerate.
@@ -597,12 +625,9 @@ public static partial class Utils
     /// </returns>
     public static IEnumerable<(Item Item, int Index)> EnumerateEquipmentDyes(this Player player)
     {
-        for (var i = 0; i < 4; i++)
+        for (var i = 0; i < player.miscDyes.Length; i++)
         {
             var item = player.miscDyes[i];
-
-            if (item.IsAir)
-                continue;
 
             yield return (item, i);
         }

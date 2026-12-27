@@ -2,5 +2,5 @@
 
 public class HouseGoblinTinkerer : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.GoblinTinkerer);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.GoblinTinkerer);
 }

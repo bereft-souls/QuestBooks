@@ -1,4 +1,6 @@
 ﻿using QuestBooks.Systems;
+using QuestBooks.Systems.NetCode;
+using System.IO;
 
 namespace QuestBooks.Quests.QuestSystems;
 
@@ -52,6 +54,15 @@ public abstract class KillNPCHook : GlobalNPC
     /// </remarks>
     public KillNPCHook(KillNPCCallback callback) : this(null, callback) { }
 
+    /// <summary>
+    ///     Whether this hook tracks a player quest, rather than a world quest.
+    /// </summary>
+    /// <remarks>
+    ///     NPC deaths are only handled by the server in multiplayer, so hooks for player quests are passed on
+    ///     to every client that fought the NPC.
+    /// </remarks>
+    public virtual bool ForPlayerQuest => false;
+
     public override bool InstancePerEntity => true;
 
     public override void OnKill(NPC npc)
@@ -60,8 +71,38 @@ public abstract class KillNPCHook : GlobalNPC
 
         if (!matches)
             return;
-        
-        Callback.Invoke(npc);
+
+        if (!Main.dedServ || !ForPlayerQuest)
+        {
+            Callback.Invoke(npc);
+            return;
+        }
+
+        foreach (var player in Main.ActivePlayers)
+        {
+            if (!npc.playerInteraction[player.whoAmI])
+                continue;
+
+            QuestPacket.Send<KillNPCPacket>(packet =>
+            {
+                packet.Write(FullName);
+                packet.Write(npc.netID);
+            }, player.whoAmI);
+        }
+    }
+}
+
+// Tells a client that an NPC it fought has died, for player quests that track kills.
+internal class KillNPCPacket : QuestPacket
+{
+    public override void HandlePacket(in BinaryReader packet, int sender)
+    {
+        var hook = ModContent.Find<GlobalNPC>(packet.ReadString()) as KillNPCHook;
+        var npc = new NPC();
+        npc.SetDefaults(packet.ReadInt32());
+
+        if (QuestLoader.QuestsLoaded)
+            hook?.Callback.Invoke(npc);
     }
 }
 
@@ -107,7 +148,7 @@ public abstract class KillNPCHook<TQuest> : KillNPCHook
     /// <exception cref="ArgumentNullException">
     ///     <paramref name="set"/> is <see langword="null"/>.
     /// </exception>
-    public KillNPCHook(bool[] set) : base(Complete)
+    public KillNPCHook(Func<bool[]> set) : base(Complete)
     {
         ArgumentNullException.ThrowIfNull(set);
         Predicate = npc => Match(npc, set);
@@ -127,6 +168,8 @@ public abstract class KillNPCHook<TQuest> : KillNPCHook
         ArgumentNullException.ThrowIfNull(types);
         Predicate = npc => Match(npc, types);
     }
+
+    public override bool ForPlayerQuest => QuestManager.TryGetQuest<TQuest>(out var quest) && quest.QuestType == QuestType.Player;
 
     protected static void Complete(NPC npc) => QuestBooksMod.CompleteQuest<TQuest>();
 }

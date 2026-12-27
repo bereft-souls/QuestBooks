@@ -2,5 +2,5 @@
 
 public class HouseElderSlime : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.TownSlimeOld);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.TownSlimeOld);
 }

@@ -2,5 +2,5 @@
 
 public class HouseZoologist : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.BestiaryGirl);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.BestiaryGirl);
 }

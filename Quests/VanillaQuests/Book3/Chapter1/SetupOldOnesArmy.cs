@@ -14,7 +14,7 @@ public class SetupOldOnesArmy : VanillaQuest
             if (type != TileID.ElderCrystalStand || DD2Event.WouldFailSpawningHere(i, j))
                 return;
 
-            QuestBooksMod.MarkComplete<SetupOldOnesArmy>();
+            QuestBooksMod.CompleteQuest<SetupOldOnesArmy>();
         }
     }
 }

@@ -6,11 +6,15 @@ namespace QuestBooks.Quests.VanillaQuests.Book4.Chapter1;
 
 public class BuyTeleporter : VanillaQuest
 {
-    public int TeleportersBought { get; set; }
+    public const int Target = 2;
 
-    public override bool CheckCompletion() => false;
+    public int TeleportersBought { get; private set; }
 
-    public override void SaveProgress(TagCompound tag) => tag[nameof(TeleportersBought)] = TeleportersBought >= 2 ? null : TeleportersBought;
+    public override QuestType QuestType => QuestType.Player;
+
+    public override bool CheckCompletion() => TeleportersBought >= Target;
+
+    public override void SaveProgress(TagCompound tag) => tag[nameof(TeleportersBought)] = TeleportersBought;
     public override void LoadProgress(TagCompound tag) => TeleportersBought = tag.GetInt(nameof(TeleportersBought));
 
     public class BuyTeleporterCheck() : BuyItemHook(item => Match(item, ItemID.Teleporter), static (_, _) => QuestManager.GetQuest<BuyTeleporter>().TeleportersBought++);

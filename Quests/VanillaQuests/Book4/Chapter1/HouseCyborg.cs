@@ -2,5 +2,5 @@
 
 public class HouseCyborg : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Cyborg);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Cyborg);
 }

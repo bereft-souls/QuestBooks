@@ -17,7 +17,7 @@ public class CraftCactusGear : VanillaQuest
             if (!context.Recipe.HasIngredient(ItemID.Cactus))
                 return;
 
-            QuestBooksMod.MarkComplete<CraftCactusGear>();
+            QuestBooksMod.CompleteQuest<CraftCactusGear>();
         }
     }
 }

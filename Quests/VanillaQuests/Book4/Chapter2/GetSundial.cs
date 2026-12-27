@@ -2,5 +2,5 @@
 
 public class GetSundial : VanillaQuest
 {
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.Sundial);
+    public override bool CheckCompletion() => AnyPlayer(static player => player.HasItem(ItemID.Sundial));
 }

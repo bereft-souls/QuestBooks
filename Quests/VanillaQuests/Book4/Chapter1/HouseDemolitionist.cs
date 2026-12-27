@@ -2,5 +2,5 @@
 
 public class HouseDemolitionist : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Demolitionist);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Demolitionist);
 }

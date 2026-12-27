@@ -2,5 +2,5 @@
 
 public class GetBewitchingTable : VanillaQuest
 {
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.BewitchingTable);
+    public override bool CheckCompletion() => AnyPlayer(static player => player.HasItem(ItemID.BewitchingTable));
 }

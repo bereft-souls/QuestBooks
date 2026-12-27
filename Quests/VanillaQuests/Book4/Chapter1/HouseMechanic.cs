@@ -2,5 +2,5 @@
 
 public class HouseMechanic : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.Mechanic);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.Mechanic);
 }

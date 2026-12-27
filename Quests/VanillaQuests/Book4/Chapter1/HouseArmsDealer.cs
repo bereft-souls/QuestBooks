@@ -2,5 +2,5 @@
 
 public class HouseArmsDealer : VanillaQuest
 {
-    public override bool CheckCompletion() => NPC.AnyNPCs(NPCID.ArmsDealer);
+    public override bool CheckCompletion() => AnyHousedNPC(NPCID.ArmsDealer);
 }

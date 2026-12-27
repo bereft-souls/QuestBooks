@@ -36,7 +36,7 @@ public class DefeatEverySlime : VanillaQuest
         NPCID.GoldenSlime,
         NPCID.BabySlime,
         NPCID.MotherSlime,
-        NPCID.BunnySlimed,
+        NPCID.SlimeMasked,
         NPCID.SlimeRibbonGreen,
         NPCID.SlimeRibbonWhite,
         NPCID.SlimeRibbonRed,
@@ -58,9 +58,15 @@ public class DefeatEverySlime : VanillaQuest
     public override bool CheckCompletion() => AllSlimes.All(KilledSlimes.Contains);
 
     public override void SaveProgress(TagCompound tag) => tag[TagKey] = KilledSlimes.ToArray();
-    public override void LoadProgress(TagCompound tag) { foreach (int slimeType in tag.GetIntArray(TagKey)) KilledSlimes.Add(slimeType); }
+    public override void LoadProgress(TagCompound tag) => KilledSlimes.UnionWith(tag.GetIntArray(TagKey));
+
+    // Most slimes are told apart by their net ID, but the size variants of Crimslimes are all the same slime.
+    private static int GetSlimeType(NPC npc) => npc.type == NPCID.Crimslime ? npc.type : npc.netID;
 
     public sealed class KillSlimeHook() : KillNPCHook(
-        npc => AllSlimes.Contains(npc.netID),
-        npc => QuestManager.GetQuest<DefeatEverySlime>().KilledSlimes.Add(npc.netID));
+        npc => AllSlimes.Contains(GetSlimeType(npc)),
+        npc => QuestManager.GetQuest<DefeatEverySlime>().KilledSlimes.Add(GetSlimeType(npc)))
+    {
+        public override bool ForPlayerQuest => true;
+    }
 }

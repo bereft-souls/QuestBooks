@@ -2,5 +2,5 @@
 
 public class GetSharpeningStation : VanillaQuest
 {
-    public override bool CheckCompletion() => Main.LocalPlayer.HasItem(ItemID.SharpeningStation);
+    public override bool CheckCompletion() => AnyPlayer(static player => player.HasItem(ItemID.SharpeningStation));
 }

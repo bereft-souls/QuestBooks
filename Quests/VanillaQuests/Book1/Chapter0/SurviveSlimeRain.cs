@@ -10,7 +10,12 @@ public class SurviveSlimeRain : VanillaQuest
 
     private static void Check(On_Main.orig_StopSlimeRain orig, bool announce)
     {
+        // This is also called when no slime rain is active, and to clean one up when leaving the world.
+        var survived = Main.slimeRain && !Main.gameMenu && Main.netMode != NetmodeID.MultiplayerClient;
+
         orig(announce);
-        QuestBooksMod.MarkComplete<SurviveSlimeRain>();
+
+        if (survived)
+            QuestBooksMod.CompleteQuest<SurviveSlimeRain>();
     }
 }
