@@ -97,7 +97,7 @@ if (customQuestShouldReset)
 - `name` - the name used in tokens, e.g. `evil` for `[evil]` and `[evil:Term]`. Avoid chat tag names such as `i` or `c`, which would stop those tags working.
 - `baseLocalizationPath` - where `[name:Term]` looks for terms.
 - `selector` - returns the index into `values` of the active value.
-- `values` - the values the key can take.
+- `values` - the values the key can take. If the active one has no texture or text, the others are tried from last to first, so put the most general value last.
 
 Once registered, a key is used in two ways:
 - **`[name]` in a localization key or texture path** is replaced with the active value. `Mods.CoolMod.Quests.Paint.Title_[supercolor]` reads `Title_Red`, `Title_Green` or `Title_Blue`, and the texture path `CoolMod/Assets/Paint_[supercolor]` loads `Paint_Red` and so on. This works in every element texture path, jump tooltip key, and book or chapter name key, and in a quest's `TitleKey`, `ContentsKey`, `TooltipKey` and `LockedTooltipKey`.
@@ -108,7 +108,7 @@ Both are replaced by `DynamicKeys.Apply(string text)`, which you can pass any te
 QuestBooks registers eight keys:
 | Key | Values | Terms |
 |---|---|---|
-| `evil` | `Corruption`, `Crimson` | `Mods.QuestBooks.WorldEvil` |
+| `evil` | `Corruption`, `Crimson`, `Other` | `Mods.QuestBooks.WorldEvil` |
 | `copper` | `Copper`, `Tin`, `Unknown` | `Mods.QuestBooks.WorldOres.Copper` |
 | `iron` | `Iron`, `Lead`, `Unknown` | `Mods.QuestBooks.WorldOres.Iron` |
 | `silver` | `Silver`, `Tungsten`, `Unknown` | `Mods.QuestBooks.WorldOres.Silver` |
