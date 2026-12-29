@@ -1,4 +1,5 @@
-﻿using QuestBooks.QuestLog;
+﻿using QuestBooks.Controls;
+using QuestBooks.QuestLog;
 using System.Collections.Generic;
 using Terraria.Localization;
 using Terraria.UI;
@@ -64,6 +65,10 @@ namespace QuestBooks.Systems
             // so the easiest way to reduce mouse overlap conflict is just close it.
             if (display && Main.playerInventory)
                 Main.playerInventory = false;
+
+            // The same goes for the Recipe Browser window. This does nothing if the mod isn't loaded.
+            if (display)
+                RecipeBrowserPlayer.CloseBrowser();
 
             TargetDisplayLog = display;
 
